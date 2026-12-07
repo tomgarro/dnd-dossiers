@@ -1,5 +1,5 @@
 /* Mesa · service worker: la app y los dossiers quedan guardados para usarlos sin conexión. */
-const V = "mesa-1.2.0";
+const V = "mesa-1.3.0";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/dieter.webp", "./img/eclipso.webp", "./img/nabi.webp", "./img/narxira.webp", "./img/ront.webp",
   "../dossiers/dieter.txt", "../dossiers/eclipso.txt", "../dossiers/nabi.txt", "../dossiers/narxira.txt", "../dossiers/ront.txt"];
