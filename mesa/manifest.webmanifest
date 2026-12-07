@@ -1,14 +1,14 @@
 {
-  "name": "Mesa · Růnica",
-  "short_name": "Mesa",
-  "description": "Mesa, de Růnica: personajes, vida, recursos y dossiers. Liviana y sin conexión.",
+  "name": "Fogón · de Růnica",
+  "short_name": "Fogón",
+  "description": "Fogón, de Růnica: la mesa de D&D con personajes, vida, recursos y dossiers. Liviano y sin conexión.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0e1013",
-  "theme_color": "#0e1013",
+  "background_color": "#0b0a08",
+  "theme_color": "#0b0a08",
   "icons": [
     {
       "src": "icons/icon-192.png",

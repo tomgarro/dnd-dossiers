@@ -67,7 +67,7 @@ def d20(size, pad, redondeo, aro=True):  # ícono viejo (hasta v1.3), queda de r
     return im.resize((size, size), Image.LANCZOS)
 
 def iconos():
-    """Desde v1.4 Mesa es de la familia Růnica: aro de runas de Růnica con un d20 en el centro.
+    """Fogón (ex Mesa) es de la familia Růnica: aro de runas dorado con un d20 en el centro.
     Fuente: tools/mesa_icono.svg (redondeado) y tools/mesa_icono_full.svg (sangrado completo). Se dibujan con Chrome."""
     import asyncio
     from playwright.async_api import async_playwright
