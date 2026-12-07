@@ -109,6 +109,40 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .conds button.on{background:var(--red);border-color:var(--red);color:#f6ecd4}
 .conds button.cc.on{background:#2a5a74;border-color:#2a5a74}
 .exh{display:flex;align-items:center;gap:8px;margin-top:10px;font:italic 15px var(--txt)}
+/* franja rápida y hoja */
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.quick div{flex:1 1 92px;min-width:0;padding:6px 8px;border:1px solid var(--line);background:rgba(20,16,11,.6);text-align:center}
+.quick b{display:block;font:400 24px/1.1 var(--disp);color:#f1e6cc}
+.quick small{display:block;font:11.5px var(--txt);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.quick.in div{flex-basis:64px;padding:6px 4px;border-color:#a88a57;background:rgba(250,245,228,.5)}.quick.in b{color:var(--red)}.quick.in small{color:#6b5434}
+.atks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.atks div{flex:1 1 220px;display:flex;align-items:baseline;gap:10px;padding:7px 12px;border:1px solid var(--line);background:rgba(20,16,11,.6)}
+.atks b{font:400 20px var(--disp);color:#f1e6cc}.atks span{font:700 17px var(--txt);color:var(--acc)}.atks em{margin-left:auto;font:italic 16px var(--txt);color:#d9ccb0}
+.hoja h2{margin-top:16px}.hoja .cols h2:first-child{margin-top:0}
+.hoja h3{margin:10px 0 4px;font:700 16px var(--txt);font-variant:small-caps;letter-spacing:.04em;color:#3a2716;border-bottom:1px solid var(--gold)}
+.hoja h4{margin:0 0 4px;font:700 17px var(--txt);font-variant:small-caps;color:var(--red)}
+.hoja p{margin:0 0 6px}
+.idn{text-align:center;font:italic 16px var(--txt);color:#4d3a24;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:12px!important}
+.idn b{font:400 26px var(--disp);font-style:normal;color:var(--red)}
+.abil{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 16px}
+.abil div{text-align:center;border:1px solid #a88a57;background:rgba(250,245,228,.55);padding:6px 4px}
+.abil small{display:block;font:700 13px var(--txt);letter-spacing:.1em;color:#6b5434}
+.abil b{display:block;font:400 32px/1.05 var(--disp);color:var(--red)}
+.abil span{display:inline-block;min-width:32px;border:1px solid #a88a57;border-radius:12px;font:600 14px var(--txt);background:var(--paper)}
+.abil em{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;font:italic 13px var(--txt);color:#4d3a24}
+@media (max-width:560px){.abil{grid-template-columns:repeat(3,1fr)}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--red);flex:none}.dot.on{background:var(--red)}
+.skl{list-style:none;margin:0;padding:0;columns:2;column-gap:16px}
+.skl li{display:flex;align-items:center;gap:6px;padding:2px 0;break-inside:avoid;font-size:15.5px}
+.skl li b{min-width:26px;text-align:right}.skl li small{color:#8a7650;font-size:11px}.skl li.pf{color:#1d140b;font-weight:600}
+.mini{font:italic 14.5px var(--txt);color:#5c4528}
+.atk{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:6px 0;border-bottom:1px solid rgba(154,124,71,.45)}
+.atk b{font:700 17px var(--txt);font-variant:small-caps;color:#3a2716}.atk span{font-weight:700;color:var(--red)}.atk em{margin-left:auto}.atk small{width:100%;color:#7b6440;font-style:italic}
+.hoja .desc .sub{font-style:italic;color:#6b5434}
+.spl{margin:0 0 6px;padding-left:20px}.spl small{font-style:italic;color:#7b6440}
+.ft{padding:5px 0;border-bottom:1px solid rgba(154,124,71,.35)}.ft b{font-variant:small-caps;font-size:17px;color:#3a2716}.ft small{font-style:italic;color:#7b6440}.ft p{margin:2px 0 0;font-size:15.5px}
+.trs{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.trs p{font-size:15.5px;font-style:italic}
+@media (max-width:720px){.trs{grid-template-columns:1fr}.skl{columns:1}}
 /* dossier */
 .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 10px}
 .chips a{display:flex;flex-direction:column;padding:6px 12px 7px;border:1px solid var(--line);color:#ece2cc;text-decoration:none;font:italic 15px/1.15 var(--txt);background:rgba(20,16,11,.6)}
@@ -159,12 +193,54 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.0.0";
+const VER = "1.1.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
+const REST = { s: ["Corto", "descanso corto"], l: ["Largo", "descanso largo"], h: ["Mitad", "la mitad en descanso largo"], n: ["Manual", "a mano"] };
 const CONDS = ["Cegado","Hechizado","Ensordecido","Asustado","Agarrado","Incapacitado","Invisible","Paralizado","Petrificado","Envenenado","Derribado","Apresado","Aturdido","Inconsciente"];
 const r = (n, max, rest) => ({ id: uid(), n, cur: max, max, rest });
 function uid() { return Math.random().toString(36).slice(2, 9); }
+/* Hojas de personaje (fuente: hoja física de cada jugador) */
+const HOJAS = {
+  dieter: {
+    full: "Dieter Ulgër", race: "Human", bg: "Soldier", align: "True Neutral", player: "Tom",
+    init: -2, speed: "30 ft", prof: 3, pp: 10, hd: "d10",
+    abil: [["STR", 18, 4, 4, 0], ["DEX", 6, -2, -2, 0], ["CON", 16, 3, 3, 0], ["INT", 12, 1, 1, 0], ["WIS", 11, 0, 3, 1], ["CHA", 16, 3, 6, 1]],
+    skills: [["Acrobatics", "DEX", -2], ["Animal Handling", "WIS", 0], ["Arcana", "INT", 1], ["Athletics", "STR", 4], ["Deception", "CHA", 3], ["History", "INT", 1],
+      ["Insight", "WIS", 3, 1], ["Intimidation", "CHA", 6, 1], ["Investigation", "INT", 1], ["Medicine", "WIS", 0], ["Nature", "INT", 1], ["Perception", "WIS", 0],
+      ["Performance", "CHA", 3], ["Persuasion", "CHA", 3], ["Religion", "INT", 1], ["Sleight of Hand", "DEX", -2], ["Stealth", "DEX", -2], ["Survival", "WIS", 0]],
+    attacks: [["Greatsword", "+7", "2d6 + 4 slashing", "Heavy, two-handed"], ["Javelin", "+7", "1d6 + 4 piercing", "Thrown 30/120 ft"]],
+    items: [["Gauntlet of Lightning", "Wondrous item, uncommon · attuned",
+      ["<b>Uso.</b> Con el guantelete puesto, tus ataques melee con arma hacen <b>+1d6 lightning</b> al pegar.",
+       "<b>Recarga.</b> Cuando hace ese daño extra se descarga. Al inicio de cada turno tirás 1d6: con <b>5 o 6</b> se recarga (una vez por turno), y el daño va al próximo golpe que elijas.",
+       "<b>Fragilidad.</b> Si sacás un crítico con el guantelete cargado, la descarga lo daña. Aguanta <b>3 críticos</b>: al tercero se destruye para siempre. Si lo reparás antes, el conteo vuelve a cero."]]],
+    feats: [["Divine Sense", "Action · CHA + 1 por día", "Detectás celestials, fiends, undead y lugares consagrados o profanados a 60 ft."],
+      ["Lay on Hands", "Action · pool 25", "Tocás a una criatura y curás desde el pool, o gastás 5 HP para curar una enfermedad o veneno."],
+      ["Divine Smite", "Al pegar", "Gastás un slot: <b>2d8 radiant</b> extra con 1er nivel, +1d8 por cada nivel más."],
+      ["Great Weapon Fighting", "Pasiva", "Retirás los 1 y 2 en el daño de armas melee a dos manos."],
+      ["Divine Health", "Pasiva", "Inmune a las enfermedades."],
+      ["Extra Attack", "Pasiva", "Atacás dos veces cuando tomás la acción Attack."],
+      ["Channel Divinity", "1 por descanso", "<b>Abjure Enemy</b> (Action): una criatura (WIS save) queda Frightened y con speed 0 por 1 minuto. <b>Vow of Enmity</b> (Bonus Action): advantage en los ataques contra una criatura por 1 minuto."]],
+    spell: { prep: 5, dc: 14, atk: "+6", slots: [[1, 4], [2, 2]],
+      oath: [["Bane", 1], ["Hunter's Mark", 1], ["Misty Step", 2], ["Hold Person", 2]],
+      prepared: [["Cure Wounds", 1], ["Searing Smite", 1], ["Shield of Faith", 1], ["Aid", 2], ["Find Steed", 2]],
+      later: ["Haste", "Protection from Energy", "Banishment", "Dimension Door", "Hold Monster", "Scrying"] },
+    equip: ["Insignia de Arendal", "150 GP de Ront", "1 poción de curación (1d6)", "1 poción de curación (2d4)"], gp: 100,
+    langs: "Common, Orc", profs: "All armor, Shield · Simple & Martial weapons",
+    traits: [["Personalidad", "Dieter is a stoic observer who analyzes every situation like an ancient rune. Beneath his cold, military exterior burns a volatile rage of blue flames. His presence is as silent and cutting as the ice of his native Arendal."],
+      ["Ideales", "His primary drive is absolute retribution against those responsible for the Shadow Pestilence. He seeks to honor his father Sven's legacy through service and the protection of the innocent. He believes a survivor's duty is to punish the darkness that others choose to ignore."],
+      ["Vínculos", "His skeletal hand is the physical reminder of his failure and his primary focus for power. He is bound to Ront by a history of military rivalry and the shared tragedy of Nevandor. His commitment to the party is the final thread connecting him to the hope of Hazar."],
+      ["Defectos", "Haunted by survivor's guilt, he values his own life far less than the lives of others. He judges those who prioritize gold over survival with icy, immediate disdain. His thirst for vengeance often clouds his ability to offer mercy to his enemies."]],
+  },
+};
+/* Estado inicial que viene de la hoja (HP, AC y recursos como estaban anotados) */
+const rc = (n, cur, max, rest) => ({ id: uid(), n, cur, max, rest });
+const INICIO = {
+  dieter: () => ({ hp: { cur: 26, max: 48, tmp: 0 }, ac: 16, res: [
+    rc("Slots de 1er nivel", 1, 4, "l"), rc("Slots de 2do nivel", 0, 2, "l"), rc("Lay on Hands", 25, 25, "l"), rc("Channel Divinity", 0, 1, "s"),
+    rc("Divine Sense", 3, 4, "l"), rc("Hit Dice (d10)", 3, 5, "h"), rc("Guantelete cargado", 1, 1, "n"), rc("Guantelete: críticos que aguanta", 3, 3, "n"),
+    rc("Poción 1d6", 1, 1, "n"), rc("Poción 2d4", 1, 1, "n")] }),
+};
 function base() {
   return [
     { slug: "dieter", name: "Dieter", sub: "Paladin · Level 5", motto: "Remember. Punish. Repeat.", acc: "#2fc6ff", res: [r("Slots de 1er nivel", 4, "l"), r("Slots de 2do nivel", 2, "l"), r("Lay on Hands", 25, "l"), r("Channel Divinity", 1, "s")] },
@@ -172,7 +248,7 @@ function base() {
     { slug: "nabi", name: "Nabi", sub: "Druid · Level 5", motto: "Dry land. Deep roots.", acc: "#f0c66e", res: [r("Slots de 1er nivel", 4, "l"), r("Slots de 2do nivel", 3, "l"), r("Slots de 3er nivel", 2, "l"), r("Wild Shape", 2, "s"), r("Natural Recovery", 1, "l")] },
     { slug: "narxira", name: "Narxira", sub: "Monk · Level 5", motto: "Burn bright. Strike once. Vanish.", acc: "#ff8a2a", res: [r("Ki", 5, "s")] },
     { slug: "ront", name: "Ront", sub: "Barbarian · Level 5", motto: "Rage is a promise.", acc: "#4fd13a", res: [r("Rage", 3, "l"), r("Relentless Endurance", 1, "l")] },
-  ].map(c => nuevo({ ...c, repo: c.slug, img: "img/" + c.slug + ".webp" }));
+  ].map(c => nuevo({ ...c, repo: c.slug, img: "img/" + c.slug + ".webp", ...(INICIO[c.slug] ? INICIO[c.slug]() : {}) }));
 }
 function nuevo(o) {
   return Object.assign({ id: uid(), name: "Personaje", sub: "", motto: "", acc: COLORES[0], repo: null, text: null, img: null,
@@ -180,10 +256,16 @@ function nuevo(o) {
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false };
+if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false, v: 2 };
+if ((S.v || 1) < 2) {   // v1.1: Dieter toma los datos de su hoja (una sola vez)
+  S.chars.forEach(c => { if (c.repo === "dieter") Object.assign(c, INICIO.dieter()); });
+  S.v = 2;
+}
+const hojaDe = c => c.repo ? HOJAS[c.repo] : c.sheet;
 let tSave;
 function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No se pudo guardar: falta espacio."); } }, 150); }
 const $ = s => document.querySelector(s);
+try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const byId = id => S.chars.find(c => c.id === id);
 function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(","); }
@@ -328,10 +410,11 @@ function ficha(c, tab) {
     '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Pantalla siempre encendida">' + I.sun + "</button>" +
     '<button class="ib" data-a="editar" aria-label="Editar personaje">' + I.pen + "</button></header>" +
     '<div class="tabs"><button data-tab="combate" class="' + (tab === "combate" ? "on" : "") + '">Combate</button>' +
+    (hojaDe(c) ? '<button data-tab="hoja" class="' + (tab === "hoja" ? "on" : "") + '">Hoja</button>' : "") +
     '<button data-tab="dossier" class="' + (tab === "dossier" ? "on" : "") + '">Dossier</button>' +
     (c.motto ? '<span class="motto">' + esc(c.motto) + "</span>" : "") + "</div>" +
     '<main id="cuerpo"></main>';
-  if (tab === "dossier") dossier(c); else combate(c);
+  if (tab === "dossier") dossier(c); else if (tab === "hoja" && hojaDe(c)) hoja(c, hojaDe(c)); else combate(c);
 }
 function combate(c) {
   const h = c.hp, max = h.max;
@@ -348,15 +431,20 @@ function combate(c) {
         '</div><div class="ko">Fallos ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Fallo ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
   const recursos = editRes
     ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Nombre"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Máximo">' +
-        '<select data-f="rest" aria-label="Se recupera"><option value="s"' + (x.rest === "s" ? " selected" : "") + '>Corto</option><option value="l"' + (x.rest === "l" ? " selected" : "") + '>Largo</option></select>' +
+        '<select data-f="rest" aria-label="Se recupera">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
         '<button class="sm" data-a="rdel" aria-label="Borrar">✕</button></div>').join("") +
       '<button class="lnk" data-a="radd">+ Agregar recurso</button>'
-    : (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (x.rest === "s" ? "descanso corto" : "descanso largo") + "</small></div>" +
+    : (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (REST[x.rest] || REST.l)[1] + "</small></div>" +
         (x.max <= 10
           ? '<div class="pips">' + Array.from({ length: x.max }, (_, i) => '<button class="pip' + (i < x.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(x.n) + " " + (i + 1) + '"></button>').join("") + "</div>"
           : '<div class="cnt"><button class="sm" data-d="-5">−5</button><button class="sm" data-d="-1">−1</button><b>' + x.cur + "<small>/" + x.max + '</small></b><button class="sm" data-d="1">+1</button><button class="sm" data-d="5">+5</button></div>') +
         "</div>").join("") : '<p class="hint" style="color:#7b6440">Sin recursos. Tocá “Editar” para sumar slots, usos o pools.</p>');
-  $("#cuerpo").innerHTML =
+  const hj = hojaDe(c);
+  const rapido = hj ? '<div class="quick">' +
+      [["Iniciativa", sg(hj.init)], ["Velocidad", hj.speed], ["Competencia", sg(hj.prof)], ["Percepción pasiva", hj.pp]].concat(hj.spell ? [["CD de conjuros", hj.spell.dc], ["Ataque de conjuro", hj.spell.atk]] : [])
+        .map(([k, v]) => "<div><b>" + esc(v) + "</b><small>" + k + "</small></div>").join("") + "</div>" +
+      '<div class="atks">' + hj.attacks.map(a => "<div><b>" + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") + "</div>" : "";
+  $("#cuerpo").innerHTML = rapido +
     '<div class="sheet"><div class="cols"><div><h2>Vida</h2>' + vida +
     '<div class="rest"><button data-a="corto">Descanso corto</button><button data-a="largo">Descanso largo</button></div></div>' +
     '<div><h2>Recursos <button class="x" data-a="redit">' + (editRes ? "Listo" : "Editar") + "</button></h2>" + recursos +
@@ -365,6 +453,36 @@ function combate(c) {
     CONDS.map(n => '<button data-c="' + n + '" class="' + (c.conds.includes(n) ? "on" : "") + '">' + n + "</button>").join("") + "</div>" +
     '<div class="exh">Agotamiento <button class="sm" data-a="exh-">−</button><b style="font:400 24px var(--disp);color:var(--red);min-width:20px;text-align:center">' + c.exh + '</b><button class="sm" data-a="exh+">+</button></div>' +
     "</div></div></div>";
+}
+const sg = n => (typeof n === "number" ? (n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0") : n);
+function hoja(c, h) {
+  const dot = on => '<i class="dot' + (on ? " on" : "") + '"></i>';
+  const nivel = n => ["", "1er nivel", "2do nivel", "3er nivel", "4to nivel", "5to nivel"][n] || n + "° nivel";
+  const sp = h.spell;
+  $("#cuerpo").innerHTML =
+    '<div class="sheet hoja">' +
+    '<p class="idn"><b>' + esc(h.full || c.name) + "</b> · " + esc([c.sub, h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Jugador: " + esc(h.player) : "") + "</p>" +
+    '<div class="abil">' + h.abil.map(a => '<div><small>' + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Tirada de salvación">' + dot(a[4]) + "salv. " + sg(a[3]) + "</em></div>").join("") + "</div>" +
+    '<div class="cols">' +
+    "<div><h2>Habilidades</h2><ul class=\"skl\">" + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b> " + esc(k[0]) + " <small>" + k[1] + "</small></li>").join("") + "</ul>" +
+    '<p class="mini">Competencia ' + sg(h.prof) + " · Percepción pasiva " + h.pp + " · Hit Dice " + esc(h.hd) + "</p>" +
+    "<h2>Ataques</h2>" + h.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + " al golpe</span><em>" + esc(a[2]) + "</em><small>" + esc(a[3] || "") + "</small></div>").join("") +
+    h.items.map(it => '<div class="desc"><h4>' + esc(it[0]) + '</h4><p class="sub">' + esc(it[1]) + "</p>" + it[2].map(t => "<p>" + t + "</p>").join("") + "</div>").join("") +
+    "</div><div>" +
+    (sp ? "<h2>Conjuros</h2>" +
+      '<div class="quick in"><div><b>' + sp.prep + "</b><small>Preparados</small></div><div><b>" + sp.dc + "</b><small>CD de salvación</small></div><div><b>" + esc(sp.atk) + "</b><small>Ataque</small></div>" +
+        sp.slots.map(s => "<div><b>" + s[1] + "</b><small>Slots " + nivel(s[0]) + "</small></div>").join("") + "</div>" +
+      [1, 2].map(n => {
+        const o = sp.oath.filter(x => x[1] === n), pr = sp.prepared.filter(x => x[1] === n);
+        return o.length || pr.length ? "<h3>" + nivel(n) + '</h3><ul class="spl">' + o.map(x => "<li>" + esc(x[0]) + " <small>juramento</small></li>").join("") + pr.map(x => "<li>" + esc(x[0]) + "</li>").join("") + "</ul>" : "";
+      }).join("") +
+      '<p class="mini">Del juramento, para más adelante: ' + esc(sp.later.join(", ")) + "</p>" : "") +
+    "<h2>Rasgos de clase</h2>" + h.feats.map(f => '<div class="ft"><b>' + esc(f[0]) + "</b> <small>" + esc(f[1]) + "</small><p>" + f[2] + "</p></div>").join("") +
+    "<h2>Equipo</h2><ul class=\"spl\">" + h.equip.map(e => "<li>" + esc(e) + "</li>").join("") + "<li><b>" + h.gp + " GP</b></li></ul>" +
+    '<p class="mini"><b>Idiomas:</b> ' + esc(h.langs) + "<br><b>Competencias:</b> " + esc(h.profs) + "</p>" +
+    "</div></div>" +
+    "<h2>Personaje</h2><div class=\"trs\">" + h.traits.map(t => "<div><h4>" + esc(t[0]) + "</h4><p>" + esc(t[1]) + "</p></div>").join("") + "</div>" +
+    "</div>";
 }
 async function dossier(c) {
   const el = $("#cuerpo");
@@ -395,14 +513,17 @@ function aplicar(c, tipo) {
 }
 function descanso(c, largo) {
   cambiar(c, () => {
-    c.res.forEach(x => { if (largo || x.rest === "s") x.cur = x.max; });
+    c.res.forEach(x => {
+      if (x.rest === "s" || (largo && x.rest === "l")) x.cur = x.max;
+      else if (largo && x.rest === "h") x.cur = Math.min(x.max, x.cur + Math.max(1, Math.floor(x.max / 2)));
+    });
     if (largo) {
       if (c.hp.max != null) { c.hp.cur = c.hp.max; c.hp.tmp = 0; }
       c.ds = { s: 0, f: 0 }; c.conds = c.conds.filter(x => x !== "Inconsciente"); c.exh = Math.max(0, c.exh - 1);
     }
   });
   const hr = new Date().getHours();   // detalle: descanso largo de madrugada
-  toast(largo && hr < 6 ? "Descanso largo a las " + hr + " de la mañana… hasta los dragones duermen 🌙" : largo ? "Descanso largo: todo recuperado." : "Descanso corto: recursos de descanso corto recuperados.", largo && hr < 6 ? 4200 : 2600);
+  toast(largo && hr < 6 ? "Descanso largo a las " + hr + " de la mañana… hasta los dragones duermen 🌙" : largo ? "Descanso largo: todo recuperado." : "Descanso corto: recuperaste lo de descanso corto. Podés gastar Hit Dice para curarte.", largo && hr < 6 ? 4200 : 2600);
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-a]"); if (!t) return;
