@@ -6,3 +6,8 @@
 - **Cómo se apaga:** se apaga solo al salir de la sección. Para quitarlo: borrar el `<script>` del final de la plantilla en `tools/build_web.py` y regenerar.
 
 Los easter eggs de las hojas de combate están en el doc del proyecto (`EASTER_EGGS.md`).
+
+## Mesa (PWA) · Descanso de madrugada
+- **Qué hace:** si tomás un **descanso largo** entre las 0 y las 6 de la mañana, el aviso cambia por uno con luna en vez del mensaje normal.
+- **Cómo se activa:** tocar "Descanso largo" en la pestaña Combate de cualquier personaje, de madrugada.
+- **Cómo se apaga:** en `mesa/index.html`, función `descanso()`, borrar la condición `hr < 6` del `toast(...)` (queda el mensaje normal).

@@ -4,6 +4,8 @@ Dossiers de D&D (Homebrewery) y su versión web.
 - `dossiers/*.txt`: fuente única de cada dossier (narxira, eclipso, nabi, dieter, ront).
 - `img/`: ilustraciones (`.webp` con fade, listas para usar; `.jpg` originales).
 - `tools/feather.py`: pasa un `.jpg` a `.webp` con borde difuminado al ancho de página.
+- `mesa/`: **Mesa**, PWA liviana para llevar a la mesa (vida, AC, recursos, condiciones, descansos y dossiers sin conexión). Lee los `.txt` de `dossiers/` directo, así que no hay que regenerar nada.
+- `tools/mesa_assets.py`: genera las miniaturas (`mesa/img/`) y los íconos (`mesa/icons/`).
 - `tools/build_web.py`: genera `web/<nombre>-dossier.html` desde los `.txt`. Se publica junto a las hojas de combate.
 
 ## Actualizar un dossier
