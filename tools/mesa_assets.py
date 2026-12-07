@@ -25,7 +25,7 @@ def miniaturas():
         im = im.crop((x, y, x + cw, y + ch)).resize((720, 450), Image.LANCZOS)
         im.save(OUT / "img" / f"{slug}.webp", "WEBP", quality=72, method=6)
 
-def d20(size, pad, redondeo, aro=True):
+def d20(size, pad, redondeo, aro=True):  # ícono viejo (hasta v1.3), queda de referencia
     """Ícono: d20 de líneas doradas sobre negro, con un aro de luz dorada (estética oscura y elegante).
     Se dibuja a 2048 y se achica, para que quede nítido en cualquier tamaño."""
     S = 2048
@@ -67,12 +67,23 @@ def d20(size, pad, redondeo, aro=True):
     return im.resize((size, size), Image.LANCZOS)
 
 def iconos():
+    """Desde v1.4 Mesa es de la familia Růnica: aro de runas de Růnica con un d20 en el centro.
+    Fuente: tools/mesa_icono.svg (redondeado) y tools/mesa_icono_full.svg (sangrado completo). Se dibujan con Chrome."""
+    import asyncio
+    from playwright.async_api import async_playwright
     d = OUT / "icons"; d.mkdir(parents=True, exist_ok=True)
-    for f in d.glob("*.png"): f.unlink()
-    for n in (192, 512):
-        d20(n, .03, .2).save(d / f"icon-{n}.png", optimize=True)
-    d20(512, 0, 0).save(d / "maskable-512.png", optimize=True)        # sangrado completo, para recortes
-    d20(180, 0, 0).convert("RGB").save(d / "apple-touch-icon.png", optimize=True)
+    tareas = [("mesa_icono.svg", 512, "icon-512.png", .03), ("mesa_icono.svg", 192, "icon-192.png", .03),
+              ("mesa_icono_full.svg", 512, "maskable-512.png", 0), ("mesa_icono_full.svg", 180, "apple-touch-icon.png", 0)]
+    async def run():
+        async with async_playwright() as p:
+            b = await p.chromium.launch(args=["--no-sandbox"])
+            for src, n, out, pad in tareas:
+                pg = await b.new_page(viewport={"width": n, "height": n})
+                svg = (ROOT / "tools" / src).read_text(); m = int(n * pad)
+                await pg.set_content('<body style="margin:0;background:transparent">' + svg.replace("<svg ", '<svg preserveAspectRatio="none" style="position:absolute;left:%dpx;top:%dpx;width:%dpx;height:%dpx" ' % (m, m, n - 2 * m, n - 2 * m), 1))
+                await pg.screenshot(path=str(d / out), omit_background=pad > 0); await pg.close()
+            await b.close()
+    asyncio.run(run())
 
 if __name__ == "__main__":
     miniaturas(); iconos(); print("listo")

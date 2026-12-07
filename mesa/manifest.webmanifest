@@ -1,14 +1,14 @@
 {
-  "name": "Mesa · D&D",
+  "name": "Mesa · Růnica",
   "short_name": "Mesa",
-  "description": "La mesa de D&D: personajes, vida, recursos y dossiers. Liviana y sin conexión.",
+  "description": "Mesa, de Růnica: personajes, vida, recursos y dossiers. Liviana y sin conexión.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0a08",
-  "theme_color": "#0b0a08",
+  "background_color": "#0e1013",
+  "theme_color": "#0e1013",
   "icons": [
     {
       "src": "icons/icon-192.png",
