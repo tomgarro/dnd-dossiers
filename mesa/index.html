@@ -229,6 +229,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   .cmb,.hj{grid-template-columns:1fr;height:auto}.col{overflow:visible}
   .dz{grid-template-columns:1fr;height:auto}.toc{display:flex;flex-wrap:wrap;gap:4px}.toc button{width:auto;border-left:0;border-bottom:2px solid transparent}.rd{overflow:visible;padding:20px 16px}
   .top h1 small{display:none}.seg button{padding:7px 11px}
+  .top{position:sticky;top:0;z-index:15;margin:0 -14px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--ln)}
 }
 @media (max-width:560px){.roster{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.ava{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -240,7 +241,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.9.0";
+const VER = "1.9.1";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
