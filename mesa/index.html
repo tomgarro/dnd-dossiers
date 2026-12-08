@@ -203,6 +203,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .sd .mini{margin:0 0 12px}.cred{margin:18px 0 0;font:italic 12.5px var(--body);color:var(--dim)}
 .spr{display:flex;align-items:stretch;gap:6px}.spr.hi{opacity:.5}.sli .pk{flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;justify-content:center;align-items:center;border:1px solid var(--ln);color:var(--gold2);font:600 20px var(--body)}.sli .pk.on{background:rgba(201,164,92,.22);border-color:var(--ln2)}.sli .pk.ot{color:var(--gold);font-size:15px;background:rgba(201,164,92,.07)}
 .pb{display:block;width:100%;min-height:44px;padding:0 16px;margin:0 0 14px;border:1px solid var(--ln);color:var(--mut);font:600 12px var(--disp);letter-spacing:.12em;text-transform:uppercase}.pb.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}.pb.ot{color:var(--gold)}
+.cdw{height:100%;overflow:auto;padding:12px 14px}.cdw h3{margin:12px 0 8px;font:600 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.sxr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}.sxr .x{margin-left:auto;min-height:44px;padding:0 4px}.sx{display:flex;align-items:center;gap:10px}.sx>b{font:600 13px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:10px}
+.cd{position:relative;display:flex;flex-direction:column;gap:7px;padding:10px 12px 10px;border:1px solid var(--ln2);border-top:3px solid var(--sc);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--pnl2);cursor:pointer;min-height:236px}
+.cd:active{background:rgba(201,164,92,.1)}.cd header{display:flex;align-items:center;gap:8px}.cd header b{flex:1;font:400 17px/1.15 var(--disp);letter-spacing:.05em;color:#f3ead8}
+.cd .sch{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sc);color:var(--sc);display:flex;align-items:center;justify-content:center}.cd .ic{width:20px;height:20px}
+.cd .lv{flex:none;min-width:26px;height:26px;padding:0 5px;border:1px solid var(--sc);color:var(--sc);font:600 13px/24px var(--disp);text-align:center;font-style:normal}
+.cd .shp{display:flex;align-items:center;gap:10px;color:var(--sc)}.cd .sh{flex:none;width:44px;height:44px;opacity:.9}.cd .shp span{font:15px var(--body);color:var(--txt)}.cd .shp span b{font:600 10.5px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--sc)}
+.cd .ef{margin:0;flex:1;font:15.5px/1.35 var(--body);color:#d9cfba}
+.cd footer{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.cd .tg{padding:2px 7px;border:1px solid var(--ln2);font:600 10px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}.cd .tg.c{background:rgba(201,164,92,.2)}.cd .du{font:italic 13px var(--body);color:var(--mut)}
+.cast{margin-left:auto;min-width:64px;min-height:44px;padding:0 14px;border:1px solid var(--sc);color:var(--sc);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase}.cast:active{background:var(--sc);color:#0b0a08}
+.sx .pips{flex-wrap:nowrap}.sxr .x.lv-up,.idn .lv-up{min-height:44px;padding:0 14px;border:1px solid var(--ln2);color:var(--gold2);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;margin-left:0}.idn .lv-up{display:block;margin:8px 0 0}.lud form{max-height:90vh;overflow:auto}.lu{margin:8px 0}.sub2{margin:-6px 0 8px;font:italic 15px var(--body);color:var(--gold)}
 .sl2{font:inherit;color:inherit;text-align:left;padding:0;min-height:30px;text-decoration:underline;text-decoration-color:rgba(201,164,92,.5);text-underline-offset:3px}
 @media (max-width:899px),(orientation:portrait){
   body{overflow:auto}#app{height:auto;min-height:100vh}
@@ -222,7 +234,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.6.1";
+const VER = "1.8.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short", "short rest"], l: ["Long", "long rest"], h: ["Half", "half on a long rest"], n: ["Manual", "manual"] };
@@ -232,7 +244,7 @@ function uid() { return Math.random().toString(36).slice(2, 9); }
 /* Hojas de personaje (fuente: hoja física de cada jugador) */
 const HOJAS = {
   dieter: {
-    full: "Dieter Ulgër", race: "Human", bg: "Soldier", align: "True Neutral", player: "Tom",
+    full: "Dieter Ulgër", cls: "Paladin", subclass: "Oath of Vengeance", lvl: 5, race: "Human", bg: "Soldier", align: "True Neutral", player: "Tom",
     init: -2, speed: "30 ft", prof: 3, pp: 10, hd: "d10",
     abil: [["STR", 18, 4, 4, 0], ["DEX", 6, -2, -2, 0], ["CON", 16, 3, 3, 0], ["INT", 12, 1, 1, 0], ["WIS", 11, 0, 3, 1], ["CHA", 16, 3, 6, 1]],
     skills: [["Acrobatics", "DEX", -2], ["Animal Handling", "WIS", 0], ["Arcana", "INT", 1], ["Athletics", "STR", 4], ["Deception", "CHA", 3], ["History", "INT", 1],
@@ -296,7 +308,8 @@ if ((S.v || 1) < 3) {   // v1.6: Fogón pasa a inglés; se traducen los nombres 
   S.chars.forEach(c => { (c.res || []).forEach(x => { if (RN[x.n]) x.n = RN[x.n]; }); c.conds = (c.conds || []).map(k => CN[k] || k); if (c.name === "Personaje") c.name = "Character"; });
   S.v = Math.max(S.v || 1, 3);
 }
-const hojaDe = c => c.repo ? HOJAS[c.repo] : c.sheet;
+const hojaBase = c => c.repo ? HOJAS[c.repo] : c.sheet;
+const hojaDe = c => { const h = hojaBase(c); return h && h.cls ? vista(c, h) : h; };
 let tSave;
 function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Could not save: out of storage."); } }, 150); }
 const $ = s => document.querySelector(s);
@@ -455,14 +468,14 @@ function roster() {
 }
 function ficha(c, tab) {
   const h = hojaDe(c);
-  if (tab === "hoja" && !h) tab = "combate";
-  const tabs = [["combate", "Combat"]].concat(h ? [["hoja", "Sheet"]] : []).concat([["spells", "Spells"], ["dossier", "Dossier"]]);
+  if (tab === "hoja" && !h) tab = "combate"; if (tab === "cards" && !spZ(c)) tab = "combate";
+  const tabs = [["combate", "Combat"]].concat(h ? [["hoja", "Sheet"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
   $("#app").innerHTML = barra(
     '<button class="ib" data-a="volver" aria-label="Back">' + I.back + "</button>" +
     '<div class="tt">' + (c.img ? '<span class="ava"><img src="' + esc(c.img) + '" alt=""></span>' : "") + "<h1>" + esc(c.name) + "<small>" + esc(c.sub) + "</small></h1></div>" +
     '<nav class="seg">' + tabs.map(([k, t]) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t + "</button>").join("") + "</nav>",
     botonesDer(c)) + '<main class="main" id="cuerpo"></main>';
-  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "hoja") hoja(c, h); else combate(c);
+  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "cards") cartas(c); else if (tab === "hoja") hoja(c, h); else combate(c);
 }
 function anillo(pct) {
   const R = 68, L = 2 * Math.PI * R;
@@ -517,7 +530,7 @@ function hoja(c, h) {
   const nivel = n => ["", "1st level", "2nd level", "3rd level", "4th level", "5th level"][n] || n + "th level";
   const sp = h.spell;
   $("#cuerpo").innerHTML = '<div class="hj">' +
-    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Player: " + esc(h.player) : "") + "</p>" +
+    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + (h.cls ? '<button class="x lv-up" data-a="levelup">Level up</button>' : "") + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Player: " + esc(h.player) : "") + "</p>" +
     '<div class="abil">' + h.abil.map(a => "<div><small>" + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Saving throw">' + dot(a[4]) + "save " + sg(a[3]) + "</em></div>").join("") + "</div>" +
     '<p class="lbl">Skills</p><ul class="skl">' + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b>" + esc(k[0]) + "<small>" + k[1] + "</small></li>").join("") + "</ul>" +
     '<p class="mini">Proficiency ' + sg(h.prof) + " · Passive Perception " + h.pp + " · Hit Dice " + esc(h.hd) + "</p></section>" +
@@ -623,20 +636,22 @@ function spLista() {
   }).join("") : '<li class="hint">No spells match.</li>';
   const n = $("#spcnt"); if (n && z) n.textContent = "Prepared " + prep.size + " / " + z.prep + " · ◆ oath spells are always prepared";
 }
+function spHTML(x, conPrep) {
+  const c = byId(ruta().id), z = spZ(c), ot = oathSet(c).has(x.n), pr = prepDe(c).some(p => p[0] === x.n);
+  const pb = z && conPrep ? '<button class="pb' + (ot ? " ot" : pr ? " on" : "") + '" data-prep="' + esc(x.n) + '">' + (ot ? "◆ Oath spell · always prepared" : pr ? "✓ Prepared · tap to unprepare" : "Prepare this spell") + "</button>" : "";
+  return pb + '<h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + (x.l ? " " + x.s.toLowerCase() : " " + x.s.toLowerCase() + " (cantrip)") + (x.ri ? " · ritual" : "") + (x.k ? " · concentration" : "") + " · " + x.cl.split(" ").map(k => CLS[k]).join(", ") + "</p>" +
+    '<div class="spg"><div><small>Casting time</small><b>' + esc(x.t) + "</b></div><div><small>Range</small><b>" + esc(x.r) + "</b></div><div><small>Components</small><b>" + esc(x.c) + "</b></div><div><small>Duration</small><b>" + (x.k ? "Conc., " : "") + esc(x.d.replace(/^Up to /, "up to ")) + "</b></div></div>" +
+    (x.own ? '<p class="mini">Not in the free SRD: this is a short summary in my own words. Check the PHB for the exact text.</p>' : "") +
+    '<div class="spx">' + spText(x.x) + (x.h ? "<p><b>At higher levels.</b> " + spInline(x.h.replace(/^At Higher Levels\.\s*/i, "")) + "</p>" : "") + "</div>" + spCred();
+}
 function spDetalle() {
   const el = $("#sd"), x = sp.sel && SPELLS.find(s => s.n === sp.sel);
   if (!x) {
     el.innerHTML = '<p class="lbl">Spellcasting basics</p>' + GLOSS.map(g => '<div class="ft"><b>' + g[0] + "</b><p>" + esc(g[1]) + "</p></div>").join("") +
-      '<p class="mini">Pick a spell on the left to read it. ★ marks this character\'s spells; C = concentration, R = ritual.</p>' + spCred();
+      '<p class="mini">Pick a spell on the left to read it. Tick the box to prepare it; ◆ = oath spell. C = concentration, R = ritual.</p>' + spCred();
     return;
   }
-  el.scrollTop = 0;
-  const c = byId(ruta().id), z = spZ(c), ot = oathSet(c).has(x.n), pr = prepDe(c).some(p => p[0] === x.n);
-  const pb = z ? '<button class="pb' + (ot ? " ot" : pr ? " on" : "") + '" data-prep="' + esc(x.n) + '">' + (ot ? "◆ Oath spell · always prepared" : pr ? "✓ Prepared · tap to unprepare" : "Prepare this spell") + "</button>" : "";
-  el.innerHTML = pb + '<h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + (x.l ? " " + x.s.toLowerCase() : " " + x.s.toLowerCase() + " (cantrip)") + (x.ri ? " · ritual" : "") + (x.k ? " · concentration" : "") + " · " + x.cl.split(" ").map(k => CLS[k]).join(", ") + "</p>" +
-    '<div class="spg"><div><small>Casting time</small><b>' + esc(x.t) + "</b></div><div><small>Range</small><b>" + esc(x.r) + "</b></div><div><small>Components</small><b>" + esc(x.c) + "</b></div><div><small>Duration</small><b>" + (x.k ? "Conc., " : "") + esc(x.d.replace(/^Up to /, "up to ")) + "</b></div></div>" +
-    (x.own ? '<p class="mini">Not in the free SRD: this is a short summary in my own words. Check the PHB for the exact text.</p>' : "") +
-    '<div class="spx">' + spText(x.x) + (x.h ? "<p><b>At higher levels.</b> " + spInline(x.h.replace(/^At Higher Levels\.\s*/i, "")) + "</p>" : "") + "</div>" + spCred();
+  el.scrollTop = 0; el.innerHTML = spHTML(x, true);
 }
 function spCred() { return '<p class="cred">Spell text: System Reference Document 5.1, © Wizards of the Coast LLC, licensed under CC BY 4.0. Spells and rules belong to the Player’s Handbook; for the full PHB use your own copy.</p>'; }
 async function spells(c) {
@@ -655,6 +670,179 @@ async function spells(c) {
   $("#spq").addEventListener("input", e => { sp.q = e.target.value; spLista(); });
   $("#spc").addEventListener("change", e => { sp.cls = e.target.value; spLista(); });
   const sel = $("#sli .on"); if (sel) sel.scrollIntoView({ block: "center" });
+}
+
+
+/* ============ Spell cards (the character's own spells, quick to use at the table) ============ */
+const SCH = {
+  Abjuration: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/>',
+  Conjuration: '<circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/>',
+  Divination: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  Enchantment: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',
+  Evocation: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  Illusion: '<path d="M3 12c3-6 15-6 18 0-3 6-15 6-18 0z"/><path d="M9 12h.01M15 12h.01"/>',
+  Necromancy: '<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1 4 3 5v4h8v-4c2-1 3-2.5 3-5a7 7 0 0 0-7-7z"/><path d="M9.5 11h.01M14.5 11h.01"/>',
+  Transmutation: '<path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/>'
+};
+const SCOL = { Abjuration: "#6fa8dc", Conjuration: "#b48cff", Divination: "#e8cc8f", Enchantment: "#ff7f9f", Evocation: "#ff8a2a", Illusion: "#8fd3c4", Necromancy: "#a0a0aa", Transmutation: "#9bd35a" };
+const SHAPE = {
+  self: ["Self", '<circle cx="12" cy="7" r="3"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/>'],
+  touch: ["Touch", '<path d="M9 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4c0 4-2.5 6-6 6s-4.5-2-6-4.5L4 14a1.5 1.5 0 0 1 2.4-1.6L9 15"/>'],
+  target: ["Target", '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'],
+  sphere: ["Sphere", '<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.5" ry="8.5"/><path d="M3.5 12h17"/>'],
+  cone: ["Cone", '<path d="M3 12 21 4v16z"/>'],
+  cube: ["Cube", '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>'],
+  line: ["Line", '<path d="M3 12h16"/><path d="m15 8 4 4-4 4"/>'],
+  cyl: ["Cylinder", '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6"/>']
+};
+const SHORT = {
+  "Bane": "Up to 3 creatures: CHA save or −1d4 on attacks and saves.",
+  "Bless": "Up to 3 creatures add +1d4 to attack rolls and saves.",
+  "Command": "One-word order: WIS save or the target obeys on its next turn.",
+  "Cure Wounds": "Touch: heal 1d8 + CHA modifier.",
+  "Divine Favor": "Your weapon hits deal +1d4 radiant.",
+  "Heroism": "Immune to fear and gain temp HP every turn.",
+  "Hunter's Mark": "Mark a target: +1d6 on your weapon hits. Moves on when it dies.",
+  "Searing Smite": "Next melee hit: +1d6 fire and the target keeps burning.",
+  "Shield of Faith": "+2 AC to one creature you can see.",
+  "Aid": "Up to 3 creatures: +5 max and current HP for 8 hours.",
+  "Find Steed": "Summon a loyal steed spirit; it shares your self-spells.",
+  "Hold Person": "WIS save or a humanoid is paralyzed; repeats the save each turn.",
+  "Misty Step": "Bonus action: teleport up to 30 ft to a space you can see.",
+  "Lesser Restoration": "Cure a disease or one condition: blinded, deafened, paralyzed, poisoned.",
+  "Zone of Truth": "Creatures in the zone can't lie on a failed CHA save.",
+  "Haste": "+2 AC, double speed, advantage on DEX saves and an extra action.",
+  "Protection from Energy": "Resistance to acid, cold, fire, lightning or thunder.",
+  "Banishment": "CHA save or the target is banished to another plane.",
+  "Dimension Door": "Teleport yourself (and one willing creature) up to 500 ft.",
+  "Hold Monster": "Like Hold Person, but on any creature.",
+  "Scrying": "Spy on a creature on your plane through a magical sensor."
+};
+function areaDe(x) {
+  const t = x.x.toLowerCase();
+  const m = /(\d+)-foot(?:-radius)?[ -](sphere|cone|cube|line|cylinder|radius)|(\d+)-foot[- ]radius/.exec(t) || /(sphere|cone|cube|cylinder)\b/.exec(t);
+  const kind = m ? (m[2] || m[1] || "sphere") : "";
+  if (/sphere|radius/.test(kind) || /-foot radius/.test(t)) return "sphere";
+  if (/cone/.test(kind)) return "cone"; if (/cube/.test(kind)) return "cube"; if (/line/.test(kind)) return "line"; if (/cylinder/.test(kind)) return "cyl";
+  if (/^self/i.test(x.r)) return "self"; if (/^touch/i.test(x.r)) return "touch";
+  return "target";
+}
+const svg = (p, c) => '<svg class="' + (c || "ic") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
+function resNivel(c, n) { const nm = ["", "1st", "2nd", "3rd", "4th", "5th"][n] + "-level slots"; return c.res.find(r => r.n === nm); }
+function castSpell(c, name) {
+  const x = SPELLS.find(s => s.n === name); if (!x) return;
+  if (x.l > 0) {
+    let r = null; for (let n = x.l; n <= 5 && !r; n++) { const q = resNivel(c, n); if (q && q.cur > 0) r = q; }
+    if (!r) return toast("No spell slots left for " + x.n + ".", 3000);
+    cambiar(c, () => { r.cur--; if (x.k) c.conc = true; });
+    toast(x.n + " cast" + (r !== resNivel(c, x.l) ? " with a higher slot" : "") + (x.k ? " · concentrating" : "") + ".", 2200);
+  } else cambiar(c, () => { if (x.k) c.conc = true; });
+}
+function carta(x, c, ot) {
+  const col = SCOL[x.s] || "#c9a45c", sh = SHAPE[areaDe(x)], rng = /^(self|touch)/i.test(x.r) ? "" : x.r;
+  const t = /bonus/i.test(x.t) ? "Bonus" : /reaction/i.test(x.t) ? "Reaction" : /^1 action/i.test(x.t) ? "Action" : x.t.replace(/^1 /, "");
+  const ef = SHORT[x.n] || (x.x.split(/(?<=[.!?])\s/)[0] || "").slice(0, 118);
+  return '<article class="cd" style="--sc:' + col + '" data-sp="' + esc(x.n) + '" tabindex="0"><header><span class="sch">' + svg(SCH[x.s] || SCH.Evocation) + "</span><b>" + esc(x.n) + '</b><i class="lv">' + (ot ? "◆" : "") + (x.l || "C") + "</i></header>" +
+    '<div class="shp">' + svg(sh[1], "sh") + "<span><b>" + sh[0] + "</b>" + (rng ? " " + esc(rng) : "") + "</span></div>" +
+    '<p class="ef">' + esc(ef) + "</p>" +
+    '<footer><span class="tg">' + t + "</span>" + (x.k ? '<span class="tg c" title="Concentration">Conc.</span>' : "") + (x.ri ? '<span class="tg">Ritual</span>' : "") +
+    '<span class="du">' + esc(x.d.replace(/^Up to /, "≤ ").replace("Instantaneous", "Instant")) + '</span><button class="cast" data-cast="' + esc(x.n) + '">Cast</button></footer></article>';
+}
+async function cartas(c) {
+  const z = spZ(c), el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Opening the spellbook…</p></div>';
+  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not load the spells. Check your connection the first time; after that they are saved.</p></div>'; return; }
+  if (ruta().id !== c.id || ruta().tab !== "cards") return;
+  const oath = oathSet(c), mx = maxSlot(z), have = new Map();
+  z.oath.forEach(o => have.set(o[0], 1)); prepDe(c).forEach(p => have.set(p[0], 0));
+  const lista = SPELLS.filter(x => have.has(x.n) && x.l <= mx);
+  const slots = [1, 2, 3, 4, 5].map(n => resNivel(c, n)).filter(Boolean).map(r => '<div class="sx" data-r="' + r.id + '"><b>' + r.n.replace(" slots", "").replace("-level", "") + '</b><div class="pips">' + Array.from({ length: r.max }, (_, i) => '<button class="pip' + (i < r.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(r.n) + " " + (i + 1) + '"></button>').join("") + "</div></div>").join("");
+  const por = n => lista.filter(x => x.l === n);
+  const sec = [0, 1, 2, 3, 4, 5].filter(n => por(n).length).map(n => '<h3>' + (n ? ordn(n) : "Cantrips") + '</h3><div class="cds">' + por(n).map(x => carta(x, c, oath.has(x.n))).join("") + "</div>").join("");
+  el.innerHTML = '<div class="cdw fr col"><div class="sxr">' + slots + '<button class="x" data-a="goto-codex">Prepared · Codex</button><button class="x lv-up" data-a="levelup">Level up</button></div>' + (sec || '<p class="hint">No prepared spells yet. Open the Codex and tick the ones you prepare.</p>') +
+    '<p class="mini">Tap a card for the full text. Cast spends a slot of that level (or higher) and starts concentration. Spell text: SRD 5.1, CC BY 4.0.</p></div>';
+}
+
+
+/* ============ Level up (PHB 2014): Paladin · Oath of Vengeance. Other classes still use their fixed level-5 sheet. ============ */
+const PAL_SLOTS = { 5: [4, 2], 6: [4, 2], 7: [4, 3], 8: [4, 3], 9: [4, 3, 2], 10: [4, 3, 2], 11: [4, 3, 3], 12: [4, 3, 3], 13: [4, 3, 3, 1], 14: [4, 3, 3, 1], 15: [4, 3, 3, 2], 16: [4, 3, 3, 2], 17: [4, 3, 3, 3, 1], 18: [4, 3, 3, 3, 1], 19: [4, 3, 3, 3, 2], 20: [4, 3, 3, 3, 2] };
+const OATH_LATER = [[9, "Haste", 3], [9, "Protection from Energy", 3], [13, "Banishment", 4], [13, "Dimension Door", 4], [17, "Hold Monster", 5], [17, "Scrying", 5]];
+/* Features gained per level: [name, short rule, PHB page] */
+const PAL_LV = {
+  6: [["Aura of Protection", "You and friendly creatures within 10 ft add your CHA modifier (minimum +1) to saving throws while you are conscious.", "PHB 85"]],
+  7: [["Relentless Avenger", "When you hit with an opportunity attack, you can move up to half your speed right after it, as part of the same reaction, without provoking opportunity attacks.", "PHB 88"]],
+  8: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat if your DM allows it.", "PHB 85"]],
+  9: [["Third-level spell slots", "New slots; the oath spells Haste and Protection from Energy are always prepared.", "PHB 84, 88"]],
+  10: [["Aura of Courage", "You and friendly creatures within 10 ft can't be frightened while you are conscious.", "PHB 85"]],
+  11: [["Improved Divine Smite", "Every melee weapon hit deals an extra 1d8 radiant damage (on top of Divine Smite).", "PHB 85"]],
+  12: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
+  13: [["Fourth-level spell slots", "New slots; the oath spells Banishment and Dimension Door are always prepared.", "PHB 84, 88"]],
+  14: [["Cleansing Touch", "Action: end one spell on yourself or a willing creature you touch. Uses: CHA modifier (minimum 1) per long rest.", "PHB 85"]],
+  15: [["Soul of Vengeance", "When a creature under your Vow of Enmity hits or misses with an attack, you can use your reaction to make a melee weapon attack against it.", "PHB 88"]],
+  16: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
+  17: [["Fifth-level spell slots", "New slots; the oath spells Hold Monster and Scrying are always prepared.", "PHB 84, 88"]],
+  18: [["Aura Improvements", "Aura of Protection and Aura of Courage now reach 30 ft.", "PHB 85"]],
+  19: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
+  20: [["Avenging Angel", "Action, once per long rest: for 1 hour you get a 60 ft fly speed and a 30 ft aura of menace. Enemies entering or starting their turn there make a WIS save or are frightened of you for 1 minute (attacks against them have advantage).", "PHB 88"]]
+};
+const ASI_LV = [4, 8, 12, 16, 19];
+const modDe = n => Math.floor((n - 10) / 2);
+const profDe = l => 2 + Math.floor((l - 1) / 4);
+function lvlDe(c) { const h = hojaBase(c); return c.lvl || h.lvl; }
+function vista(c, h) {
+  const lvl = lvlDe(c); if (lvl === h.lvl && !c.asi) return h;
+  const asi = c.asi || {}, prof = profDe(lvl), M = {};
+  const abil = h.abil.map(a => { const sc = a[1] + (asi[a[0]] || 0), m = modDe(sc); M[a[0]] = m; return [a[0], sc, m, m + (a[4] ? prof : 0), a[4]]; });
+  const sl = PAL_SLOTS[lvl] || PAL_SLOTS[5], z = h.spell;
+  const nuevas = []; for (let n = 6; n <= lvl; n++) (PAL_LV[n] || []).forEach(f => { if (!/Ability Score|spell slots/.test(f[0])) nuevas.push([f[0], "Level " + n, f[1]]); });
+  return Object.assign({}, h, { prof, init: M.DEX, abil, pp: 10 + M.WIS,
+    skills: h.skills.map(k => [k[0], k[1], M[k[1]] + (k[3] ? prof : 0), k[3]]),
+    attacks: h.attacks.map(a => [a[0], "+" + (M.STR + prof), a[2].replace(/\+ -?\d+/, "+ " + M.STR), a[3]]),
+    feats: h.feats.concat(nuevas),
+    spell: Object.assign({}, z, { dc: 8 + prof + M.CHA, atk: "+" + (prof + M.CHA), prep: Math.max(1, M.CHA + Math.floor(lvl / 2)), slots: sl.map((n, i) => [i + 1, n]),
+      oath: z.oath.concat(OATH_LATER.filter(o => lvl >= o[0]).map(o => [o[1], o[2]])), later: OATH_LATER.filter(o => lvl < o[0]).map(o => o[1]) }) });
+}
+function levelUp(c) {
+  const h = hojaBase(c), v = hojaDe(c), lvl = lvlDe(c), nx = lvl + 1;
+  if (!h || !h.cls) return toast("Level-up guidance is ready for Dieter (Paladin) for now.", 3200);
+  if (lvl >= 20) return toast("Level 20 is the cap.");
+  const conMod = v.abil.find(a => a[0] === "CON")[2], chaMod = v.abil.find(a => a[0] === "CHA")[2];
+  const asiN = [8, 12, 16, 19].includes(nx);
+  const feats = (PAL_LV[nx] || []).map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + f[2] + "</small><p>" + esc(f[1]) + "</p></div>").join("");
+  const sl = PAL_SLOTS[nx], antes = PAL_SLOTS[lvl];
+  const cambio = sl.map((n, i) => (n !== (antes[i] || 0)) ? ["1st", "2nd", "3rd", "4th", "5th"][i] + ": " + (antes[i] || 0) + " → " + n : null).filter(Boolean);
+  const prox = [1, 2, 3].map(k => nx + k).filter(n => n <= 20 && PAL_LV[n]).map(n => "<b>" + n + "</b> " + PAL_LV[n].map(f => esc(f[0])).join(", ")).join(" · ");
+  const ab = ["STR", "DEX", "CON", "INT", "WIS", "CHA"], opt = ab.map(a => "<option>" + a + "</option>").join("");
+  dialogo('<h2>Level up · ' + lvl + " → " + nx + "</h2><p class=\"sub2\">" + esc(h.cls + " · " + h.subclass) + " · PHB 2014</p>" +
+    '<div class="lu"><p class="lbl">Hit points</p><label class="fld">Roll 1d10 (or leave empty for the average: 6)<input name="roll" type="number" inputmode="numeric" min="1" max="10" placeholder="average 6"></label><p class="mini">You gain the roll (or 6) + CON modifier (' + sg(conMod) + ") — the form shows the new maximum when you confirm.</p>" +
+    '<p class="lbl">New at level ' + nx + "</p>" + (feats || '<p class="hint">No new class feature.</p>') +
+    (profDe(nx) !== profDe(lvl) ? '<p class="mini"><b>Proficiency bonus</b> rises to ' + sg(profDe(nx)) + ": attacks, skills, saves and spell DC update by themselves.</p>" : "") +
+    (cambio.length ? '<p class="mini"><b>Spell slots:</b> ' + cambio.join(" · ") + "</p>" : "") +
+    '<p class="mini"><b>Prepared spells:</b> CHA modifier + half your Paladin level (rounded down) = <b>' + Math.max(1, chaMod + Math.floor(nx / 2)) + "</b>. Check the Spells → Codex tab to change them.</p>" +
+    '<p class="mini"><b>Lay on Hands:</b> pool becomes ' + 5 * nx + " HP. <b>Hit Dice:</b> " + nx + "d10.</p>" +
+    (asiN ? '<p class="lbl">Ability Score Improvement</p><div class="row2"><label class="fld">+1 to<select name="a1"><option value="">—</option>' + opt + '</select></label><label class="fld">and +1 to (same = +2)<select name="a2"><option value="">—</option>' + opt + '</select></label></div><p class="mini">Prefer a feat? Skip this and tell Claude which one.</p>' : "") +
+    (prox ? '<p class="mini">Coming up: ' + prox + "</p>" : "") + "</div>" +
+    '<div class="btns"><button type="button" data-x="cancel">Not yet</button><button class="pri">Level up to ' + nx + "</button></div>", f => {
+      const roll = parseInt(f.roll.value, 10), base = isNaN(roll) ? 6 : Math.max(1, Math.min(10, roll));
+      const a1 = f.a1 ? f.a1.value : "", a2 = f.a2 ? f.a2.value : "";
+      if (asiN && !a1 && !a2) { toast("Pick your Ability Score Improvement (or cancel and use a feat).", 3200); return false; }
+      aplicarNivel(c, nx, base, a1, a2);
+    }).classList.add("lud");
+}
+function aplicarNivel(c, nx, hpBase, a1, a2) {
+  const h = hojaBase(c), antes = hojaDe(c), lvl = lvlDe(c);
+  cambiar(c, () => {
+    c.asi = Object.assign({}, c.asi); [a1, a2].forEach(a => { if (a) c.asi[a] = (c.asi[a] || 0) + 1; });
+    c.lvl = nx; const v = hojaDe(c), M = k => v.abil.find(a => a[0] === k)[2], M0 = k => antes.abil.find(a => a[0] === k)[2];
+    const gain = hpBase + M("CON") + (M("CON") - M0("CON")) * lvl;
+    if (c.hp.max != null) { c.hp.max += gain; c.hp.cur = Math.min(c.hp.max, c.hp.cur + gain); }
+    const subir = (nombre, max, rest) => { const r = c.res.find(x => x.n === nombre); if (r) { const d = max - r.max; r.max = max; if (d > 0) r.cur = Math.min(max, r.cur + d); else r.cur = Math.min(r.cur, max); } else c.res.push({ id: uid(), n: nombre, cur: max, max, rest }); };
+    PAL_SLOTS[nx].forEach((n, i) => subir(["1st", "2nd", "3rd", "4th", "5th"][i] + "-level slots", n, "l"));
+    subir("Lay on Hands", 5 * nx, "l"); subir("Hit Dice (d10)", nx, "h"); subir("Divine Sense", 1 + M("CHA"), "l");
+    if (nx >= 14) subir("Cleansing Touch", Math.max(1, M("CHA")), "l");
+    if (nx >= 20) subir("Avenging Angel", 1, "l");
+    c.sub = h.cls + " · Level " + nx; if (c.prep && c.prep.length > v.spell.prep) c.prep.length = v.spell.prep;
+  });
+  toast("Level " + nx + "! " + (h.cls) + " · check the Spells tab for new slots and prepared spells.", 4200);
 }
 
 function cambiar(c, fn) { fn(); save(); render(); }
@@ -691,10 +879,12 @@ function descanso(c, largo) {
   toast(largo && hr < 6 ? "Long rest at " + hr + " in the morning… even dragons sleep 🌙" : largo ? "Long rest: everything recovered." : "Short rest: short-rest resources recovered. You can spend Hit Dice to heal.", largo && hr < 6 ? 4200 : 2600);
 }
 document.addEventListener("click", e => {
-  const t = e.target.closest("button,[data-a]"); if (!t) return;
+  const t = e.target.closest("button,[data-a],.cd"); if (!t) return;
   const { id, tab } = ruta(); const c = id && byId(id); const d = t.dataset;
   if (d.go) return ir("#/p/" + d.go + "/combate");
+  if (d.cast && c) return castSpell(c, d.cast);
   if (d.prep && c) return prepToggle(c, d.prep);
+  if (d.sp && c && tab === "cards") { const x = SPELLS && SPELLS.find(s => s.n === d.sp); if (x) dialogo(spHTML(x, false) + '<div class="btns"><button type="button" data-x="cancel">Close</button></div>', () => {}); return; }
   if (d.sp && c) { sp.sel = d.sp; if (tab !== "spells") { sp.keep = 1; return ir("#/p/" + id + "/spells"); } document.querySelectorAll(".sli button").forEach(b => b.classList.toggle("on", b.dataset.sp === d.sp)); return spDetalle(); }
   if (d.lv !== undefined && c) { sp.lvl = d.lv === "all" ? "all" : +d.lv; document.querySelectorAll("#splv button").forEach(b => b.classList.toggle("on", b.dataset.lv === d.lv)); return spLista(); }
   if (d.tab) return ir("#/p/" + id + "/" + d.tab);
@@ -707,6 +897,8 @@ document.addEventListener("click", e => {
   if (d.ds && c) { const k = d.ds[0], i = +d.ds[1]; return cambiar(c, () => { c.ds[k] = Math.max(0, Math.min(3, c.ds[k] + (i < c.ds[k] ? -1 : 1))); if (c.ds.s === 3) toast("Three successes: stable."); if (c.ds.f === 3) toast("Three failures… rest in peace.", 3500); }); }
   switch (d.a) {
     case "volver": return ir("#/");
+    case "levelup": return levelUp(c);
+    case "goto-codex": return ir("#/p/" + id + "/spells");
     case "spmine": sp.mine = !sp.mine; t.classList.toggle("on", sp.mine); return spLista();
     case "wake": return wake(!S.wake);
     case "menu": return menu();
