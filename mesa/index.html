@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Fogón · Růnica</title>
+<title>Tomo · Růnica</title>
 <meta name="theme-color" content="#0b0a08">
-<meta name="description" content="Fogón, by Růnica: the D&D table with characters, HP, resources, spells and dossiers. Light and offline.">
+<meta name="description" content="Tomo, de Růnica: la mesa de D&D con personajes, HP, recursos, spells y dossiers. Liviana y sin conexión.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -215,6 +215,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cd footer{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.cd .tg{padding:2px 7px;border:1px solid var(--ln2);font:600 10px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}.cd .tg.c{background:rgba(201,164,92,.2)}.cd .du{font:italic 13px var(--body);color:var(--mut)}
 .cast{margin-left:auto;min-width:64px;min-height:44px;padding:0 14px;border:1px solid var(--sc);color:var(--sc);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase}.cast:active{background:var(--sc);color:#0b0a08}
 .sx .pips{flex-wrap:nowrap}.sxr .x.lv-up,.idn .lv-up{min-height:44px;padding:0 14px;border:1px solid var(--ln2);color:var(--gold2);font:600 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;margin-left:0}.idn .lv-up{display:block;margin:8px 0 0}.lud form{max-height:90vh;overflow:auto}.lu{margin:8px 0}.sub2{margin:-6px 0 8px;font:italic 15px var(--body);color:var(--gold)}
+.cd .st{margin:0;font:600 9.5px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--sc)}
+.cd{min-height:250px}.cd.oath{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(201,164,92,.35),0 0 14px rgba(201,164,92,.14)}.cd.oath .st{color:var(--gold2)}
+.cd.av{border-style:dashed;border-top-style:dashed;background:transparent;opacity:.7}.cd.av .ef{color:var(--mut)}.cd.av .sch,.cd.av .sh,.cd.av .lv{filter:grayscale(.7)}
+.cast.prp{border-style:dashed}
+.cfr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:10px 0 2px}.cfr .mini{margin:0}.cfr .seg button{min-height:44px;padding:0 16px}
+.rsm .st{margin:0 0 4px;font:600 11px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--sc)}.rsm .det{margin:0 0 4px;font-size:18px;line-height:1.5}.rsm .spn{margin:0}
 .sl2{font:inherit;color:inherit;text-align:left;padding:0;min-height:30px;text-decoration:underline;text-decoration-color:rgba(201,164,92,.5);text-underline-offset:3px}
 @media (max-width:899px),(orientation:portrait){
   body{overflow:auto}#app{height:auto;min-height:100vh}
@@ -234,10 +240,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.8.0";
+const VER = "1.9.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
-const REST = { s: ["Short", "short rest"], l: ["Long", "long rest"], h: ["Half", "half on a long rest"], n: ["Manual", "manual"] };
+const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
 const CONDS = ["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious"];
 const r = (n, max, rest) => ({ id: uid(), n, cur: max, max, rest });
 function uid() { return Math.random().toString(36).slice(2, 9); }
@@ -252,26 +258,26 @@ const HOJAS = {
       ["Performance", "CHA", 3], ["Persuasion", "CHA", 3], ["Religion", "INT", 1], ["Sleight of Hand", "DEX", -2], ["Stealth", "DEX", -2], ["Survival", "WIS", 0]],
     attacks: [["Greatsword", "+7", "2d6 + 4 slashing", "Heavy, two-handed"], ["Javelin", "+7", "1d6 + 4 piercing", "Thrown 30/120 ft"]],
     items: [["Gauntlet of Lightning", "Wondrous item, uncommon · attuned",
-      ["<b>Use.</b> While wearing the gauntlet, your melee weapon attacks deal <b>+1d6 lightning</b> on a hit.",
-       "<b>Recharge.</b> Dealing that extra damage discharges it. At the start of each of your turns, roll 1d6: on a <b>5 or 6</b> it recharges (once per turn), and the extra damage goes to the next hit you choose.",
-       "<b>Fragile.</b> If you roll a critical hit while it is charged, the discharge damages it. It can take <b>3 crits</b>: on the third it is destroyed for good. If you repair it before then, the count resets to zero."]]],
-    feats: [["Divine Sense", "Action · CHA + 1 per day", "You detect celestials, fiends, undead and consecrated or desecrated places within 60 ft."],
-      ["Lay on Hands", "Action · pool 25", "Touch a creature and heal from the pool, or spend 5 HP to cure a disease or poison."],
-      ["Divine Smite", "On hit", "Spend a slot: <b>2d8 radiant</b> extra with a 1st-level slot, +1d8 for each level above."],
-      ["Great Weapon Fighting", "Passive", "Reroll 1s and 2s on damage with two-handed melee weapons."],
-      ["Divine Health", "Passive", "Immune to disease."],
-      ["Extra Attack", "Passive", "Attack twice when you take the Attack action."],
-      ["Channel Divinity", "1 per rest", "<b>Abjure Enemy</b> (Action): one creature (WIS save) is Frightened and has speed 0 for 1 minute. <b>Vow of Enmity</b> (Bonus Action): advantage on attacks against one creature for 1 minute."]],
+      ["<b>Uso.</b> Con el guantelete puesto, tus ataques melee con arma hacen <b>+1d6 lightning</b> al pegar.",
+       "<b>Recarga.</b> Cuando hace ese daño extra se descarga. Al inicio de cada uno de tus turnos tirás 1d6: con <b>5 o 6</b> se recarga (una vez por turno), y el daño va al próximo golpe que elijas.",
+       "<b>Fragilidad.</b> Si sacás un crítico con el guantelete cargado, la descarga lo daña. Aguanta <b>3 críticos</b>: al tercero se destruye para siempre. Si lo reparás antes, el conteo vuelve a cero."]]],
+    feats: [["Divine Sense", "Action · CHA + 1 por día", "Detectás celestials, fiends, undead y lugares consagrados o profanados a 60 ft."],
+      ["Lay on Hands", "Action · pool 25", "Tocás a una criatura y curás desde el pool, o gastás 5 HP del pool para curar una enfermedad o un veneno."],
+      ["Divine Smite", "Al pegar", "Gastás un slot: <b>2d8 radiant</b> extra con un slot de 1st level, +1d8 por cada nivel más."],
+      ["Great Weapon Fighting", "Pasiva", "Volvés a tirar los 1 y 2 del daño con armas melee a dos manos."],
+      ["Divine Health", "Pasiva", "Inmune a las enfermedades."],
+      ["Extra Attack", "Pasiva", "Atacás dos veces cuando hacés la acción Attack."],
+      ["Channel Divinity", "1 por rest", "<b>Abjure Enemy</b> (Action): una criatura (WIS save) queda Frightened y con speed 0 por 1 minuto. <b>Vow of Enmity</b> (Bonus Action): advantage en los ataques contra una criatura por 1 minuto."]],
     spell: { prep: 5, dc: 14, atk: "+6", slots: [[1, 4], [2, 2]],
       oath: [["Bane", 1], ["Hunter's Mark", 1], ["Misty Step", 2], ["Hold Person", 2]],
       prepared: [["Cure Wounds", 1], ["Searing Smite", 1], ["Shield of Faith", 1], ["Aid", 2], ["Find Steed", 2]],
       later: ["Haste", "Protection from Energy", "Banishment", "Dimension Door", "Hold Monster", "Scrying"] },
-    equip: ["Arendal insignia", "150 GP from Ront", "1 healing potion (1d6)", "1 healing potion (2d4)"], gp: 100,
+    equip: ["Arendal insignia", "150 GP de Ront", "1 healing potion (1d6)", "1 healing potion (2d4)"], gp: 100,
     langs: "Common, Orc", profs: "All armor, Shield · Simple & Martial weapons",
-    traits: [["Personality", "Dieter is a stoic observer who analyzes every situation like an ancient rune. Beneath his cold, military exterior burns a volatile rage of blue flames. His presence is as silent and cutting as the ice of his native Arendal."],
-      ["Ideals", "His primary drive is absolute retribution against those responsible for the Shadow Pestilence. He seeks to honor his father Sven's legacy through service and the protection of the innocent. He believes a survivor's duty is to punish the darkness that others choose to ignore."],
-      ["Bonds", "His skeletal hand is the physical reminder of his failure and his primary focus for power. He is bound to Ront by a history of military rivalry and the shared tragedy of Nevandor. His commitment to the party is the final thread connecting him to the hope of Hazar."],
-      ["Flaws", "Haunted by survivor's guilt, he values his own life far less than the lives of others. He judges those who prioritize gold over survival with icy, immediate disdain. His thirst for vengeance often clouds his ability to offer mercy to his enemies."]],
+    traits: [["Personality", "Dieter es un observador estoico que analiza cada situación como una runa antigua. Bajo su exterior militar y frío arde una furia volátil de llamas azules. Su presencia es tan silenciosa y cortante como el hielo de su Arendal natal."],
+      ["Ideals", "Lo mueve la retribución absoluta contra los responsables de la Shadow Pestilence. Busca honrar el legado de su padre Sven con el servicio y la protección de los inocentes. Cree que el deber del sobreviviente es castigar la oscuridad que otros eligen ignorar."],
+      ["Bonds", "Su mano esquelética es el recordatorio físico de su fracaso y su principal fuente de poder. Lo une a Ront una historia de rivalidad militar y la tragedia compartida de Nevandor. Su compromiso con el grupo es el último hilo que lo ata a la esperanza de Hazar."],
+      ["Flaws", "Lo persigue la culpa del sobreviviente: valora su propia vida mucho menos que la de los demás. Juzga con desdén helado e inmediato a quienes ponen el oro por encima de la supervivencia. Su sed de venganza suele nublarle la capacidad de ser piadoso con sus enemigos."]],
   },
 };
 /* Estado inicial que viene de la hoja (HP, AC y recursos como estaban anotados) */
@@ -292,7 +298,7 @@ function base() {
   ].map(c => nuevo({ ...c, repo: c.slug, img: "img/" + c.slug + ".webp", ...(INICIO[c.slug] ? INICIO[c.slug]() : {}) }));
 }
 function nuevo(o) {
-  return Object.assign({ id: uid(), name: "Character", sub: "", motto: "", acc: COLORES[0], repo: null, text: null, img: null,
+  return Object.assign({ id: uid(), name: "Personaje", sub: "", motto: "", acc: COLORES[0], repo: null, text: null, img: null,
     hp: { cur: null, max: null, tmp: 0 }, ac: null, conds: [], conc: false, insp: false, exh: 0, ds: { s: 0, f: 0 }, res: [] }, o);
 }
 let S;
@@ -305,13 +311,13 @@ if ((S.v || 1) < 2) {   // v1.1: Dieter toma los datos de su hoja (una sola vez)
 if ((S.v || 1) < 3) {   // v1.6: Fogón pasa a inglés; se traducen los nombres ya guardados
   const RN = { "Slots de 1er nivel": "1st-level slots", "Slots de 2do nivel": "2nd-level slots", "Slots de 3er nivel": "3rd-level slots", "Guantelete cargado": "Gauntlet charged", "Guantelete: críticos que aguanta": "Gauntlet: crits it can take", "Poción 1d6": "Potion 1d6", "Poción 2d4": "Potion 2d4", "Nuevo recurso": "New resource" };
   const CN = { Cegado: "Blinded", Hechizado: "Charmed", Ensordecido: "Deafened", Asustado: "Frightened", Agarrado: "Grappled", Incapacitado: "Incapacitated", Paralizado: "Paralyzed", Petrificado: "Petrified", Envenenado: "Poisoned", Derribado: "Prone", Apresado: "Restrained", Aturdido: "Stunned", Inconsciente: "Unconscious" };
-  S.chars.forEach(c => { (c.res || []).forEach(x => { if (RN[x.n]) x.n = RN[x.n]; }); c.conds = (c.conds || []).map(k => CN[k] || k); if (c.name === "Personaje") c.name = "Character"; });
+  S.chars.forEach(c => { (c.res || []).forEach(x => { if (RN[x.n]) x.n = RN[x.n]; }); c.conds = (c.conds || []).map(k => CN[k] || k); });
   S.v = Math.max(S.v || 1, 3);
 }
 const hojaBase = c => c.repo ? HOJAS[c.repo] : c.sheet;
 const hojaDe = c => { const h = hojaBase(c); return h && h.cls ? vista(c, h) : h; };
 let tSave;
-function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Could not save: out of storage."); } }, 150); }
+function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No pude guardar: sin espacio."); } }, 150); }
 const $ = s => document.querySelector(s);
 try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -449,8 +455,8 @@ function render() {
 }
 function barra(izq, der) { return '<header class="top">' + izq + der + "</header>"; }
 function botonesDer(c) {
-  return '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Keep screen on">' + I.sun + "</button>" +
-    (c ? '<button class="ib" data-a="editar" aria-label="Edit character">' + I.pen + "</button>" : '<button class="ib" data-a="menu" aria-label="More options">' + I.dots + "</button>");
+  return '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Mantener la pantalla prendida">' + I.sun + "</button>" +
+    (c ? '<button class="ib" data-a="editar" aria-label="Editar personaje">' + I.pen + "</button>" : '<button class="ib" data-a="menu" aria-label="Más opciones">' + I.dots + "</button>");
 }
 function roster() {
   const cards = S.chars.map(c => {
@@ -458,20 +464,20 @@ function roster() {
     return '<button class="card fr" data-go="' + c.id + '">' +
       (c.img ? '<img src="' + esc(c.img) + '" alt="" decoding="async">' : '<span class="ph">' + esc(c.name[0] || "?") + "</span>") +
       '<span class="sh"></span>' + (c.hp.max ? '<span class="hpt">' + c.hp.cur + " / " + c.hp.max + "</span>" : "") +
-      '<span class="tx"><b>' + esc(c.name) + "</b><i>" + esc(c.sub || "No class") + "</i>" +
+      '<span class="tx"><b>' + esc(c.name) + "</b><i>" + esc(c.sub || "Sin clase") + "</i>" +
       (c.hp.max ? '<span class="hpb"><span style="width:' + pct + '%"></span></span>' : "") + "</span></button>";
   }).join("");
-  $("#app").innerHTML = barra('<div class="tt"><h1>Fogón<small>by Růnica · ' + S.chars.length + " character" + (S.chars.length === 1 ? "" : "s") + " · v" + VER + "</small></h1></div>", botonesDer(null)) +
-    '<div class="main"><div class="roster">' + cards + '<button class="add" data-a="nuevo"><span>' + I.plus + "Add character</span></button></div></div>";
+  $("#app").innerHTML = barra('<div class="tt"><h1>Tomo<small>de Růnica · ' + S.chars.length + " personaje" + (S.chars.length === 1 ? "" : "s") + " · v" + VER + "</small></h1></div>", botonesDer(null)) +
+    '<div class="main"><div class="roster">' + cards + '<button class="add" data-a="nuevo"><span>' + I.plus + "Agregar personaje</span></button></div></div>";
   const hr = new Date().getHours();   /* 🥚 ver docs/EASTER_EGGS.md */
   if (!roster.ya && (hr >= 20 || hr < 5)) { roster.ya = 1; const a = $("#app"); a.classList.add("fuego"); setTimeout(() => a.classList.remove("fuego"), 7000); }
 }
 function ficha(c, tab) {
   const h = hojaDe(c);
   if (tab === "hoja" && !h) tab = "combate"; if (tab === "cards" && !spZ(c)) tab = "combate";
-  const tabs = [["combate", "Combat"]].concat(h ? [["hoja", "Sheet"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
+  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
   $("#app").innerHTML = barra(
-    '<button class="ib" data-a="volver" aria-label="Back">' + I.back + "</button>" +
+    '<button class="ib" data-a="volver" aria-label="Volver">' + I.back + "</button>" +
     '<div class="tt">' + (c.img ? '<span class="ava"><img src="' + esc(c.img) + '" alt=""></span>' : "") + "<h1>" + esc(c.name) + "<small>" + esc(c.sub) + "</small></h1></div>" +
     '<nav class="seg">' + tabs.map(([k, t]) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t + "</button>").join("") + "</nav>",
     botonesDer(c)) + '<main class="main" id="cuerpo"></main>';
@@ -484,43 +490,43 @@ function anillo(pct) {
 }
 let kp = null;   // teclado de vida: null = cerrado, o "dmg" / "heal" / "tmp" / "" (sin elegir)
 function teclado() {
-  const t = { dmg: "Damage", heal: "Heal", tmp: "Temp HP" }[kp] || "HP";
-  return '<div class="kp"><p class="lbl">' + t + '</p><button class="cl" data-a="kpx" aria-label="Close">✕</button><div class="pad"><div class="v' + (valor === "20" ? " n20" : "") + '">' + (valor === "20" ? "20 ✦" : valor || "–") + "</div>" +
+  const t = { dmg: "Daño", heal: "Curar", tmp: "Temp HP" }[kp] || "HP";
+  return '<div class="kp"><p class="lbl">' + t + '</p><button class="cl" data-a="kpx" aria-label="Cerrar">✕</button><div class="pad"><div class="v' + (valor === "20" ? " n20" : "") + '">' + (valor === "20" ? "20 ✦" : valor || "–") + "</div>" +
     [1, 2, 3, "⌫", 4, 5, 6, 0, 7, 8, 9, "C"].map(k => '<button data-k="' + k + '">' + k + "</button>").join("") + "</div>" +
-    '<div class="acts">' + (kp ? '<button class="' + { dmg: "dmg", heal: "heal", tmp: "tmpb" }[kp] + '" data-a="' + kp + '" style="grid-column:1/-1">Apply ' + t.toLowerCase() + "</button>"
-      : '<button class="dmg" data-a="dmg">Damage</button><button class="heal" data-a="heal">Heal</button><button class="tmpb" data-a="tmp">Temp</button>') + "</div></div>";
+    '<div class="acts">' + (kp ? '<button class="' + { dmg: "dmg", heal: "heal", tmp: "tmpb" }[kp] + '" data-a="' + kp + '" style="grid-column:1/-1">' + ({ dmg: "Aplicar daño", heal: "Aplicar cura", tmp: "Aplicar Temp HP" })[kp] + "</button>"
+      : '<button class="dmg" data-a="dmg">Daño</button><button class="heal" data-a="heal">Curar</button><button class="tmpb" data-a="tmp">Temp</button>') + "</div></div>";
 }
 function combate(c) {
   const h = c.hp, max = h.max, hj = hojaDe(c);
   const pct = max ? Math.max(0, Math.min(100, 100 * h.cur / max)) : 0;
   const vida = max == null
-    ? '<p class="hint">You haven\'t set the HP of ' + esc(c.name) + " yet.</p>" + '<button class="lnk" data-a="hpmax">Set max HP and AC</button>'
-    : '<div class="hpw"><div class="ring" data-a="kp" role="button" aria-label="Change HP">' + anillo(pct) +
+    ? '<p class="hint">Todavía no cargaste los HP de ' + esc(c.name) + ".</p>" + '<button class="lnk" data-a="hpmax">Cargar HP máximos y AC</button>'
+    : '<div class="hpw"><div class="ring" data-a="kp" role="button" aria-label="Cambiar HP">' + anillo(pct) +
       '<div class="v"><b>' + h.cur + "</b><span>/ " + max + "</span><em>HIT POINTS</em></div></div>" +
       '<div class="side"><div class="stat" data-a="ac" role="button"><small>Armor Class</small><b>' + (c.ac ?? "–") + "</b></div>" +
       '<div class="stat"><small>Temp HP</small><b>' + (h.tmp || 0) + "</b></div>" +
-      (hj ? '<div class="stat"><small>Initiative</small><b>' + sg(hj.init) + "</b></div>" : '<div class="stat"><small>Max</small><b>' + max + "</b></div>") + "</div></div>" +
-      '<div class="acts big"><button class="dmg" data-kp="dmg">Damage</button><button class="heal" data-kp="heal">Heal</button><button class="tmpb" data-kp="tmp">Temp</button></div>' +
-      (h.cur <= 0 ? '<div class="ds"><div class="ok">Successes ' + [0, 1, 2].map(i => '<button data-ds="s' + i + '" class="' + (i < c.ds.s ? "on" : "") + '" aria-label="Success ' + (i + 1) + '"></button>').join("") +
-        '</div><div class="ko">Failures ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Failure ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
+      (hj ? '<div class="stat"><small>Initiative</small><b>' + sg(hj.init) + "</b></div>" : '<div class="stat"><small>Máx</small><b>' + max + "</b></div>") + "</div></div>" +
+      '<div class="acts big"><button class="dmg" data-kp="dmg">Daño</button><button class="heal" data-kp="heal">Curar</button><button class="tmpb" data-kp="tmp">Temp</button></div>' +
+      (h.cur <= 0 ? '<div class="ds"><div class="ok">Éxitos ' + [0, 1, 2].map(i => '<button data-ds="s' + i + '" class="' + (i < c.ds.s ? "on" : "") + '" aria-label="Éxito ' + (i + 1) + '"></button>').join("") +
+        '</div><div class="ko">Fallos ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Fallo ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
   const recursos = editRes
-    ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Name"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Max">' +
-        '<select data-f="rest" aria-label="Recovers on">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
-        '<button class="sm" data-a="rdel" aria-label="Delete">✕</button></div>').join("") + '<button class="lnk" data-a="radd">+ Add resource</button>'
+    ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Nombre"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Máx">' +
+        '<select data-f="rest" aria-label="Se recupera en">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
+        '<button class="sm" data-a="rdel" aria-label="Borrar">✕</button></div>').join("") + '<button class="lnk" data-a="radd">+ Agregar recurso</button>'
     : (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (REST[x.rest] || REST.l)[1] + "</small></div>" +
         (x.max <= 10
           ? '<div class="pips">' + Array.from({ length: x.max }, (_, i) => '<button class="pip' + (i < x.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(x.n) + " " + (i + 1) + '"></button>').join("") + "</div>"
           : '<div class="cnt"><button class="sm" data-d="-5">−5</button><button class="sm" data-d="-1">−1</button><b>' + x.cur + "<small>/" + x.max + '</small></b><button class="sm" data-d="1">+1</button><button class="sm" data-d="5">+5</button></div>') +
-        "</div>").join("") : '<p class="hint">No resources. Tap “Edit” to add slots, uses or pools.</p>');
+        "</div>").join("") : '<p class="hint">Sin recursos. Tocá “Editar” para agregar slots, usos o pools.</p>');
   const rapido = hj ? '<div class="qk">' + [["Speed", hj.speed], ["Proficiency", sg(hj.prof)], ["Passive Perc.", hj.pp]]
       .concat(hj.spell ? [["Spell save DC", hj.spell.dc], ["Spell attack", hj.spell.atk], ["Prepared", hj.spell.prep]] : [])
       .map(([k, v]) => "<div><b>" + esc(v) + "</b><small>" + k + "</small></div>").join("") + "</div>" +
     '<p class="lbl">Attacks</p>' + hj.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") + '<div class="gap"></div>' : "";
   $("#cuerpo").innerHTML = '<div class="cmb">' +
-    '<section class="col fr"><p class="lbl">HP' + (max != null ? ' <button class="x" data-a="hpmax">Edit</button>' : "") + "</p>" + vida + (kp !== null && max != null ? teclado() : "") + "</section>" +
-    '<section class="col fr"><p class="lbl">Resources <button class="x" data-a="redit">' + (editRes ? "Done" : "Edit") + "</button></p>" + recursos + "</section>" +
-    '<section class="col fr">' + rapido + '<p class="lbl">Status</p><div class="conds">' +
-    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentration</button><button class="cc' + (c.insp ? " on" : "") + '" data-a="insp">Inspiration</button>' +
+    '<section class="col fr"><p class="lbl">HP' + (max != null ? ' <button class="x" data-a="hpmax">Editar</button>' : "") + "</p>" + vida + (kp !== null && max != null ? teclado() : "") + "</section>" +
+    '<section class="col fr"><p class="lbl">Recursos <button class="x" data-a="redit">' + (editRes ? "Listo" : "Editar") + "</button></p>" + recursos + "</section>" +
+    '<section class="col fr">' + rapido + '<p class="lbl">Estado</p><div class="conds">' +
+    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentración</button><button class="cc' + (c.insp ? " on" : "") + '" data-a="insp">Inspiration</button>' +
     CONDS.map(n => '<button data-c="' + n + '" class="' + (c.conds.includes(n) ? "on" : "") + '">' + n + "</button>").join("") + "</div>" +
     '<div class="exh">Exhaustion <button class="sm" data-a="exh-">−</button><b>' + c.exh + '</b><button class="sm" data-a="exh+">+</button></div>' +
     '<div class="rest"><button data-a="corto">Short rest</button><button data-a="largo">Long rest</button></div></section></div>';
@@ -530,7 +536,7 @@ function hoja(c, h) {
   const nivel = n => ["", "1st level", "2nd level", "3rd level", "4th level", "5th level"][n] || n + "th level";
   const sp = h.spell;
   $("#cuerpo").innerHTML = '<div class="hj">' +
-    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + (h.cls ? '<button class="x lv-up" data-a="levelup">Level up</button>' : "") + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Player: " + esc(h.player) : "") + "</p>" +
+    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + (h.cls ? '<button class="x lv-up" data-a="levelup">Level up</button>' : "") + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Jugador: " + esc(h.player) : "") + "</p>" +
     '<div class="abil">' + h.abil.map(a => "<div><small>" + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Saving throw">' + dot(a[4]) + "save " + sg(a[3]) + "</em></div>").join("") + "</div>" +
     '<p class="lbl">Skills</p><ul class="skl">' + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b>" + esc(k[0]) + "<small>" + k[1] + "</small></li>").join("") + "</ul>" +
     '<p class="mini">Proficiency ' + sg(h.prof) + " · Passive Perception " + h.pp + " · Hit Dice " + esc(h.hd) + "</p></section>" +
@@ -540,7 +546,7 @@ function hoja(c, h) {
       sp.slots.map(s => s[0]).map(n => {
         const o = sp.oath.filter(x => x[1] === n), pr = prepDe(c).filter(x => x[1] === n), sl = (sp.slots.find(s => s[0] === n) || [0, 0])[1];
         return o.length || pr.length ? "<h3>" + nivel(n) + " · " + sl + " slots</h3><ul class=\"spl\">" + o.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button><small>oath</small></li>").join("") + pr.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button></li>").join("") + "</ul>" : "";
-      }).join("") + '<p class="mini">Oath spells for later (always prepared): ' + esc(sp.later.join(", ")) + "</p>" : "") +
+      }).join("") + '<p class="mini">Oath spells para más adelante (siempre prepared): ' + esc(sp.later.join(", ")) + "</p>" : "") +
     '<div class="gap"></div><p class="lbl">Equipment</p><ul class="spl">' + h.equip.map(e => "<li>" + esc(e) + "</li>").join("") + "<li><b>" + h.gp + " GP</b></li></ul>" +
     '<p class="mini">Languages: ' + esc(h.langs) + "<br>Proficiencies: " + esc(h.profs) + "</p>" +
     "</section>" +
@@ -549,8 +555,8 @@ function hoja(c, h) {
 }
 async function dossier(c) {
   const el = $("#cuerpo");
-  if (!c.repo && !c.text) { el.innerHTML = '<div class="fr col"><p class="hint">This character has no dossier. Tap the pencil to upload its Homebrewery .txt.</p></div>'; return; }
-  el.innerHTML = '<div class="fr col"><p class="hint">Opening the dossier…</p></div>';
+  if (!c.repo && !c.text) { el.innerHTML = '<div class="fr col"><p class="hint">Este personaje no tiene dossier. Tocá el lápiz para subir su .txt de Homebrewery.</p></div>'; return; }
+  el.innerHTML = '<div class="fr col"><p class="hint">Abriendo el dossier…</p></div>';
   try {
     const t = await textoDe(c); if (ruta().id !== c.id || ruta().tab !== "dossier") return;
     const d = dossierHTML(t);
@@ -560,19 +566,34 @@ async function dossier(c) {
       let k = 0; heads.forEach((hh, i) => { if (hh.offsetTop - rd.scrollTop < 140) k = i; });
       btns.forEach((b, i) => b.classList.toggle("on", i === k));
     }, { passive: true });
-  } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not open the dossier. Check your connection the first time; after that it is saved.</p></div>'; }
+  } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">No pude abrir el dossier. La primera vez necesitás conexión; después queda guardado.</p></div>'; }
 }
 
 /* ============ Spells (SRD 5.1, CC BY 4.0) ============ */
 const CLS = { Bd: "Bard", Cl: "Cleric", Dr: "Druid", Pa: "Paladin", Rg: "Ranger", So: "Sorcerer", Wl: "Warlock", Wz: "Wizard" };
 const ordn = n => n === 0 ? "Cantrip" : n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th") + "-level";
-/* Spells that are not in the free SRD: short summaries in my own words (check the PHB for the exact text). */
+/* Spells que no están en el SRD gratuito: resumen propio (mirá el PHB para el texto exacto). */
+const mk = (n, l, s, t, r, c, d, k, cl, ar, x, h) => ({ n, l, s, t, r, c, d, k, cl, ar, x, h, own: 1 });
 const EXTRA = [
   { n: "Searing Smite", l: 1, s: "Evocation", t: "1 bonus action", r: "Self", c: "V", d: "Up to 1 minute", k: 1, cl: "Pa", own: 1,
-    x: "The next time you hit a creature with a melee weapon attack before the spell ends, the weapon flares with white-hot light and the attack deals an extra 1d6 fire damage. The target must also succeed on a Constitution save or catch fire until the spell ends.\nA burning target takes 1d6 fire damage at the start of each of its turns, and at the end of each of its turns it can repeat the Constitution save to put the fire out and end the spell.",
-    h: "When you cast it with a slot of 2nd level or higher, the extra damage on the first hit increases by 1d6 for each slot level above 1st." },
+    x: "Tu próximo golpe melee con arma, antes de que termine el spell, suma 1d6 fire. El objetivo hace un CON save o arde hasta que termine el spell.\nUn objetivo en llamas recibe 1d6 fire al inicio de cada uno de sus turnos y, al final de cada uno, puede repetir el CON save para apagar el fuego y terminar el spell.",
+    h: "Con un slot de 2nd level o más, el daño extra del primer golpe sube 1d6 por cada nivel sobre el 1st." },
   { n: "Protection from Energy", l: 3, s: "Abjuration", t: "1 action", r: "Touch", c: "V S", d: "Up to 1 hour", k: 1, cl: "Cl Dr Rg So Wz", own: 1,
-    x: "For the duration, the willing creature you touch has resistance to one damage type of your choice: acid, cold, fire, lightning or thunder." }
+    x: "Mientras dure, la criatura voluntaria que toques tiene resistencia a un tipo de daño a elección: acid, cold, fire, lightning o thunder." },
+  mk("Compelled Duel", 1, "Enchantment", "1 bonus action", "30 feet", "V", "Up to 1 minute", 1, "Pa", "", "Una criatura a 30 ft hace un WIS save o queda obligada a pelear con vos: disadvantage contra cualquiera que no seas vos, y un WIS save extra cada vez que quiera alejarse a más de 30 ft. Se corta si atacás a otro, lanzás un spell hostil a otro, un aliado daña al objetivo o terminás tu turno a más de 30 ft."),
+  mk("Thunderous Smite", 1, "Evocation", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe melee suma 2d6 thunder y se oye un trueno a 300 ft. El objetivo hace un STR save o queda empujado 10 ft y Prone."),
+  mk("Wrathful Smite", 1, "Evocation", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe melee suma 1d6 psychic. El objetivo hace un WIS save o queda Frightened de vos hasta que termine el spell; puede gastar su action en un WIS check contra tu spell save DC para cortarlo."),
+  mk("Branding Smite", 2, "Evocation", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe con arma suma 2d6 radiant y el objetivo brilla: no puede quedar invisible y emite luz tenue en 5 ft.", "Con un slot más alto, +1d6 por nivel sobre el 2nd."),
+  mk("Blinding Smite", 3, "Evocation", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe melee suma 3d8 radiant y el objetivo hace un CON save o queda Blinded."),
+  mk("Crusader's Mantle", 3, "Evocation", "1 action", "Self (30-foot radius)", "V", "Up to 1 minute", 1, "Pa", "sphere", "Aura de 30 ft: las criaturas que elijas (vos incluido) suman 1d4 radiant a sus ataques con arma."),
+  mk("Elemental Weapon", 3, "Transmutation", "1 action", "Touch", "V S", "Up to 1 hour", 1, "Pa", "touch", "Un arma no mágica pasa a +1 al ataque y suma 1d4 de acid, cold, fire, lightning o thunder.", "Con slot 5th o 6th: +2 y 2d4; con 7th: +3 y 3d4."),
+  mk("Aura of Vitality", 3, "Evocation", "1 action", "Self (30-foot radius)", "V", "Up to 1 minute", 1, "Pa", "sphere", "Aura de 30 ft: en cada uno de tus turnos, con un bonus action curás 2d6 HP a una criatura dentro del aura."),
+  mk("Aura of Life", 4, "Abjuration", "1 action", "Self (30-foot radius)", "V", "Up to 10 minutes", 1, "Pa", "sphere", "Aura de 30 ft: resistencia a necrotic, tus HP máximos no pueden bajar y los aliados con 0 HP recuperan 1 HP al empezar su turno."),
+  mk("Aura of Purity", 4, "Abjuration", "1 action", "Self (30-foot radius)", "V", "Up to 10 minutes", 1, "Pa", "sphere", "Aura de 30 ft: resistencia a poison, no pueden quedar Poisoned ni sufrir varias condiciones, y tienen advantage contra ellas."),
+  mk("Staggering Smite", 4, "Evocation", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe melee suma 4d6 psychic; el objetivo hace un WIS save o tiene disadvantage en ataques y checks, y no puede usar reactions, hasta el final de su próximo turno."),
+  mk("Banishing Smite", 5, "Abjuration", "1 bonus action", "Self", "V", "Up to 1 minute", 1, "Pa", "", "Tu próximo golpe suma 5d10 force; si el objetivo queda con 50 HP o menos, lo desterrás a otro plano."),
+  mk("Circle of Power", 5, "Abjuration", "1 action", "Self (30-foot radius)", "V", "Up to 10 minutes", 1, "Pa", "sphere", "Aura de 30 ft: tus aliados tienen advantage en saves contra spells y otros efectos mágicos."),
+  mk("Destructive Wave", 5, "Evocation", "1 action", "Self (30-foot radius)", "V", "Instantaneous", 0, "Pa", "sphere", "Onda de 30 ft: CON save; si fallan, 5d6 thunder + 5d6 radiant o necrotic y Prone; con éxito, la mitad y de pie.")
 ];
 let SPELLS = null;
 const sp = { q: "", lvl: "all", cls: null, mine: false, sel: null };
@@ -591,15 +612,15 @@ function oathSet(c) { const z = spZ(c); return new Set(z ? z.oath.map(x => x[0])
 function maxSlot(z) { return Math.max.apply(null, z.slots.map(s => s[0])); }
 function prepToggle(c, name) {
   const z = spZ(c); if (!z) return; const p = prepDe(c), i = p.findIndex(x => x[0] === name);
-  if (oathSet(c).has(name)) return toast("Oath spell: always prepared, it doesn't count against your " + z.prep + ".");
+  if (oathSet(c).has(name)) return toast("Oath spell: siempre prepared, no cuenta en tus " + z.prep + ".");
   if (i >= 0) p.splice(i, 1);
   else {
     const x = SPELLS.find(s => s.n === name); if (!x) return;
-    if (x.l > maxSlot(z)) return toast("You have no spell slots of level " + x.l + " yet.");
-    if (p.length >= z.prep) return toast("You can prepare " + z.prep + " spells: unprepare one first.", 3200);
+    if (x.l > maxSlot(z)) return toast("Todavía no tenés slots de nivel " + x.l + ".");
+    if (p.length >= z.prep) return toast("Podés preparar " + z.prep + " spells: sacá uno primero.", 3200);
     p.push([name, x.l]);
   }
-  save(); spLista(); if (sp.sel) spDetalle();
+  save(); if ($("#sli")) { spLista(); if (sp.sel) spDetalle(); } else render();
 }
 function misConjuros(c) { const h = hojaDe(c), z = h && h.spell; return z ? [].concat(z.oath.map(x => x[0]), prepDe(c).map(x => x[0])) : []; }
 function spInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
@@ -614,16 +635,16 @@ function spText(x) {
   fin(); return out.join("");
 }
 const GLOSS = [
-  ["Spell slots", "Casting a spell of 1st level or higher spends a slot of that level or higher. A long rest gives all your slots back (Pact Magic slots return on a short rest)."],
-  ["Cantrips", "Level 0 spells. They cost no slot and can be cast at will; their damage grows with your character level, not with slots."],
-  ["Casting time", "Usually 1 action. A bonus-action spell means that turn you can only cast another spell if it is a cantrip with a casting time of 1 action. A reaction spell is cast in response to its trigger. Longer times (minutes, hours) take that time with no other actions."],
-  ["Range", "Distance to the target or the point of origin. Self means it affects you (or starts from you); Touch means you must reach the target; Sight means any creature or point you can see."],
-  ["Components", "V (verbal) needs speech; S (somatic) needs a free hand; M (material) needs the listed item, or a spellcasting focus / component pouch. Only materials with a stated cost are consumed or must be bought."],
-  ["Duration", "Instantaneous spells take effect at once. Others last for a time, at most the listed one. “Until dispelled” spells last until ended."],
-  ["Concentration", "Some spells need it. You can concentrate on one spell at a time; casting another concentration spell, being incapacitated or killed ends it. When you take damage, make a Constitution save: DC 10 or half the damage, whichever is higher."],
-  ["Ritual", "A spell tagged Ritual can be cast without a slot if you have it prepared (or known, for casters that learn them) and add 10 minutes to the casting time."],
-  ["Higher levels", "Casting with a higher-level slot makes some spells stronger (more damage, more targets, longer duration), as written in their “At higher levels” entry."],
-  ["Save DC and attack", "Spell save DC = 8 + proficiency bonus + spellcasting ability modifier. Spell attack bonus = proficiency bonus + spellcasting ability modifier."]
+  ["Spell slots", "Lanzar un spell de 1st level o más gasta un slot de ese nivel o uno más alto. Un long rest te devuelve todos los slots."],
+  ["Cantrips", "Spells de nivel 0. No gastan slot y se pueden lanzar cuando quieras; su daño crece con tu nivel de personaje, no con slots."],
+  ["Casting Time", "Normalmente 1 action. Si el spell es de bonus action, ese turno solo podés lanzar otro spell si es un cantrip de 1 action. Un spell de reaction se lanza como respuesta a su disparador. Los tiempos largos (minutos, horas) ocupan todo ese tiempo."],
+  ["Range", "Distancia al objetivo o al punto de origen. Self: te afecta a vos (o sale de vos); Touch: tenés que llegar al objetivo; Sight: cualquier criatura o punto que veas."],
+  ["Components", "V (verbal) necesita hablar; S (somatic) necesita una mano libre; M (material) necesita el objeto indicado, o un spellcasting focus. Solo se consumen los materiales con costo indicado."],
+  ["Duration", "Instantaneous: actúa al momento. Los demás duran un tiempo, como máximo el indicado. “Until dispelled” dura hasta que se termina."],
+  ["Concentración", "Algunos spells la piden. Solo podés concentrarte en uno a la vez; lanzar otro spell de concentración, quedar Incapacitated o morir la corta. Cuando recibís daño, hacés un CON save: DC 10 o la mitad del daño, lo que sea mayor."],
+  ["Ritual", "Un spell con la etiqueta Ritual se puede lanzar sin slot si lo tenés prepared (o conocido), sumando 10 minutos al Casting Time."],
+  ["At Higher Levels", "Lanzarlo con un slot más alto mejora algunos spells (más daño, más objetivos, más duración), como dice su entrada “At Higher Levels”."],
+  ["Spell save DC y ataque", "Spell save DC = 8 + proficiency bonus + modificador de tu spellcasting ability. Spell attack = proficiency bonus + modificador de tu spellcasting ability."]
 ];
 function spLista() {
   const q = sp.q.trim().toLowerCase(), c = byId(ruta().id), z = spZ(c), oath = oathSet(c), prep = new Set(prepDe(c).map(x => x[0])), mx = z ? maxSlot(z) : 9;
@@ -631,39 +652,39 @@ function spLista() {
     (!sp.mine || prep.has(x.n) || oath.has(x.n)) && (!q || x.n.toLowerCase().includes(q)));
   $("#sli").innerHTML = l.length ? l.map(x => {
     const on = prep.has(x.n), ot = oath.has(x.n);
-    return '<li class="' + (z ? "spr" : "") + (x.l > mx ? " hi" : "") + '">' + (z ? '<button class="pk' + (ot ? " ot" : on ? " on" : "") + '" data-prep="' + esc(x.n) + '" aria-label="' + (ot ? "Oath spell" : on ? "Unprepare " : "Prepare ") + esc(x.n) + '">' + (ot ? "◆" : on ? "✓" : "") + "</button>" : "") +
+    return '<li class="' + (z ? "spr" : "") + (x.l > mx ? " hi" : "") + '">' + (z ? '<button class="pk' + (ot ? " ot" : on ? " on" : "") + '" data-prep="' + esc(x.n) + '" aria-label="' + (ot ? "Oath spell" : on ? "Sacar de prepared: " : "Preparar ") + esc(x.n) + '">' + (ot ? "◆" : on ? "✓" : "") + "</button>" : "") +
       '<button data-sp="' + esc(x.n) + '" class="' + (sp.sel === x.n ? "on" : "") + '"><b>' + esc(x.n) + "</b><small>" + (x.l ? "L" + x.l : "Cantrip") + " · " + x.s.slice(0, 4) + (x.k ? " · C" : "") + (x.ri ? " · R" : "") + "</small></button></li>";
-  }).join("") : '<li class="hint">No spells match.</li>';
-  const n = $("#spcnt"); if (n && z) n.textContent = "Prepared " + prep.size + " / " + z.prep + " · ◆ oath spells are always prepared";
+  }).join("") : '<li class="hint">Ningún spell coincide.</li>';
+  const n = $("#spcnt"); if (n && z) n.textContent = "Prepared " + prep.size + " / " + z.prep + " · ◆ los oath spells están siempre prepared";
 }
 function spHTML(x, conPrep) {
   const c = byId(ruta().id), z = spZ(c), ot = oathSet(c).has(x.n), pr = prepDe(c).some(p => p[0] === x.n);
-  const pb = z && conPrep ? '<button class="pb' + (ot ? " ot" : pr ? " on" : "") + '" data-prep="' + esc(x.n) + '">' + (ot ? "◆ Oath spell · always prepared" : pr ? "✓ Prepared · tap to unprepare" : "Prepare this spell") + "</button>" : "";
-  return pb + '<h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + (x.l ? " " + x.s.toLowerCase() : " " + x.s.toLowerCase() + " (cantrip)") + (x.ri ? " · ritual" : "") + (x.k ? " · concentration" : "") + " · " + x.cl.split(" ").map(k => CLS[k]).join(", ") + "</p>" +
+  const pb = z && conPrep ? '<button class="pb' + (ot ? " ot" : pr ? " on" : "") + '" data-prep="' + esc(x.n) + '">' + (ot ? "◆ Oath spell · siempre prepared" : pr ? "✓ Prepared · tocá para sacarlo" : "Preparar este spell") + "</button>" : "";
+  return pb + '<h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + (x.l ? " " + x.s.toLowerCase() : " " + x.s.toLowerCase() + " (cantrip)") + (x.ri ? " · ritual" : "") + (x.k ? " · concentración" : "") + " · " + x.cl.split(" ").map(k => CLS[k]).join(", ") + "</p>" +
     '<div class="spg"><div><small>Casting time</small><b>' + esc(x.t) + "</b></div><div><small>Range</small><b>" + esc(x.r) + "</b></div><div><small>Components</small><b>" + esc(x.c) + "</b></div><div><small>Duration</small><b>" + (x.k ? "Conc., " : "") + esc(x.d.replace(/^Up to /, "up to ")) + "</b></div></div>" +
-    (x.own ? '<p class="mini">Not in the free SRD: this is a short summary in my own words. Check the PHB for the exact text.</p>' : "") +
+    (x.own ? '<p class="mini">No está en el SRD gratuito: es un resumen propio. Mirá el PHB para el texto exacto.</p>' : "") +
     '<div class="spx">' + spText(x.x) + (x.h ? "<p><b>At higher levels.</b> " + spInline(x.h.replace(/^At Higher Levels\.\s*/i, "")) + "</p>" : "") + "</div>" + spCred();
 }
 function spDetalle() {
   const el = $("#sd"), x = sp.sel && SPELLS.find(s => s.n === sp.sel);
   if (!x) {
-    el.innerHTML = '<p class="lbl">Spellcasting basics</p>' + GLOSS.map(g => '<div class="ft"><b>' + g[0] + "</b><p>" + esc(g[1]) + "</p></div>").join("") +
-      '<p class="mini">Pick a spell on the left to read it. Tick the box to prepare it; ◆ = oath spell. C = concentration, R = ritual.</p>' + spCred();
+    el.innerHTML = '<p class="lbl">Spellcasting: lo básico</p>' + GLOSS.map(g => '<div class="ft"><b>' + g[0] + "</b><p>" + esc(g[1]) + "</p></div>").join("") +
+      '<p class="mini">Elegí un spell de la izquierda para leerlo (el texto completo está en inglés, del SRD). Tildá el casillero para prepararlo; ◆ = oath spell. C = concentración, R = ritual.</p>' + spCred();
     return;
   }
   el.scrollTop = 0; el.innerHTML = spHTML(x, true);
 }
-function spCred() { return '<p class="cred">Spell text: System Reference Document 5.1, © Wizards of the Coast LLC, licensed under CC BY 4.0. Spells and rules belong to the Player’s Handbook; for the full PHB use your own copy.</p>'; }
+function spCred() { return '<p class="cred">Texto de los spells: System Reference Document 5.1, © Wizards of the Coast LLC, licencia CC BY 4.0. Los spells y las reglas son del Player’s Handbook; para el texto completo usá tu propio PHB.</p>'; }
 async function spells(c) {
   const h = hojaDe(c), tengo = misConjuros(c).length > 0;
   if (sp.cls === null || sp.owner !== c.id) { sp.cls = claseDe(c); sp.mine = false; sp.q = ""; sp.lvl = "all"; sp.owner = c.id; if (!sp.keep) sp.sel = null; }
-  const el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Opening the spellbook…</p></div>';
-  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not load the spells. Check your connection the first time; after that they are saved.</p></div>'; return; }
+  const el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Abriendo el spellbook…</p></div>';
+  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">No pude cargar los spells. La primera vez necesitás conexión; después quedan guardados.</p></div>'; return; }
   if (ruta().id !== c.id || ruta().tab !== "spells") return;
   if (sp.keep) { sp.q = ""; sp.lvl = "all"; } sp.keep = 0;
-  el.innerHTML = '<div class="spw"><section class="col fr sl"><input id="spq" type="search" placeholder="Search spells…" autocomplete="off" value="' + esc(sp.q) + '" aria-label="Search spells">' +
-    '<div class="chips" id="splv">' + ["all", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => '<button data-lv="' + v + '" class="' + (sp.lvl === v ? "on" : "") + '">' + (v === "all" ? "All" : v === 0 ? "0" : v) + "</button>").join("") + "</div>" +
-    '<div class="sfr"><select id="spc" aria-label="Class">' + [["all", "All classes"]].concat(Object.entries(CLS)).map(([k, v]) => '<option value="' + k + '"' + ((sp.cls || "all") === k ? " selected" : "") + ">" + v + "</option>").join("") + "</select>" +
+  el.innerHTML = '<div class="spw"><section class="col fr sl"><input id="spq" type="search" placeholder="Buscar spell…" autocomplete="off" value="' + esc(sp.q) + '" aria-label="Buscar spell">' +
+    '<div class="chips" id="splv">' + ["all", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => '<button data-lv="' + v + '" class="' + (sp.lvl === v ? "on" : "") + '">' + (v === "all" ? "Todos" : v === 0 ? "0" : v) + "</button>").join("") + "</div>" +
+    '<div class="sfr"><select id="spc" aria-label="Clase">' + [["all", "Todas las clases"]].concat(Object.entries(CLS)).map(([k, v]) => '<option value="' + k + '"' + ((sp.cls || "all") === k ? " selected" : "") + ">" + v + "</option>").join("") + "</select>" +
     (tengo ? '<button data-a="spmine" id="spm" class="' + (sp.mine ? "on" : "") + '">★ Prepared</button>' : "") + "</div>" + (tengo ? '<p class="mini" id="spcnt"></p>' : "") +
     '<ul class="sli" id="sli"></ul></section><section class="col fr sd" id="sd"></section></div>';
   spLista(); spDetalle();
@@ -673,7 +694,7 @@ async function spells(c) {
 }
 
 
-/* ============ Spell cards (the character's own spells, quick to use at the table) ============ */
+/* ============ Spell cards (los spells del personaje, listos para usar en la mesa) ============ */
 const SCH = {
   Abjuration: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/>',
   Conjuration: '<circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/>',
@@ -695,30 +716,65 @@ const SHAPE = {
   line: ["Line", '<path d="M3 12h16"/><path d="m15 8 4 4-4 4"/>'],
   cyl: ["Cylinder", '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6"/>']
 };
-const SHORT = {
-  "Bane": "Up to 3 creatures: CHA save or −1d4 on attacks and saves.",
-  "Bless": "Up to 3 creatures add +1d4 to attack rolls and saves.",
-  "Command": "One-word order: WIS save or the target obeys on its next turn.",
-  "Cure Wounds": "Touch: heal 1d8 + CHA modifier.",
-  "Divine Favor": "Your weapon hits deal +1d4 radiant.",
-  "Heroism": "Immune to fear and gain temp HP every turn.",
-  "Hunter's Mark": "Mark a target: +1d6 on your weapon hits. Moves on when it dies.",
-  "Searing Smite": "Next melee hit: +1d6 fire and the target keeps burning.",
-  "Shield of Faith": "+2 AC to one creature you can see.",
-  "Aid": "Up to 3 creatures: +5 max and current HP for 8 hours.",
-  "Find Steed": "Summon a loyal steed spirit; it shares your self-spells.",
-  "Hold Person": "WIS save or a humanoid is paralyzed; repeats the save each turn.",
-  "Misty Step": "Bonus action: teleport up to 30 ft to a space you can see.",
-  "Lesser Restoration": "Cure a disease or one condition: blinded, deafened, paralyzed, poisoned.",
-  "Zone of Truth": "Creatures in the zone can't lie on a failed CHA save.",
-  "Haste": "+2 AC, double speed, advantage on DEX saves and an extra action.",
-  "Protection from Energy": "Resistance to acid, cold, fire, lightning or thunder.",
-  "Banishment": "CHA save or the target is banished to another plane.",
-  "Dimension Door": "Teleport yourself (and one willing creature) up to 500 ft.",
-  "Hold Monster": "Like Hold Person, but on any creature.",
-  "Scrying": "Spy on a creature on your plane through a magical sensor."
+/* Resumen en español de cada spell: [línea corta para la tarjeta, detalle para el resumen]. Los nombres y términos del PHB quedan en inglés. */
+const ES = {
+  "Bane": ["Hasta 3 criaturas: CHA save o −1d4 en ataques y saves.", "Hasta 3 criaturas a 30 ft hacen un CHA save. Si fallan, restan 1d4 a cada attack roll y saving throw mientras dure. Con un slot más alto: +1 criatura por nivel."],
+  "Bless": ["Hasta 3 aliados suman +1d4 a ataques y saves.", "Hasta 3 criaturas a 30 ft suman 1d4 a cada attack roll y saving throw. Con un slot más alto: +1 criatura por nivel."],
+  "Command": ["Orden de una palabra: WIS save o obedece.", "Una criatura a 60 ft que te entienda hace un WIS save; si falla, cumple la orden (Approach, Drop, Flee, Grovel o Halt) en su próximo turno. No sirve contra undead. Con un slot más alto: +1 criatura por nivel."],
+  "Compelled Duel": ["Un enemigo te tiene que pelear a vos: WIS save.", "Una criatura a 30 ft hace un WIS save. Si falla, tiene disadvantage contra cualquiera que no seas vos y debe hacer otro WIS save cada vez que quiera alejarse a más de 30 ft de vos. Se corta si atacás a otro, o si un aliado la daña."],
+  "Cure Wounds": ["Tocás: curás 1d8 + CHA.", "Una criatura que toques recupera 1d8 + tu modificador de CHA en HP. No cura undead ni constructs. Con un slot más alto: +1d8 por nivel."],
+  "Detect Evil and Good": ["Sentís celestials, fiends, undead y lugares consagrados a 30 ft.", "Hasta 10 minutos (concentración): sabés si hay aberrations, celestials, elementals, fey, fiends o undead a 30 ft, y dónde. Lo tapan 1 ft de piedra, 1 in de metal o 3 ft de tierra o madera."],
+  "Detect Magic": ["Sentís magia a 30 ft. Se puede lanzar como ritual.", "Concentración, 10 minutos: sentís la magia a 30 ft; con una acción ves un aura alrededor y averiguás su escuela. Se puede lanzar como ritual."],
+  "Detect Poison and Disease": ["Sentís venenos, enfermedades y criaturas venenosas a 30 ft.", "Concentración, 10 minutos: detectás veneno, criaturas venenosas y enfermedades a 30 ft y su tipo. Se puede lanzar como ritual."],
+  "Divine Favor": ["Tu arma hace +1d4 radiant.", "Bonus action, concentración 1 minuto: tus ataques con arma suman 1d4 radiant."],
+  "Heroism": ["Inmune a Frightened y recibe temp HP cada turno.", "Tocás a una criatura: 1 minuto (concentración) es inmune a Frightened y gana temp HP igual a tu modificador de CHA al inicio de cada turno suyo. Con un slot más alto: +1 criatura por nivel."],
+  "Protection from Evil and Good": ["Aberrations, celestials, elementals, fey, fiends y undead le tienen disadvantage.", "Concentración, 10 minutos: esos tipos de criatura tienen disadvantage al atacar a la criatura que tocás y no pueden hechizarla, asustarla ni poseerla (si ya lo estaba, tiene un save extra)."],
+  "Purify Food and Drink": ["Limpia comida y bebida de veneno y enfermedad.", "Quita veneno y enfermedad de la comida y la bebida no mágicas en una esfera de 5 ft a 10 ft. Se puede lanzar como ritual."],
+  "Searing Smite": ["Próximo golpe melee: +1d6 fire y el objetivo sigue ardiendo.", "Bonus action, concentración 1 minuto. Tu próximo golpe melee con arma suma 1d6 fire. El objetivo hace un CON save o arde: 1d6 fire al inicio de cada turno suyo y repite el save al final para apagarlo. Con un slot más alto: +1d6 en el primer golpe por nivel."],
+  "Shield of Faith": ["+2 AC a una criatura.", "Bonus action, 60 ft, concentración 10 minutos: una criatura gana +2 AC."],
+  "Thunderous Smite": ["Próximo golpe melee: +2d6 thunder y empuja.", "Bonus action, concentración 1 minuto. Tu próximo golpe melee suma 2d6 thunder y se oye un trueno a 300 ft. El objetivo hace un STR save o queda empujado 10 ft y Prone."],
+  "Wrathful Smite": ["Próximo golpe melee: +1d6 psychic y puede dejarlo Frightened.", "Bonus action, concentración 1 minuto. Tu próximo golpe melee suma 1d6 psychic. El objetivo hace un WIS save o queda Frightened de vos; puede gastar su acción en un WIS check contra tu spell save DC para cortarlo."],
+  "Aid": ["Hasta 3 criaturas: +5 HP máximos y actuales por 8 horas.", "Hasta 3 criaturas a 30 ft suben +5 a sus HP máximos y actuales por 8 horas. Con un slot más alto: +5 más por cada nivel sobre el 2nd."],
+  "Branding Smite": ["Próximo golpe: +2d6 radiant; el objetivo brilla y no puede esconderse.", "Bonus action, concentración 1 minuto. Tu próximo ataque con arma suma 2d6 radiant; el objetivo se vuelve visible (no se beneficia de Invisible) y emite luz tenue 5 ft. Con un slot más alto: +1d6 por nivel sobre el 2nd."],
+  "Find Steed": ["Invocás una montura espiritual leal.", "Cast de 10 minutos: aparece un steed (Warhorse, Pony, Camel, Elk o Mastiff) como celestial, fey o fiend. Es tu montura; los spells con alcance Self también lo afectan. Si cae a 0 HP desaparece y podés volver a invocarlo."],
+  "Lesser Restoration": ["Curás una enfermedad o una condición: Blinded, Deafened, Paralyzed o Poisoned.", "Tocás a una criatura y terminás una enfermedad o una condición: Blinded, Deafened, Paralyzed o Poisoned."],
+  "Locate Object": ["Sentís dónde está un objeto que conocés (1000 ft).", "Concentración, 10 minutos: sentís la dirección de un objeto conocido a 1000 ft o menos. Lo bloquea una lámina de plomo."],
+  "Magic Weapon": ["Un arma pasa a ser mágica +1.", "Bonus action, concentración 1 hora. Un arma no mágica que toques pasa a ser mágica con +1 a ataque y daño. Con slot 4th: +2; con 6th o más: +3."],
+  "Protection from Poison": ["Neutraliza un veneno y da resistencia a poison.", "Tocás a una criatura: neutralizás un veneno que la afecte, y por 1 hora tiene advantage en saves contra Poisoned y resistencia a poison damage."],
+  "Zone of Truth": ["En la zona nadie puede mentir si falla un CHA save.", "Esfera de 15 ft a 60 ft durante 10 minutos: quien entra o empieza ahí hace un CHA save; si falla, no puede mentir a propósito. Vos sabés quién pasó el save."],
+  "Aura of Vitality": ["Aura de 30 ft: curás 2d6 por bonus action en cada turno.", "Concentración 1 minuto, aura de 30 ft: con un bonus action curás 2d6 a una criatura dentro del aura, en cada uno de tus turnos."],
+  "Blinding Smite": ["Próximo golpe: +3d8 radiant y Blinded.", "Bonus action, concentración 1 minuto. Tu próximo golpe melee suma 3d8 radiant; el objetivo hace un CON save o queda Blinded."],
+  "Create Food and Water": ["Comida y agua para 15 personas por un día.", "Creás 45 libras de comida y 30 galones de agua: alcanza para 15 humanoides o 5 monturas por 24 horas."],
+  "Crusader's Mantle": ["Aura de 30 ft: aliados suman +1d4 radiant con sus armas.", "Concentración 1 minuto, aura de 30 ft: tus aliados (y vos) suman 1d4 radiant a los ataques con arma."],
+  "Daylight": ["Esfera de luz brillante de 60 ft por 1 hora.", "Esfera de luz de 60 ft de radio (bright light) más 60 ft de dim light durante 1 hora. Disipa la oscuridad mágica de nivel 3 o menos."],
+  "Dispel Magic": ["Termina un spell sobre un objetivo.", "Elegís un objetivo a 120 ft: termina un spell de nivel 3 o menos; para uno más alto hacés un ability check (DC 10 + nivel del spell). Con un slot más alto sube el nivel automático."],
+  "Elemental Weapon": ["Arma +1 con +1d4 de un elemento.", "Concentración 1 hora. Un arma no mágica pasa a +1 con 1d4 extra de acid, cold, fire, lightning o thunder. Con slot 5th o 6th: +2 y 2d4; con 7th: +3 y 3d4."],
+  "Magic Circle": ["Círculo que protege contra celestials, elementals, fey, fiends y undead.", "Cast de 1 minuto: cilindro de 10 ft de radio durante 1 hora; el tipo de criatura elegido no puede entrar ni afectar a los de adentro con ataques."],
+  "Remove Curse": ["Termina las maldiciones de una criatura o un objeto.", "Tocás a una criatura u objeto: termina todas las maldiciones que lo afecten."],
+  "Revivify": ["Revivís a alguien muerto hace ≤ 1 minuto, con 1 HP. 300 gp.", "Tocás a una criatura que murió hace 1 minuto o menos: vuelve con 1 HP. No repara partes faltantes. Consume diamantes de 300 gp."],
+  "Aura of Life": ["Aura de 30 ft: resistencia a necrotic; los aliados a 0 HP recuperan 1 HP.", "Concentración 10 minutos, aura de 30 ft: resistencia a necrotic damage, tus HP máximos no pueden bajar, y los aliados a 0 HP recuperan 1 HP al empezar su turno."],
+  "Aura of Purity": ["Aura de 30 ft: resistencia a poison y menos condiciones.", "Concentración 10 minutos, aura de 30 ft: resistencia a poison damage, no pueden quedar Poisoned ni afectadas por varias condiciones, y tienen advantage contra ellas."],
+  "Banishment": ["CHA save o el objetivo desaparece a otro plano.", "Una criatura a 60 ft hace un CHA save o queda desterrada (concentración 1 minuto). Si es extraplanar, no vuelve. Con un slot más alto: +1 criatura por nivel."],
+  "Death Ward": ["El objetivo no cae a 0 HP: queda en 1 HP, una vez.", "Tocás a una criatura: por 8 horas, la primera vez que caería a 0 HP queda en 1 HP; también bloquea un efecto de muerte instantánea."],
+  "Locate Creature": ["Sentís dónde está una criatura conocida (1000 ft).", "Concentración 1 hora: sentís la dirección de una criatura conocida a 1000 ft o menos."],
+  "Staggering Smite": ["Próximo golpe: +4d6 psychic y desventaja y sin reaction.", "Bonus action, concentración 1 minuto. Tu próximo golpe melee suma 4d6 psychic; el objetivo hace un WIS save o tiene disadvantage en ataques y checks y no puede usar reactions hasta el final de su próximo turno."],
+  "Banishing Smite": ["Próximo golpe: +5d10 force; si queda en ≤ 50 HP, desterrado.", "Bonus action, concentración 1 minuto. Tu próximo golpe suma 5d10 force; si el objetivo queda con 50 HP o menos, lo desterrás a otro plano."],
+  "Circle of Power": ["Aura de 30 ft: advantage en saves contra spells.", "Concentración 10 minutos, aura de 30 ft: tus aliados tienen advantage en saves contra spells y otros efectos mágicos."],
+  "Destructive Wave": ["Onda de 30 ft: 5d6 thunder y 5d6 radiant o necrotic, y Prone.", "Onda de 30 ft: las criaturas hacen un CON save; si fallan, 5d6 thunder + 5d6 radiant o necrotic y quedan Prone; con éxito, la mitad y de pie."],
+  "Dispel Evil and Good": ["Protegés a una criatura contra tipos de criatura de maldad.", "Concentración 1 minuto: aberrations, celestials, elementals, fey, fiends y undead tienen disadvantage contra vos. Con una acción podés expulsar a uno de esos."],
+  "Geas": ["Obligás a una criatura a cumplir una orden (WIS save).", "Cast de 1 minuto: una criatura hace un WIS save; si falla, queda obligada a cumplir tu orden (30 días) y sufre 5d10 psychic si la desobedece."],
+  "Raise Dead": ["Revivís a alguien muerto hace ≤ 10 días. 500 gp.", "Tocás a una criatura muerta hace 10 días o menos: vuelve con 1 HP pero con −4 a todas sus tiradas, que baja 1 por long rest. Consume un diamante de 500 gp."],
+  "Haste": ["+2 AC, speed ×2, advantage en DEX saves y una acción extra.", "Concentración 1 minuto: una criatura gana +2 AC, speed doble, advantage en DEX saves y una acción extra por turno (Attack con un arma, Dash, Disengage, Hide o Use an Object). Al terminar queda Incapacitated y sin moverse un turno."],
+  "Protection from Energy": ["Resistencia a acid, cold, fire, lightning o thunder.", "Concentración 1 hora: la criatura que toques tiene resistencia a un tipo de daño a elección: acid, cold, fire, lightning o thunder."],
+  "Hunter's Mark": ["Marcás un objetivo: +1d6 con arma y ventaja para rastrearlo.", "Bonus action, 90 ft, concentración 1 hora. Tus golpes con arma contra la criatura marcada suman 1d6 y tenés advantage en Perception y Survival para encontrarla. Si muere, movés la marca con un bonus action. Slot 3rd: 8 h; 5th: 24 h."],
+  "Hold Person": ["WIS save o un humanoide queda Paralyzed.", "Un humanoide a 60 ft hace un WIS save o queda Paralyzed (concentración 1 minuto); repite el save al final de cada turno. Con un slot más alto: +1 humanoide por nivel."],
+  "Misty Step": ["Bonus action: te teletransportás hasta 30 ft.", "Bonus action: te teletransportás hasta 30 ft a un espacio libre que veas."],
+  "Dimension Door": ["Te teletransportás (con alguien) hasta 500 ft.", "Te teletransportás hasta 500 ft a un lugar que veas, describas o imagines, y podés llevar a una criatura voluntaria."],
+  "Hold Monster": ["Igual que Hold Person, pero sobre cualquier criatura.", "Una criatura a 90 ft (no undead) hace un WIS save o queda Paralyzed (concentración 1 minuto); repite el save cada turno. Con un slot más alto: +1 criatura por nivel."],
+  "Scrying": ["Espiás a una criatura de tu plano (WIS save).", "Cast de 10 minutos, concentración 10 min: ves y oís a una criatura que elijas; el save depende de cuánto la conozcas."]
 };
 function areaDe(x) {
+  if (x.ar) return x.ar;
   const t = x.x.toLowerCase();
   const m = /(\d+)-foot(?:-radius)?[ -](sphere|cone|cube|line|cylinder|radius)|(\d+)-foot[- ]radius/.exec(t) || /(sphere|cone|cube|cylinder)\b/.exec(t);
   const kind = m ? (m[2] || m[1] || "sphere") : "";
@@ -731,60 +787,82 @@ const svg = (p, c) => '<svg class="' + (c || "ic") + '" viewBox="0 0 24 24" fill
 function resNivel(c, n) { const nm = ["", "1st", "2nd", "3rd", "4th", "5th"][n] + "-level slots"; return c.res.find(r => r.n === nm); }
 function castSpell(c, name) {
   const x = SPELLS.find(s => s.n === name); if (!x) return;
+  const ya = c.conc && x.k;
+  const egg = /Smite$/.test(x.n) ? [" · Por Arendal.", " · Sin piedad."][Math.random() * 2 | 0] : "";   /* 🥚 ver docs/EASTER_EGGS.md */
   if (x.l > 0) {
     let r = null; for (let n = x.l; n <= 5 && !r; n++) { const q = resNivel(c, n); if (q && q.cur > 0) r = q; }
-    if (!r) return toast("No spell slots left for " + x.n + ".", 3000);
+    if (!r) return toast("No te quedan slots para " + x.n + ".", 3000);
+    const alto = r !== resNivel(c, x.l);
     cambiar(c, () => { r.cur--; if (x.k) c.conc = true; });
-    toast(x.n + " cast" + (r !== resNivel(c, x.l) ? " with a higher slot" : "") + (x.k ? " · concentrating" : "") + ".", 2200);
+    toast(x.n + " lanzado" + (alto ? " con un slot más alto" : "") + (x.k ? " · concentrando" : "") + (ya ? ". Ojo: se corta tu concentración anterior" : "") + egg + ".", 2600);
   } else cambiar(c, () => { if (x.k) c.conc = true; });
 }
-function carta(x, c, ot) {
+const estadoDe = (c, n) => { const z = spZ(c); return z.oath.some(o => o[0] === n) ? "oath" : prepDe(c).some(p => p[0] === n) ? "prep" : "av"; };
+const ESTADO = { oath: "◆ Oath · siempre prepared", prep: "✓ Prepared", av: "Disponible" };
+function carta(x, c, st) {
   const col = SCOL[x.s] || "#c9a45c", sh = SHAPE[areaDe(x)], rng = /^(self|touch)/i.test(x.r) ? "" : x.r;
   const t = /bonus/i.test(x.t) ? "Bonus" : /reaction/i.test(x.t) ? "Reaction" : /^1 action/i.test(x.t) ? "Action" : x.t.replace(/^1 /, "");
-  const ef = SHORT[x.n] || (x.x.split(/(?<=[.!?])\s/)[0] || "").slice(0, 118);
-  return '<article class="cd" style="--sc:' + col + '" data-sp="' + esc(x.n) + '" tabindex="0"><header><span class="sch">' + svg(SCH[x.s] || SCH.Evocation) + "</span><b>" + esc(x.n) + '</b><i class="lv">' + (ot ? "◆" : "") + (x.l || "C") + "</i></header>" +
+  const ef = ES[x.n] ? ES[x.n][0] : (x.x.split(/(?<=[.!?])\s/)[0] || "").slice(0, 118);
+  return '<article class="cd ' + st + '" style="--sc:' + col + '" data-sp="' + esc(x.n) + '" tabindex="0"><p class="st">' + ESTADO[st] + '</p><header><span class="sch">' + svg(SCH[x.s] || SCH.Evocation) + "</span><b>" + esc(x.n) + '</b><i class="lv">' + x.l + "</i></header>" +
     '<div class="shp">' + svg(sh[1], "sh") + "<span><b>" + sh[0] + "</b>" + (rng ? " " + esc(rng) : "") + "</span></div>" +
     '<p class="ef">' + esc(ef) + "</p>" +
-    '<footer><span class="tg">' + t + "</span>" + (x.k ? '<span class="tg c" title="Concentration">Conc.</span>' : "") + (x.ri ? '<span class="tg">Ritual</span>' : "") +
-    '<span class="du">' + esc(x.d.replace(/^Up to /, "≤ ").replace("Instantaneous", "Instant")) + '</span><button class="cast" data-cast="' + esc(x.n) + '">Cast</button></footer></article>';
+    '<footer><span class="tg">' + t + "</span>" + (x.k ? '<span class="tg c" title="Concentración">Conc.</span>' : "") + (x.ri ? '<span class="tg">Ritual</span>' : "") +
+    '<span class="du">' + esc(x.d.replace(/^Up to /, "≤ ").replace("Instantaneous", "Instant")) + "</span>" +
+    (st === "av" ? '<button class="cast prp" data-prep="' + esc(x.n) + '">Preparar</button>' : '<button class="cast" data-cast="' + esc(x.n) + '">Cast</button>') + "</footer></article>";
 }
+let cf = "all";
 async function cartas(c) {
-  const z = spZ(c), el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Opening the spellbook…</p></div>';
-  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not load the spells. Check your connection the first time; after that they are saved.</p></div>'; return; }
+  const z = spZ(c), el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Abriendo el spellbook…</p></div>';
+  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">No pude cargar los spells. La primera vez necesitás conexión; después quedan guardados.</p></div>'; return; }
   if (ruta().id !== c.id || ruta().tab !== "cards") return;
-  const oath = oathSet(c), mx = maxSlot(z), have = new Map();
-  z.oath.forEach(o => have.set(o[0], 1)); prepDe(c).forEach(p => have.set(p[0], 0));
-  const lista = SPELLS.filter(x => have.has(x.n) && x.l <= mx);
+  const mx = maxSlot(z), oathN = new Set(z.oath.map(o => o[0])), prepN = new Set(prepDe(c).map(p => p[0]));
+  const st = n => oathN.has(n) ? "oath" : prepN.has(n) ? "prep" : "av", rk = { oath: 0, prep: 1, av: 2 };
+  const todos = SPELLS.filter(x => x.l >= 1 && x.l <= mx && (x.cl.split(" ").includes("Pa") || oathN.has(x.n) || prepN.has(x.n)));
+  const nAv = todos.filter(x => st(x.n) === "av").length;
+  const lista = todos.filter(x => cf === "all" || (cf === "av" ? st(x.n) === "av" : st(x.n) !== "av"));
   const slots = [1, 2, 3, 4, 5].map(n => resNivel(c, n)).filter(Boolean).map(r => '<div class="sx" data-r="' + r.id + '"><b>' + r.n.replace(" slots", "").replace("-level", "") + '</b><div class="pips">' + Array.from({ length: r.max }, (_, i) => '<button class="pip' + (i < r.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(r.n) + " " + (i + 1) + '"></button>').join("") + "</div></div>").join("");
-  const por = n => lista.filter(x => x.l === n);
-  const sec = [0, 1, 2, 3, 4, 5].filter(n => por(n).length).map(n => '<h3>' + (n ? ordn(n) : "Cantrips") + '</h3><div class="cds">' + por(n).map(x => carta(x, c, oath.has(x.n))).join("") + "</div>").join("");
-  el.innerHTML = '<div class="cdw fr col"><div class="sxr">' + slots + '<button class="x" data-a="goto-codex">Prepared · Codex</button><button class="x lv-up" data-a="levelup">Level up</button></div>' + (sec || '<p class="hint">No prepared spells yet. Open the Codex and tick the ones you prepare.</p>') +
-    '<p class="mini">Tap a card for the full text. Cast spends a slot of that level (or higher) and starts concentration. Spell text: SRD 5.1, CC BY 4.0.</p></div>';
+  const sec = [1, 2, 3, 4, 5].filter(n => lista.some(x => x.l === n)).map(n => "<h3>" + ordn(n) + '</h3><div class="cds">' +
+    lista.filter(x => x.l === n).sort((a, b) => rk[st(a.n)] - rk[st(b.n)] || a.n.localeCompare(b.n)).map(x => carta(x, c, st(x.n))).join("") + "</div>").join("");
+  const fl = [["all", "Todos", todos.length], ["prep", "Míos", todos.length - nAv], ["av", "Disponibles", nAv]];
+  el.innerHTML = '<div class="cdw fr col"><div class="sxr">' + slots + '<button class="x lv-up" data-a="goto-codex">Codex</button><button class="x lv-up" data-a="levelup">Level up</button></div>' +
+    '<div class="cfr"><nav class="seg">' + fl.map(f => '<button data-cf="' + f[0] + '" class="' + (cf === f[0] ? "on" : "") + '">' + f[1] + " " + f[2] + "</button>").join("") + "</nav>" +
+    '<p class="mini">Prepared <b>' + prepN.size + " / " + z.prep + "</b> · ◆ " + oathN.size + " oath (siempre prepared, no cuentan)</p></div>" +
+    (sec || '<p class="hint">No hay spells en este filtro.</p>') +
+    '<p class="mini">Tocá una tarjeta para el resumen. Las punteadas están disponibles: tocá Preparar para elegirlas. Cast gasta un slot de ese nivel (o más alto) y arranca la concentración.</p></div>';
+}
+function resumenDlg(c, x) {
+  const st = estadoDe(c, x.n), e = ES[x.n], col = SCOL[x.s] || "#c9a45c";
+  const det = e ? e[1] : (x.x.split(/(?<=[.!?])\s/).slice(0, 2).join(" ")).slice(0, 260);
+  dialogo('<div class="rsm" style="--sc:' + col + '"><p class="st">' + ESTADO[st] + '</p><h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + " " + x.s.toLowerCase() + (x.k ? " · concentración" : "") + (x.ri ? " · ritual" : "") + "</p>" +
+    '<div class="spg"><div><small>Casting Time</small><b>' + esc(x.t) + "</b></div><div><small>Range</small><b>" + esc(x.r) + "</b></div><div><small>Components</small><b>" + esc(x.c.split(" (")[0]) + "</b></div><div><small>Duration</small><b>" + esc(x.d.replace(/^Up to /, "≤ ")) + "</b></div></div>" +
+    '<p class="det">' + esc(det) + "</p></div>" +
+    '<div class="btns"><button type="button" data-x="cancel">Cerrar</button><button type="button" data-gocodex="' + esc(x.n) + '">Texto completo</button>' +
+    (st === "prep" ? '<button type="button" data-prep="' + esc(x.n) + '">Sacar de prepared</button>' : "") + (st === "av" ? '<button type="button" class="pri" data-prep="' + esc(x.n) + '">Preparar</button>' : "") +
+    (st !== "av" ? '<button type="button" class="pri" data-cast="' + esc(x.n) + '">Cast</button>' : "") + "</div>", () => {});
 }
 
 
-/* ============ Level up (PHB 2014): Paladin · Oath of Vengeance. Other classes still use their fixed level-5 sheet. ============ */
+/* ============ Level up (PHB 2014): Paladin · Oath of Vengeance. Los otros personajes siguen con su hoja de nivel 5. ============ */
 const PAL_SLOTS = { 5: [4, 2], 6: [4, 2], 7: [4, 3], 8: [4, 3], 9: [4, 3, 2], 10: [4, 3, 2], 11: [4, 3, 3], 12: [4, 3, 3], 13: [4, 3, 3, 1], 14: [4, 3, 3, 1], 15: [4, 3, 3, 2], 16: [4, 3, 3, 2], 17: [4, 3, 3, 3, 1], 18: [4, 3, 3, 3, 1], 19: [4, 3, 3, 3, 2], 20: [4, 3, 3, 3, 2] };
 const OATH_LATER = [[9, "Haste", 3], [9, "Protection from Energy", 3], [13, "Banishment", 4], [13, "Dimension Door", 4], [17, "Hold Monster", 5], [17, "Scrying", 5]];
-/* Features gained per level: [name, short rule, PHB page] */
+/* Lo que se gana en cada nivel: [nombre, regla corta, página del PHB] */
 const PAL_LV = {
-  6: [["Aura of Protection", "You and friendly creatures within 10 ft add your CHA modifier (minimum +1) to saving throws while you are conscious.", "PHB 85"]],
-  7: [["Relentless Avenger", "When you hit with an opportunity attack, you can move up to half your speed right after it, as part of the same reaction, without provoking opportunity attacks.", "PHB 88"]],
-  8: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat if your DM allows it.", "PHB 85"]],
-  9: [["Third-level spell slots", "New slots; the oath spells Haste and Protection from Energy are always prepared.", "PHB 84, 88"]],
-  10: [["Aura of Courage", "You and friendly creatures within 10 ft can't be frightened while you are conscious.", "PHB 85"]],
-  11: [["Improved Divine Smite", "Every melee weapon hit deals an extra 1d8 radiant damage (on top of Divine Smite).", "PHB 85"]],
-  12: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
-  13: [["Fourth-level spell slots", "New slots; the oath spells Banishment and Dimension Door are always prepared.", "PHB 84, 88"]],
-  14: [["Cleansing Touch", "Action: end one spell on yourself or a willing creature you touch. Uses: CHA modifier (minimum 1) per long rest.", "PHB 85"]],
-  15: [["Soul of Vengeance", "When a creature under your Vow of Enmity hits or misses with an attack, you can use your reaction to make a melee weapon attack against it.", "PHB 88"]],
-  16: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
-  17: [["Fifth-level spell slots", "New slots; the oath spells Hold Monster and Scrying are always prepared.", "PHB 84, 88"]],
-  18: [["Aura Improvements", "Aura of Protection and Aura of Courage now reach 30 ft.", "PHB 85"]],
-  19: [["Ability Score Improvement", "+2 to one ability or +1 to two (maximum 20), or a feat.", "PHB 85"]],
-  20: [["Avenging Angel", "Action, once per long rest: for 1 hour you get a 60 ft fly speed and a 30 ft aura of menace. Enemies entering or starting their turn there make a WIS save or are frightened of you for 1 minute (attacks against them have advantage).", "PHB 88"]]
+  6: [["Aura of Protection", "Vos y tus aliados a 10 ft suman tu modificador de CHA (mínimo +1) a todos los saving throws mientras estés consciente.", "PHB 85"]],
+  7: [["Relentless Avenger", "Cuando pegás con un opportunity attack, podés moverte hasta la mitad de tu speed justo después, sin provocar opportunity attacks.", "PHB 88"]],
+  8: [["Ability Score Improvement", "+2 a un ability score o +1 a dos (máximo 20), o un feat si tu DM lo permite.", "PHB 85"]],
+  9: [["Third-level spell slots", "Slots nuevos; Haste y Protection from Energy quedan siempre prepared (oath spells).", "PHB 84, 88"]],
+  10: [["Aura of Courage", "Vos y tus aliados a 10 ft no pueden quedar Frightened mientras estés consciente.", "PHB 85"]],
+  11: [["Improved Divine Smite", "Cada golpe melee con arma hace +1d8 radiant extra (aparte del Divine Smite).", "PHB 85"]],
+  12: [["Ability Score Improvement", "+2 a un ability score o +1 a dos (máximo 20), o un feat.", "PHB 85"]],
+  13: [["Fourth-level spell slots", "Slots nuevos; Banishment y Dimension Door quedan siempre prepared.", "PHB 84, 88"]],
+  14: [["Cleansing Touch", "Action: terminás un spell sobre vos o sobre una criatura voluntaria que toques. Usos: tu modificador de CHA (mín. 1) por long rest.", "PHB 85"]],
+  15: [["Soul of Vengeance", "Cuando una criatura bajo tu Vow of Enmity pega o falla un ataque, usás tu reaction para atacarla con un melee weapon attack.", "PHB 88"]],
+  16: [["Ability Score Improvement", "+2 a un ability score o +1 a dos (máximo 20), o un feat.", "PHB 85"]],
+  17: [["Fifth-level spell slots", "Slots nuevos; Hold Monster y Scrying quedan siempre prepared.", "PHB 84, 88"]],
+  18: [["Aura Improvements", "Aura of Protection y Aura of Courage ahora llegan a 30 ft.", "PHB 85"]],
+  19: [["Ability Score Improvement", "+2 a un ability score o +1 a dos (máximo 20), o un feat.", "PHB 85"]],
+  20: [["Avenging Angel", "Action, una vez por long rest: 1 hora con fly speed de 60 ft y un aura de 30 ft. Los enemigos que entran o empiezan ahí su turno hacen un WIS save o quedan Frightened de vos 1 minuto (tus ataques contra ellos tienen advantage).", "PHB 88"]]
 };
-const ASI_LV = [4, 8, 12, 16, 19];
 const modDe = n => Math.floor((n - 10) / 2);
 const profDe = l => 2 + Math.floor((l - 1) / 4);
 function lvlDe(c) { const h = hojaBase(c); return c.lvl || h.lvl; }
@@ -803,8 +881,8 @@ function vista(c, h) {
 }
 function levelUp(c) {
   const h = hojaBase(c), v = hojaDe(c), lvl = lvlDe(c), nx = lvl + 1;
-  if (!h || !h.cls) return toast("Level-up guidance is ready for Dieter (Paladin) for now.", 3200);
-  if (lvl >= 20) return toast("Level 20 is the cap.");
+  if (!h || !h.cls) return toast("Por ahora el Level up guiado está listo solo para Dieter (Paladin).", 3200);
+  if (lvl >= 20) return toast("El nivel 20 es el tope.");
   const conMod = v.abil.find(a => a[0] === "CON")[2], chaMod = v.abil.find(a => a[0] === "CHA")[2];
   const asiN = [8, 12, 16, 19].includes(nx);
   const feats = (PAL_LV[nx] || []).map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + f[2] + "</small><p>" + esc(f[1]) + "</p></div>").join("");
@@ -813,18 +891,18 @@ function levelUp(c) {
   const prox = [1, 2, 3].map(k => nx + k).filter(n => n <= 20 && PAL_LV[n]).map(n => "<b>" + n + "</b> " + PAL_LV[n].map(f => esc(f[0])).join(", ")).join(" · ");
   const ab = ["STR", "DEX", "CON", "INT", "WIS", "CHA"], opt = ab.map(a => "<option>" + a + "</option>").join("");
   dialogo('<h2>Level up · ' + lvl + " → " + nx + "</h2><p class=\"sub2\">" + esc(h.cls + " · " + h.subclass) + " · PHB 2014</p>" +
-    '<div class="lu"><p class="lbl">Hit points</p><label class="fld">Roll 1d10 (or leave empty for the average: 6)<input name="roll" type="number" inputmode="numeric" min="1" max="10" placeholder="average 6"></label><p class="mini">You gain the roll (or 6) + CON modifier (' + sg(conMod) + ") — the form shows the new maximum when you confirm.</p>" +
-    '<p class="lbl">New at level ' + nx + "</p>" + (feats || '<p class="hint">No new class feature.</p>') +
-    (profDe(nx) !== profDe(lvl) ? '<p class="mini"><b>Proficiency bonus</b> rises to ' + sg(profDe(nx)) + ": attacks, skills, saves and spell DC update by themselves.</p>" : "") +
+    '<div class="lu"><p class="lbl">Hit Points</p><label class="fld">Tirá 1d10 (o dejalo vacío para el promedio: 6)<input name="roll" type="number" inputmode="numeric" min="1" max="10" placeholder="promedio 6"></label><p class="mini">Ganás lo que salga (o 6) + modificador de CON (' + sg(conMod) + ").</p>" +
+    '<p class="lbl">Nuevo en el nivel ' + nx + "</p>" + (feats || '<p class="hint">Sin class feature nueva.</p>') +
+    (profDe(nx) !== profDe(lvl) ? '<p class="mini"><b>Proficiency</b> sube a ' + sg(profDe(nx)) + ": ataques, skills, saves y spell save DC se actualizan solos.</p>" : "") +
     (cambio.length ? '<p class="mini"><b>Spell slots:</b> ' + cambio.join(" · ") + "</p>" : "") +
-    '<p class="mini"><b>Prepared spells:</b> CHA modifier + half your Paladin level (rounded down) = <b>' + Math.max(1, chaMod + Math.floor(nx / 2)) + "</b>. Check the Spells → Codex tab to change them.</p>" +
-    '<p class="mini"><b>Lay on Hands:</b> pool becomes ' + 5 * nx + " HP. <b>Hit Dice:</b> " + nx + "d10.</p>" +
-    (asiN ? '<p class="lbl">Ability Score Improvement</p><div class="row2"><label class="fld">+1 to<select name="a1"><option value="">—</option>' + opt + '</select></label><label class="fld">and +1 to (same = +2)<select name="a2"><option value="">—</option>' + opt + '</select></label></div><p class="mini">Prefer a feat? Skip this and tell Claude which one.</p>' : "") +
-    (prox ? '<p class="mini">Coming up: ' + prox + "</p>" : "") + "</div>" +
-    '<div class="btns"><button type="button" data-x="cancel">Not yet</button><button class="pri">Level up to ' + nx + "</button></div>", f => {
+    '<p class="mini"><b>Prepared spells:</b> modificador de CHA + mitad de tu nivel de Paladin (redondeado para abajo) = <b>' + Math.max(1, chaMod + Math.floor(nx / 2)) + "</b>. Cambialos en la pestaña Spells.</p>" +
+    '<p class="mini"><b>Lay on Hands:</b> el pool pasa a ' + 5 * nx + " HP. <b>Hit Dice:</b> " + nx + "d10.</p>" +
+    (asiN ? '<p class="lbl">Ability Score Improvement</p><div class="row2"><label class="fld">+1 a<select name="a1"><option value="">—</option>' + opt + '</select></label><label class="fld">y +1 a (igual = +2)<select name="a2"><option value="">—</option>' + opt + '</select></label></div><p class="mini">¿Preferís un feat? Cancelá y decime cuál.</p>' : "") +
+    (prox ? '<p class="mini">Lo que viene: ' + prox + "</p>" : "") + "</div>" +
+    '<div class="btns"><button type="button" data-x="cancel">Todavía no</button><button class="pri">Subir a nivel ' + nx + "</button></div>", f => {
       const roll = parseInt(f.roll.value, 10), base = isNaN(roll) ? 6 : Math.max(1, Math.min(10, roll));
       const a1 = f.a1 ? f.a1.value : "", a2 = f.a2 ? f.a2.value : "";
-      if (asiN && !a1 && !a2) { toast("Pick your Ability Score Improvement (or cancel and use a feat).", 3200); return false; }
+      if (asiN && !a1 && !a2) { toast("Elegí tu Ability Score Improvement (o cancelá y pedí un feat).", 3200); return false; }
       aplicarNivel(c, nx, base, a1, a2);
     }).classList.add("lud");
 }
@@ -842,18 +920,19 @@ function aplicarNivel(c, nx, hpBase, a1, a2) {
     if (nx >= 20) subir("Avenging Angel", 1, "l");
     c.sub = h.cls + " · Level " + nx; if (c.prep && c.prep.length > v.spell.prep) c.prep.length = v.spell.prep;
   });
-  toast("Level " + nx + "! " + (h.cls) + " · check the Spells tab for new slots and prepared spells.", 4200);
+  toast("¡Nivel " + nx + "! Mirá la pestaña Spells: slots nuevos y spells para preparar.", 4200);
 }
+
 
 function cambiar(c, fn) { fn(); save(); render(); }
 function aplicar(c, tipo) {
-  const n = parseInt(valor, 10); if (!n) { toast("Enter a number first."); return false; }
+  const n = parseInt(valor, 10); if (!n) { toast("Poné un número primero."); return false; }
   const h = c.hp;
   cambiar(c, () => {
     if (tipo === "dmg") {
       let d = n; const t = Math.min(h.tmp, d); h.tmp -= t; d -= t;
       const antes = h.cur; h.cur = Math.max(0, h.cur - d);
-      if (c.conc) toast("Concentration: CON save, DC " + Math.max(10, Math.floor(n / 2)), 4000);
+      if (c.conc) toast("Concentración: CON save, DC " + Math.max(10, Math.floor(n / 2)), 4000);
       if (antes > 0 && h.cur === 0) { c.ds = { s: 0, f: 0 }; if (!c.conds.includes("Unconscious")) c.conds.push("Unconscious"); }
       else if (antes === 0 && d > 0) c.ds.f = Math.min(3, c.ds.f + 1);
     } else if (tipo === "heal") {
@@ -876,15 +955,18 @@ function descanso(c, largo) {
     }
   });
   const hr = new Date().getHours();   // detalle: descanso largo de madrugada
-  toast(largo && hr < 6 ? "Long rest at " + hr + " in the morning… even dragons sleep 🌙" : largo ? "Long rest: everything recovered." : "Short rest: short-rest resources recovered. You can spend Hit Dice to heal.", largo && hr < 6 ? 4200 : 2600);
+  toast(largo && hr < 6 ? "Long rest a las " + hr + " de la madrugada… hasta los dragones duermen 🌙" : largo ? "Long rest: todo recuperado." : "Short rest: se recuperó lo de short rest. Podés gastar Hit Dice para curarte.", largo && hr < 6 ? 4200 : 2600);
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-a],.cd"); if (!t) return;
   const { id, tab } = ruta(); const c = id && byId(id); const d = t.dataset;
+  const dl = t.closest(".dlg"); if (dl && (d.cast || d.prep || d.gocodex)) dl.remove();
+  if (d.cf && c) { cf = d.cf; return render(); }
+  if (d.gocodex && c) { sp.sel = d.gocodex; sp.keep = 1; return ir("#/p/" + id + "/spells"); }
   if (d.go) return ir("#/p/" + d.go + "/combate");
   if (d.cast && c) return castSpell(c, d.cast);
   if (d.prep && c) return prepToggle(c, d.prep);
-  if (d.sp && c && tab === "cards") { const x = SPELLS && SPELLS.find(s => s.n === d.sp); if (x) dialogo(spHTML(x, false) + '<div class="btns"><button type="button" data-x="cancel">Close</button></div>', () => {}); return; }
+  if (d.sp && c && tab === "cards") { const x = SPELLS && SPELLS.find(s => s.n === d.sp); if (x) resumenDlg(c, x); return; }
   if (d.sp && c) { sp.sel = d.sp; if (tab !== "spells") { sp.keep = 1; return ir("#/p/" + id + "/spells"); } document.querySelectorAll(".sli button").forEach(b => b.classList.toggle("on", b.dataset.sp === d.sp)); return spDetalle(); }
   if (d.lv !== undefined && c) { sp.lvl = d.lv === "all" ? "all" : +d.lv; document.querySelectorAll("#splv button").forEach(b => b.classList.toggle("on", b.dataset.lv === d.lv)); return spLista(); }
   if (d.tab) return ir("#/p/" + id + "/" + d.tab);
@@ -894,7 +976,7 @@ document.addEventListener("click", e => {
   if (d.pip !== undefined && c) { const x = c.res.find(x => x.id === t.closest("[data-r]").dataset.r); const i = +d.pip; return cambiar(c, () => { x.cur = Math.max(0, Math.min(x.max, x.cur + (i < x.cur ? -1 : 1))); }); }
   if (d.d && c) { const x = c.res.find(x => x.id === t.closest("[data-r]").dataset.r); return cambiar(c, () => { x.cur = Math.max(0, Math.min(x.max, x.cur + +d.d)); }); }
   if (d.c && c) return cambiar(c, () => { c.conds = c.conds.includes(d.c) ? c.conds.filter(x => x !== d.c) : c.conds.concat(d.c); });
-  if (d.ds && c) { const k = d.ds[0], i = +d.ds[1]; return cambiar(c, () => { c.ds[k] = Math.max(0, Math.min(3, c.ds[k] + (i < c.ds[k] ? -1 : 1))); if (c.ds.s === 3) toast("Three successes: stable."); if (c.ds.f === 3) toast("Three failures… rest in peace.", 3500); }); }
+  if (d.ds && c) { const k = d.ds[0], i = +d.ds[1]; return cambiar(c, () => { c.ds[k] = Math.max(0, Math.min(3, c.ds[k] + (i < c.ds[k] ? -1 : 1))); if (c.ds.s === 3) toast("Tres éxitos: estable."); if (c.ds.f === 3) toast("Tres fallos… descansá en paz.", 3500); }); }
   switch (d.a) {
     case "volver": return ir("#/");
     case "levelup": return levelUp(c);
@@ -914,7 +996,7 @@ document.addEventListener("click", e => {
     case "conc": return cambiar(c, () => { c.conc = !c.conc; });
     case "insp": return cambiar(c, () => { c.insp = !c.insp; });
     case "exh-": return cambiar(c, () => { c.exh = Math.max(0, c.exh - 1); });
-    case "exh+": return cambiar(c, () => { c.exh = Math.min(6, c.exh + 1); if (c.exh === 6) toast("Exhaustion 6: death."); });
+    case "exh+": return cambiar(c, () => { c.exh = Math.min(6, c.exh + 1); if (c.exh === 6) toast("Exhaustion 6: muerte."); });
     case "redit": editRes = !editRes; return render();
     case "radd": return cambiar(c, () => { c.res.push(r("Nuevo recurso", 1, "l")); });
     case "rdel": { const rid = t.closest("[data-r]").dataset.r; return cambiar(c, () => { c.res = c.res.filter(x => x.id !== rid); }); }
@@ -941,13 +1023,13 @@ function dialogo(html, alListo) {
   return d;
 }
 function hpForm(c) {
-  dialogo('<h2>HP and armor</h2><div class="row2"><label class="fld">Max HP<input name="max" type="number" inputmode="numeric" min="1" value="' + (c.hp.max ?? "") + '"></label>' +
-    '<label class="fld">Current HP<input name="cur" type="number" inputmode="numeric" min="0" value="' + (c.hp.cur ?? "") + '"></label></div>' +
+  dialogo('<h2>HP y armadura</h2><div class="row2"><label class="fld">HP máximos<input name="max" type="number" inputmode="numeric" min="1" value="' + (c.hp.max ?? "") + '"></label>' +
+    '<label class="fld">HP actuales<input name="cur" type="number" inputmode="numeric" min="0" value="' + (c.hp.cur ?? "") + '"></label></div>' +
     '<div class="row2"><label class="fld">Armor Class<input name="ac" type="number" inputmode="numeric" min="0" value="' + (c.ac ?? "") + '"></label>' +
     '<label class="fld">Temp HP<input name="tmp" type="number" inputmode="numeric" min="0" value="' + (c.hp.tmp || 0) + '"></label></div>' +
-    '<div class="btns"><button type="button" data-x="cancel">Cancel</button><button class="pri">Save</button></div>', f => {
+    '<div class="btns"><button type="button" data-x="cancel">Cancelar</button><button class="pri">Guardar</button></div>', f => {
       const n = k => { const v = parseInt(f[k].value, 10); return isNaN(v) ? null : v; };
-      const max = n("max"); if (!max || max < 1) { toast("Enter a max HP."); return false; }
+      const max = n("max"); if (!max || max < 1) { toast("Poné los HP máximos."); return false; }
       cambiar(c, () => { c.hp.max = max; const cur = n("cur"); c.hp.cur = Math.min(max, cur == null ? max : cur); c.hp.tmp = Math.max(0, n("tmp") || 0); c.ac = n("ac"); });
     });
 }
@@ -962,21 +1044,21 @@ async function achicar(file) {   // la imagen queda en 720×450 para no llenar l
 }
 function formulario(c) {
   const nuevoPj = !c; let col = c ? c.acc : COLORES[S.chars.length % COLORES.length];
-  const d = dialogo('<h2>' + (nuevoPj ? "New character" : "Edit character") + "</h2>" +
-    '<label class="fld">Homebrewery dossier (.txt, optional)<input name="txt" type="file" accept=".txt,.md,text/plain"></label>' +
-    '<label class="fld">Name<input name="name" value="' + esc(c ? c.name : "") + '" placeholder="Filled in from the dossier"></label>' +
-    '<label class="fld">Class and level<input name="sub" value="' + esc(c ? c.sub : "") + '" placeholder="e.g. Wizard · Level 5"></label>' +
-    '<label class="fld">Motto<input name="motto" value="' + esc(c ? c.motto : "") + '"></label>' +
-    '<label class="fld">Image (optional)<input name="img" type="file" accept="image/*"></label>' +
-    '<div class="btns">' + (nuevoPj ? "" : '<button type="button" class="del" data-x="borrar">Delete</button>') + '<button type="button" data-x="cancel">Cancelar</button><button class="pri">' + (nuevoPj ? "Add" : "Save") + "</button></div>",
+  const d = dialogo('<h2>' + (nuevoPj ? "Nuevo personaje" : "Editar personaje") + "</h2>" +
+    '<label class="fld">Dossier de Homebrewery (.txt, opcional)<input name="txt" type="file" accept=".txt,.md,text/plain"></label>' +
+    '<label class="fld">Nombre<input name="name" value="' + esc(c ? c.name : "") + '" placeholder="Se completa desde el dossier"></label>' +
+    '<label class="fld">Clase y nivel<input name="sub" value="' + esc(c ? c.sub : "") + '" placeholder="ej. Wizard · Level 5"></label>' +
+    '<label class="fld">Lema<input name="motto" value="' + esc(c ? c.motto : "") + '"></label>' +
+    '<label class="fld">Imagen (opcional)<input name="img" type="file" accept="image/*"></label>' +
+    '<div class="btns">' + (nuevoPj ? "" : '<button type="button" class="del" data-x="borrar">Borrar</button>') + '<button type="button" data-x="cancel">Cancelar</button><button class="pri">' + (nuevoPj ? "Agregar" : "Guardar") + "</button></div>",
     async f => {
       let text = null, m = {};
       if (f.txt.files[0]) { text = await leer(f.txt.files[0]); m = meta(text); }
-      const name = f.name.value.trim() || m.name; if (!name) { toast("Enter a name or upload the dossier."); return false; }
-      let img = null; if (f.img.files[0]) { try { img = await achicar(f.img.files[0]); } catch (e) { toast("Could not read the image."); } }
+      const name = f.name.value.trim() || m.name; if (!name) { toast("Poné un nombre o subí el dossier."); return false; }
+      let img = null; if (f.img.files[0]) { try { img = await achicar(f.img.files[0]); } catch (e) { toast("No pude leer la imagen."); } }
       if (nuevoPj) {
         const pj = nuevo({ name, sub: f.sub.value.trim() || m.sub || "", motto: f.motto.value.trim() || m.motto || "", acc: col, text, img });
-        S.chars.push(pj); save(); ir("#/p/" + pj.id + "/combate"); toast(name + " joined the table.");
+        S.chars.push(pj); save(); ir("#/p/" + pj.id + "/combate"); toast(name + " se sumó a la mesa.");
       } else cambiar(c, () => {
         c.name = name; c.sub = f.sub.value.trim() || m.sub || c.sub; c.motto = f.motto.value.trim() || m.motto || ""; c.acc = col;
         if (text) { c.text = text; c.repo = null; } if (img) c.img = img;
@@ -984,7 +1066,7 @@ function formulario(c) {
     });
   d.addEventListener("click", e => {
     const b = e.target.closest("[data-col]"); if (b) { col = b.dataset.col; d.querySelectorAll("[data-col]").forEach(x => x.classList.toggle("on", x === b)); }
-    if (e.target.dataset.x === "borrar") confirmar("Remove " + c.name + " from the table?", () => { S.chars = S.chars.filter(x => x !== c); save(); d.remove(); ir("#/"); });
+    if (e.target.dataset.x === "borrar") confirmar("¿Sacás a " + c.name + " de la mesa?", () => { S.chars = S.chars.filter(x => x !== c); save(); d.remove(); ir("#/"); });
   });
   d.querySelector("[name=txt]").addEventListener("change", async e => {   // autocompleta con el dossier
     const fl = e.target.files[0]; if (!fl) return; const m = meta(await leer(fl)); const f = d.querySelector("form");
@@ -992,12 +1074,12 @@ function formulario(c) {
   });
 }
 function confirmar(txt, si) {
-  dialogo("<h2>Confirm</h2><p>" + esc(txt) + '</p><div class="btns"><button type="button" data-x="cancel">No</button><button class="pri">Yes</button></div>', () => si());
+  dialogo("<h2>Confirmar</h2><p>" + esc(txt) + '</p><div class="btns"><button type="button" data-x="cancel">No</button><button class="pri">Sí</button></div>', () => si());
 }
 function menu() {
-  const d = dialogo('<h2>Options</h2><div class="menu"><button type="button" data-m="exp">Save a backup of the table (.json)</button>' +
-    '<button type="button" data-m="imp">Load a table backup</button><button type="button" data-m="reset">Reset to the 5 original characters</button></div>' +
-    '<input type="file" accept=".json,application/json" hidden><p class="madre">Fogón is part of <b>Růnica</b>, the campaign codex.<br>Spell text: SRD 5.1 © Wizards of the Coast LLC, CC BY 4.0.</p><div class="btns"><button type="button" data-x="cancel">Close</button></div>', () => {});
+  const d = dialogo('<h2>Opciones</h2><div class="menu"><button type="button" data-m="exp">Guardar un backup de la mesa (.json)</button>' +
+    '<button type="button" data-m="imp">Cargar un backup de la mesa</button><button type="button" data-m="reset">Volver a los 5 personajes originales</button></div>' +
+    '<input type="file" accept=".json,application/json" hidden><p class="madre">Tomo es parte de <b>Růnica</b>, el codex de la campaña.<br>Texto de spells: SRD 5.1 © Wizards of the Coast LLC, CC BY 4.0.</p><div class="btns"><button type="button" data-x="cancel">Cerrar</button></div>', () => {});
   const inp = d.querySelector("input[type=file]");
   d.addEventListener("click", e => {
     const m = e.target.dataset.m; if (!m) return;
@@ -1006,11 +1088,11 @@ function menu() {
       a.download = "mesa-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); d.remove();
     }
     if (m === "imp") inp.click();
-    if (m === "reset") { d.remove(); confirmar("Your changes will be erased and the 5 originals restored. Sure?", () => { S = { chars: base(), wake: S.wake }; save(); ir("#/"); }); }
+    if (m === "reset") { d.remove(); confirmar("Se borran tus cambios y vuelven los 5 originales. ¿Seguro?", () => { S = { chars: base(), wake: S.wake }; save(); ir("#/"); }); }
   });
   inp.addEventListener("change", async () => {
-    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; save(); d.remove(); ir("#/"); toast("Table loaded."); }
-    catch (e) { toast("That file is not a table backup."); }
+    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; save(); d.remove(); ir("#/"); toast("Mesa cargada."); }
+    catch (e) { toast("Ese archivo no es un backup de la mesa."); }
   });
 }
 
@@ -1019,8 +1101,8 @@ let lock = null;
 async function wake(on) {
   S.wake = on; save();
   if (on) {
-    if (!("wakeLock" in navigator)) { toast("This browser cannot keep the screen on."); S.wake = false; save(); render(); return; }
-    try { lock = await navigator.wakeLock.request("screen"); toast("The screen stays on while you use the table."); } catch (e) { toast("Could not keep the screen on."); }
+    if (!("wakeLock" in navigator)) { toast("Este navegador no puede mantener la pantalla prendida."); S.wake = false; save(); render(); return; }
+    try { lock = await navigator.wakeLock.request("screen"); toast("La pantalla queda prendida mientras usás la mesa."); } catch (e) { toast("No pude mantener la pantalla prendida."); }
   } else if (lock) { lock.release(); lock = null; }
   render();
 }

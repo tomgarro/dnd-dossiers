@@ -7,17 +7,22 @@
 
 Los easter eggs de las hojas de combate están en el doc del proyecto (`EASTER_EGGS.md`).
 
-## Fogón (ex Mesa, PWA) · Descanso de madrugada
+## Tomo (ex Fogón, PWA) · Descanso de madrugada
 - **Qué hace:** si tomás un **descanso largo** entre las 0 y las 6 de la mañana, el aviso cambia por uno con luna en vez del mensaje normal.
 - **Cómo se activa:** tocar "Descanso largo" en la pestaña Combate de cualquier personaje, de madrugada.
 - **Cómo se apaga:** en `mesa/index.html`, función `descanso()`, borrar la condición `hr < 6` del `toast(...)` (queda el mensaje normal).
 
-## Fogón (ex Mesa, PWA) · Veinte justos
+## Tomo (ex Fogón, PWA) · Veinte justos
 - **Qué hace:** si en el teclado de vida marcás exactamente **20**, el número brilla dorado y aparece una estrellita (✦), como un 20 natural.
 - **Cómo se activa:** tocar Daño, Curar o Temp (o el anillo de HP) y marcar 20.
 - **Cómo se apaga:** en `mesa/index.html`, borrar las condiciones `valor === "20"` en `teclado()` y en el manejador de teclas (`data-k`), y la regla `.pad .v.n20` del CSS.
 
-## Fogón (ex Mesa) v1.5 · El fogón de la noche
+## Tomo (ex Fogón) v1.5 · El fogón de la noche
 - **Qué hace:** de noche (entre las 20 y las 5), la primera vez que abrís la lista de personajes, una luz anaranjada titila desde abajo unos segundos, como un fogón. Después se apaga sola.
-- **Cómo se activa:** abrir Fogón de noche (una vez por apertura de la app).
+- **Cómo se activa:** abrir Tomo de noche (una vez por apertura de la app).
 - **Cómo se apaga:** se apaga solo. Para quitarlo: en `mesa/index.html` borrar las dos líneas marcadas con 🥚 al final de `roster()` y las reglas `#app.fuego::before` y `@keyframes fogon` del CSS.
+
+## Tomo v1.9 · Smite
+- **Qué hace:** al lanzar cualquier spell "Smite" desde las tarjetas, el aviso termina con una frase corta ("Por Arendal." o "Sin piedad.").
+- **Cómo se activa:** pestaña Spells de Dieter, tocar Cast en un Smite (Searing, Thunderous, Wrathful, Branding…).
+- **Cómo se apaga:** en `mesa/index.html`, función `castSpell()`, borrar la línea `const egg` y el `+ egg` del toast.
