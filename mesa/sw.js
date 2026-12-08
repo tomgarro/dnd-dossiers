@@ -1,14 +1,14 @@
-/* Fogón (ex Mesa) · service worker: la app y los dossiers quedan guardados para usarlos sin conexión. */
-const V = "mesa-1.5.1";
-const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+/* Fogón (ex Mesa) · service worker: the app, spells and dossiers are cached for offline use. */
+const V = "mesa-1.6.0";
+const BASE = ["./", "./index.html", "./manifest.webmanifest", "./spells.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/dieter.webp", "./img/eclipso.webp", "./img/nabi.webp", "./img/narxira.webp", "./img/ront.webp",
-  "../dossiers/dieter.txt", "../dossiers/eclipso.txt", "../dossiers/nabi.txt", "../dossiers/narxira.txt", "../dossiers/ront.txt"];
+  "./dossiers/dieter.txt", "./dossiers/eclipso.txt", "./dossiers/nabi.txt", "./dossiers/narxira.txt", "./dossiers/ront.txt"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-/* Primero lo guardado (rápido y sin conexión); de fondo se actualiza para la próxima vez. */
+/* Cache first (fast and offline); refreshed in the background for next time. */
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;

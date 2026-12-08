@@ -1,0 +1,363 @@
+<style>
+.page { column-count: 1; }
+.page .spells-grid { column-count: 2; column-gap: 36px; display: block; margin: 6px 0; }
+.page .spells-grid p { break-inside: avoid; margin-bottom: 9px; }
+</style>
+
+{{watercolor3,top:720px,rotation:90%,left:154px,width:700px,background-color:#BBAD82,opacity:80%}}
+
+
+:::
+<div style="text-align: center">
+
+# DIETER ULGER
+
+:
+##### Paladin · Level **5** · Combat and Mechanics Dossier
+*Remember. Punish. Repeat.*
+::
+</div>
+
+## CHAPTER 1 — ACTION ECONOMY
+
+### Actions
+
+- **Attack** (with *Extra Attack*, you attack twice per turn) — *PHB 85*
+  - **Greatsword**: +7 to hit, **2d6+4 slashing**. Heavy, two-handed.
+  - **Javelin**: +7 to hit, **1d6+4 piercing**. Thrown, range 30/120 ft.
+- **Divine Sense** — *PHB 84*: spend the action and detect celestials, fiends, undead, and consecrated or desecrated places within 60 ft. Uses per day: 1 + CHA mod.
+- **Lay on Hands** — *PHB 84*: touch a creature and heal from your pool (**25 HP** total), or spend 5 HP to cure a disease/poison.
+- **Abjure Enemy** (Channel Divinity) — *PHB 88*: Frightens and slows an enemy within 60 ft. (See CHAPTER 2 for the full rule).
+- Cast a spell with a Casting Time of 1 action. See **CHAPTER 3**.
+
+### Combat Basic Actions (PHB 192-193)
+
+{{spells-grid
+**DASH**  
+*Action | Movement*  
+You gain extra movement for this turn equal to your current speed (after modifiers). With your base speed of 30 ft, Dash lets you move up to 60 ft in total that turn.
+
+**DISENGAGE**  
+*Action | Defense / Movement*  
+If you take this action, your movement does not provoke *opportunity attacks* for the rest of your turn. Ideal for repositioning or escaping several melee enemies without taking free damage.
+
+**DODGE**  
+*Action | Defense*  
+You focus entirely on dodging. Until the start of your next turn, any attack roll against you has **disadvantage** (as long as you can see the attacker), and you make all DEX saving throws with **advantage**. You lose this benefit if you are *incapacitated* or your speed drops to 0.
+
+**HELP**  
+*Action | Utility / Combat*  
+You help another creature. If you assist with a task, you give it **advantage** on its next ability check. In combat, you can distract an enemy within 5 ft of you: the first attack roll an ally makes against that enemy has **advantage** (as long as the attack happens before your next turn).
+
+**HIDE**  
+*Action | Stealth*  
+You make a Dexterity (Stealth) check to try to hide. For it to work, you must be heavily obscured (*heavily obscured*) or out of the enemies' direct line of sight, and stay quiet.
+
+**READY**  
+*Action ➔ Reaction | Tactical*  
+You prepare an action to trigger later in the round. You define a perceivable **trigger** (e.g. "if the orc crosses the door") and what action you will take (e.g. "I hit him with the sword"). When the trigger happens, you spend your **reaction** to carry it out. If you ready a spell, you must cast it on your turn and hold the energy, which requires *concentration*.
+
+**SEARCH**  
+*Action | Perception*  
+You devote all your attention to finding something hidden amid the chaos of combat. Depending on what you try to find, the DM will ask for a Wisdom (Perception) or Intelligence (Investigation) check.
+}}
+
+{{pageNumber 1}}
+
+\page
+
+### Bonus Actions
+
+- **Vow of Enmity** (Channel Divinity) — *PHB 88*: Advantage against one enemy within 10 ft. (See CHAPTER 2 for the full rule).
+- **Misty Step** (Oath Spell) — *PHB 260*: teleport 30 ft to a visible space.
+- Pre-casting Smites: *Searing, Thunderous, Wrathful, Branding*. (They require concentration and trigger on your next melee hit).
+- **Divine Favor** — *PHB 234*: weapon attacks suman **+1d4 radiant**.
+- **Hunter's Mark** (Oath Spell) — *PHB 251*: mark an enemy to add damage.
+
+### Reactions
+
+You currently have **no reaction enabled** by class features. The general **opportunity attack** rule still stands when an enemy escapes your melee reach — *PHB 195*.
+
+{{descriptive
+#### Gauntlet of Lightning
+It isn't a separate weapon. It's an enhancer within your melee strike.
+
+- **Use**: while charged, your **first melee hit that lands** adds **+1d6 lightning damage** and it discharges.
+- **Recharge**: at the start of each of your turns, roll **1d6**. On a **5 or 6**, it recharges (only once per turn).
+- **Fragility**: if you roll a **critical hit** while charged, it absorbs the excess. It can take **3 critical hits** in total — on the **third**, it is destroyed.
+}}
+
+{{descriptive
+#### Divine Smite
+*PHB 85* — Costs no action. It's a rider: when you hit with a melee weapon attack, you spend a spell slot on the hit. **Damage:** 2d8 radiant with a 1st-level slot, +1d8 for each level above 1st (max 5d8). If the target is **undead** or a **fiend**, you add an extra +1d8.
+}}
+
+{{watercolor2,top:20px,left:30px,width:300px,background-color:#BBAD82,opacity:80%}}
+
+{{position:absolute,left:0,top:500px,width:816px,height:548px,margin:0,padding:0
+![Dieter with the greatsword charged with lightning and the skeletal hand glowing](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/dieter-p2.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 2 — FEATURES & EQUIPMENT
+{{watercolor8,top:500px,left:300px,width:500px,background-color:#BBAD82,opacity:60%}}
+### Racial Traits (Humano)
+*PHB 29* — Basic rules to keep in mind in exploration and combat:
+- **Speed:** Your base walking speed is **30 ft**.
+- **Size:** You are Medium. You occupy a 5x5 ft space.
+
+### Paladin Features
+- **Fighting Style: Great Weapon Fighting** — *PHB 85*. When you roll damage for a two-handed weapon, you reroll results of **1 or 2**, once per die. You must keep the second result, even if it is another 1 or 2.
+- **Divine Health** — *PHB 85*. You are **immune to disease**, with no magical or mundane exceptions.
+- **Extra Attack** — *PHB 85*. You attack **twice** instead of once when you take the Attack action on your turn.
+- **Channel Divinity** — *PHB 86*. You have **1 total use** that you can spend on Abjure Enemy or Vow of Enmity. You recover it after a short or long rest.
+
+### Oath of Vengeance
+*PHB 87-88* — You swore to punish the guilty by any means.
+- **Tenets of Vengeance:**
+  - **Fight the Greater Evil:** Given the choice between fighting the minions or the leader, you go for the greater damage.
+  - **No Mercy for the Wicked:** Ordinary enemies may earn your mercy, but true villains don't.
+  - **By Any Means Necessary:** Your scruples cannot stand in the way of exterminating evil.
+  - **Restitution:** If your enemies cause harm, it is your duty to help those who suffered it.
+
+**Oath Mechanics (Channel Divinity):**
+- **Abjure Enemy** (Action): You present your holy symbol and choose a creature within 60 ft that you can see. The creature makes a **Wisdom saving throw** (fiends and undead have disadvantage).
+  - **On a failure:** It is **Frightened** for 1 minute or until it takes damage. While frightened, its speed is 0 and it gets no bonus to speed.
+  - **On a success:** Its speed is **halved** for 1 minute or until it takes damage.
+- **Vow of Enmity** (Bonus Action): You declare your vow of enmity against a creature you can see within 10 ft. For 1 minute (or until the target drops to 0 HP or falls unconscious), you have **advantage** on all your attack rolls against that creature.
+
+**Note:** The Pact with Shar (CHAPTER 4) is separate narrative and mechanical homebrew. It does not replace these official Paladin rules.
+
+### Inventory: Explorer's Pack
+*PHB 151* — Besides your weapons and armor, you carry this basic survival pack:
+- Backpack.
+- Bedroll (sleeping bag).
+- Mess kit (field cooking and eating kit).
+- Tinderbox (for starting fires).
+- 10 torches.
+- 10 days of rations (dry travel rations).
+- Waterskin (water skin).
+- 50 feet of hempen rope (tied to the side of the backpack).
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 3 — SPELLCASTING
+
+### Level 1 Spells
+
+{{spells-grid
+**BANE** ✓ PREPARED (Oath)  
+*Action | 30 ft | 1 min (conc.)*  
+Up to 3 creatures of your choice make a CHA save. If they fail, they must subtract **1d4** from all their attack rolls and saving throws for the duration.
+
+**HUNTER'S MARK** ✓ PREPARED (Oath)  
+*Bonus Action | 90 ft | 1 hora (conc.)*  
+You magically mark a creature. Each time you hit it with a weapon attack, you add **+1d6** damage. You also have advantage on Perception and Survival checks to track it.
+
+**BLESS**  
+*Action | 30 ft | 1 min (conc.)*  
+You bless up to 3 creatures. Whenever they make an attack roll or saving throw, they can add **+1d4** to the result.
+
+**COMMAND**  
+*Action | 60 ft | 1 round*  
+You utter a one-word command (Approach, Drop, Flee, Grovel, Halt). The target makes a WIS save. On a failure, it spends its next turn obeying the command. Useless against undead or if you share no language.
+
+**COMPELLED DUEL**  
+*Bonus Action | 30 ft | 1 min (conc.)*  
+You force a duel. WIS save. If the target fails, it has **disadvantage** on attacks against anyone other than you. It must also make another WIS save if it tries to move more than 30 ft away from you. The spell breaks if you attack another enemy or an ally attacks your target.
+
+**CURE WOUNDS**  
+*Action | Touch | Instant*  
+You touch a creature and heal **1d8 + CHA modifier** HP. No effect on undead or constructs.
+
+**DETECT EVIL AND GOOD**  
+*Action | Self | 10 min (conc.)*  
+For the duration, you sense whether aberrations, celestials, elementals, fey, fiends, or undead are within 30 ft. You also sense consecrated or desecrated places in that range.
+
+**DETECT MAGIC**  
+*Action | Self | 10 min (conc.)*  
+You sense the presence of magic within 30 ft. You can use your action to see a faint aura around magical creatures/objects and learn which school of magic they belong to.
+
+**DETECT POISON AND DISEASE**  
+*Action | Self | 10 min (conc.)*  
+You perceive the presence and location of poisons, poisonous creatures and diseases within 30 ft. You can also identify what kind they are.
+
+**DIVINE FAVOR**  
+*Bonus Action | Self | 1 min (conc.)*  
+An aura of divine power surrounds you. Until the spell ends, all your weapon attacks add **+1d4 radiant** damage on a hit.
+
+**HEROISM**  
+*Action | Touch | 1 min (conc.)*  
+You instill courage. The touched creature becomes immune to the **Frightened** condition and gains **Temporary HP** equal to your CHA modifier at the start of each of its turns.
+
+**PROTECTION FROM EVIL AND GOOD**  
+*Action | Touch | 10 min (conc.)*  
+You protect a target. Aberrations, celestials, elementals, fey, fiends, and undead have **disadvantage** when attacking it. The target is also immune to being charmed, frightened or possessed by these creatures.
+
+**PURIFY FOOD AND DRINK**  
+*Action | 10 ft | Instant*  
+All non-magical food and drink within a 5 ft radius sphere is purged of all poison and disease, making it safe to consume.
+
+**SHIELD OF FAITH**  
+*Bonus Action | 60 ft | 10 min (conc.)*  
+A shimmering field surrounds a creature of your choice (or you), granting **+2 AC** for the duration of the spell.
+
+**SEARING SMITE**  
+*Bonus Action | Self | 1 min (conc.)*  
+Your weapon burns with white flames. Your next melee hit adds **1d6 fire** damage and sets the target on fire. At the start of its turns, the target makes a CON save; on a failure, it takes 1d6 fire damage. On a success, the fire goes out.
+
+**THUNDEROUS SMITE**  
+*Bonus Action | Self | 1 min (conc.)*  
+Your weapon resounds with thunder. Your next melee hit adds **2d6 thunder** damage and the attack is audible 300 ft away. The target must make a STR save or be pushed 10 ft away from you and fall **prone**.
+
+**WRATHFUL SMITE**  
+*Bonus Action | Self | 1 min (conc.)*  
+Your weapon spawns fear. Your next melee hit adds **1d6 psychic** damage. The target must make a WIS save; on a failure, it is **Frightened** of you until the spell ends. To shake off the effect, it must spend its action on a successful WIS check against your Spell DC.
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+### Level 2 Spells
+
+{{spells-grid
+**HOLD PERSON** ✓ PREPARED (Oath)  
+*Action | 60 ft | 1 min (conc.)*  
+You choose a Humanoid. It must make a WIS save. On a failure, it is **Paralyzed** (melee attacks against it are automatic crits). The target repeats the saving throw at the end of each of its turns.
+
+**MISTY STEP** ✓ PREPARED (Oath)  
+*Bonus Action | Self | Instant*  
+A silvery mist surrounds you and you instantly teleport to an unoccupied space you can see, up to a maximum distance of **30 ft**.
+
+**AID**  
+*Action | 30 ft | 8 horas*  
+You choose up to 3 creatures. Their Hit Point Maximum and Current Hit Points increase by **5 HP** for 8 hours. No concentration required.
+
+**BRANDING SMITE**  
+*Bonus Action | Self | 1 min (conc.)*  
+Your weapon flashes. Your next melee hit adds **2d6 radiant** damage. The target starts to emit dim light in 5 ft; if it was invisible, it becomes visible, and can't hide magically again while the spell lasts.
+
+**FIND STEED**  
+*10 min | 30 ft | Instant*  
+You summon a spirit in the form of a steed (warhorse, elk, etc.) with Intelligence 6. You have a telepathic bond up to 1 mile away and in combat you act as one unit. Spells that target you (e.g. Shield of Faith) can also affect the steed.
+
+**LESSER RESTORATION**  
+*Action | Touch | Instant*  
+You channel pure healing. You can remove a disease or one of the following conditions from the creature you touch: **blinded, deafened, paralyzed, or poisoned**.
+
+**LOCATE OBJECT**  
+*Action | Self | 10 min (conc.)*  
+You sense the direction of a specific object or a class of objects (e.g. swords, jewels) while it is within 1000 ft. It can be blocked by lead.
+
+**MAGIC WEAPON**  
+*Bonus Action | Touch | 1 hora (conc.)*  
+You touch a non-magical weapon. Until the spell ends, the weapon becomes a magic weapon and adds **+1** to all its attack rolls and damage rolls.
+
+**PROTECTION FROM POISON**  
+*Action | Touch | 1 hora*  
+You touch a creature. If it is poisoned, you neutralize the poison. For the duration, the target has **advantage** on saving throws against poison and gains **resistance** to poison damage.
+
+**ZONE OF TRUTH**  
+*Action | 60 ft | 10 min*  
+You create a spherical zone with a 15 ft radius. Anyone who enters or starts its turn there makes a CHA save; on a failure, it **can't deliberately lie**. You know who failed and who passed the save. An evasive creature may withhold answers, but what it says must be true.
+}}
+
+{{watercolor5,top:50px,rotation:90%,left:-150px,width:1000px,background-color:#BBAD82,opacity:60%}}
+
+{{position:absolute,left:0,top:605px,width:816px,height:445px,margin:0,padding:0
+![Dieter summoning a spiral of energy with the skeletal hand](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/dieter-p5.webp){width:816px,height:445px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 4 — HOMEBREW
+
+### Resurrection Rules
+
+For resurrection to be possible, the body must be recognizable and the vital organs intact. A cremated or dismembered body won't do. The time window is extremely short: **one minute** from death. After that, the soul is lost.
+
+The basic spell for this is Revivify (lvl 3). The dead character rolls the **Final Life-or-Death Saving Throw**. The DC rises with previous deaths:
+*   1st death: **DC 5**
+*   2nd death: **DC 10**
+*   3rd death: **DC 15**
+*   4th death: **DC 20**
+*   5th death: **Final.** No roll.
+
+**The price of magic.** No ritual is free. Tearing a soul back costs energy. The caster suffers a **permanent** reduction of maximum HP (1d6), not curable by resting.
+*   **Revivify (lvl 3):** caster takes the full 1d6 of permanent damage.
+*   **Raise Dead / Reincarnate (lvl 5):** caster takes half the 1d6 (rounded up).
+*   **Resurrection (lvl 7):** caster chooses between taking half the damage **or** giving the dead character advantage on the Final Saving Throw.
+*   **True Resurrection / Wish (lvl 9):** caster gets **both** benefits.
+
+### The Pact with Shar
+
+*Rule exclusive to Dieter.*
+
+When Dieter is at **half or less** of his maximum HP, he can turn to Shar by marking failures in advance on future **Death Saving Throws (DST)** in exchange for an immediate benefit. If he falls unconscious, he starts his death saves with those failures already accumulated until a long rest is completed.
+
+*   **1 DST sacrificed** (choose one option):
+    *   Free Dash and Disengage as a bonus action, once.
+    *   +5 to a d20 test you recently failed.
+    *   Reroll a failed attack roll.
+*   **2 DST sacrificed:** the next melee hit that lands deals **maximum damage** on all its dice.
+*   **3 DST sacrificed:** you gain an **additional Attack or Magic action**, plus you recover a spent spell slot (level 1 to 5).
+
+### The Corruption
+
+Each sacrificed DST generates **Corruption Points**. The DM secretly rolls **2d20** and keeps the higher to set the hidden corruption threshold. The threshold is divided into thirds (mild, medium, severe).
+
+When Shar tries to assert herself narratively, Dieter makes a **Wisdom saving throw**:
+*   Mild corruption: **DC 10**
+*   Medium corruption: **DC 15**
+*   Severe corruption: **DC 20**
+
+If he fails, Shar takes control and the DM dictates the character's decisions. After any attempt (success or failure), the bond resets completely: a new hidden 2d20 threshold is rolled, and Corruption returns to zero.
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 5 — INDIGO (CELESTIAL STEED)
+
+*Summoned Spirit - Celestial Elk : Large Beast*
+
+Indigo is no ordinary animal, he is a celestial spirit summoned through the Find Steed spell (PHB 252). He takes the physical form of a giant Elk, but with enhanced intelligence and absolute loyalty to Dieter.
+
+### Base Stats (Elk)
+*Monster Manual 322*
+- **Armor Class (AC):** 10
+- **Hit Points (HP):** 15 (2d10 + 2)
+- **Speed:** 50 ft.
+- **Attributes:** STR 16 (+3) | DEX 10 (+0) | CON 12 (+1) | INT 6 (-2) (modified) | WIS 10 (+0) | CHA 6 (-2)
+
+### Traits & Attacks
+- **Charge:** If Indigo moves at least 20 ft in a straight line toward a target and hits it with the Ram attack on that same turn, the blow deals an extra **+2d6 damage**. The target must also make a STR saving throw (**DC 13**); on a failure, it falls **prone**.
+- **Ram:** Melee Weapon Attack. +5 to hit, reach 5 ft. Damage: **1d6 + 3 bludgeoning**.
+- **Hooves:** Melee Weapon Attack. +5 to hit, reach 5 ft. Damage: **2d4 + 3 bludgeoning**. (Ideal for attacking an enemy that is already prone).
+
+### Find Steed Special Rules
+The magical bond between the Paladin and his mount alters the normal rules of combat and magic:
+- **Telepathic Bond:** While within 1 mile of each other, you can communicate telepathically with Indigo.
+- **Shared Spells** (Key in Combat): When you cast a spell that targets only you (self), you can make it also affect Indigo if you are mounted.
+  - **Valid examples:** Shield of Faith (both gain +2 AC), Divine Favor (both add +1d4 radiant to their attacks), Searing/Thunderous/Wrathful Smite, and Cure Wounds (if you heal yourself).
+- **Seamless Unit:** In combat they act as one unit. Although his Intelligence (6) allows him to act independently under the Mounted Combat rules (PHB 198), the bond ensures he follows your directives without requiring Animal Handling checks.
+
+### Mounted Combat (PHB 198)
+- **Mounting and Dismounting:** It costs an amount of movement equal to half your speed (15 ft). If your speed is 0, you can't mount or dismount.
+- **Controlled Movement:** If you control the mount, Indigo matches your initiative. On his turn, Indigo can only use three actions: **Dash, Disengage, or Dodge**.
+- **Independent Movement:** With INT 6, you can let Indigo act independently. He rolls his own initiative and can use his actions to attack (using *Charge* and *Ram*), but moves by his own judgment under the DM's control (while being loyal to you).
+- **Falls:** If an effect moves you against your will while mounted, or if Indigo falls *prone*, you must make a **DEX saving throw (DC 10)**. If you fail, you fall *prone* 5 ft from him.
+
+{{position:absolute,left:0,top:850px,width:816px,height:200px,margin:0,padding:0
+![Indigo, Dieter's celestial elk](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/dieter-cierre.webp){width:816px,height:200px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}

@@ -1,0 +1,207 @@
+<style>
+.page { column-count: 1; }
+.page .spells-grid { column-count: 2; column-gap: 36px; display: block; margin: 6px 0; }
+.page .spells-grid p { break-inside: avoid; margin-bottom: 9px; }
+</style>
+
+{{watercolor3,top:720px,rotation:90%,left:154px,width:700px,background-color:#BBAD82,opacity:80%}}
+
+
+:::
+<div style="text-align: center">
+
+# NARXIRA
+
+:
+##### Monk · Level **5** · Combat and Mechanics Dossier
+*Burn bright. Strike once. Vanish.*
+::
+</div>
+
+## CHAPTER 1 — ACTION ECONOMY
+
+### Actions
+
+- **Attack** (with *Extra Attack*, you attack twice per turn) — *PHB 79*
+  - **Unarmed Strike**: d20 + DEX + 3 to hit, **1d6 + DEX bludgeoning**. The d6 is your Martial Arts die at level 5.
+  - **Monk weapons** (shortsword and simple melee weapons without *two-handed* or *heavy*): same to hit and same Martial Arts die.
+- **Stunning Strike** (1 ki) — *PHB 79*: when you hit with a melee weapon attack, the target makes a CON save against your Ki DC or is **Stunned** until the end of your next turn.
+- **Breath Weapon** — *PHB 34*: you exhale destructive energy in an area; **2d6** damage. See CHAPTER 2.
+- **Shadow Arts** (2 ki) — *PHB 80*: you cast *Darkness*, *Darkvision*, *Pass without Trace* or *Silence*. See **CHAPTER 3**.
+- **Ki** — You have **5 points**. They return with a short or long rest — *PHB 78*.
+
+### Combat Basic Actions (PHB 192-193)
+
+{{spells-grid
+**DASH**  
+*Action | Movement*  
+You gain extra movement for this turn equal to your current speed (after modifiers). With your speed of 50 ft (30 base + 10 Unarmored Movement + 10 Mobile), Dash lets you move up to 100 ft in total that turn.
+
+**DISENGAGE**  
+*Action | Defense / Movement*  
+If you take this action, your movement does not provoke *opportunity attacks* for the rest of your turn. Ideal for repositioning or escaping several melee enemies without taking free damage.
+
+**DODGE**  
+*Action | Defense*  
+You focus entirely on dodging. Until the start of your next turn, any attack roll against you has **disadvantage** (as long as you can see the attacker), and you make all DEX saving throws with **advantage**. You lose this benefit if you are *incapacitated* or your speed drops to 0.
+
+**HELP**  
+*Action | Utility / Combat*  
+You help another creature. If you assist with a task, you give it **advantage** on its next ability check. In combat, you can distract an enemy within 5 ft of you: the first attack roll an ally makes against that enemy has **advantage** (as long as the attack happens before your next turn).
+
+**HIDE**  
+*Action | Stealth*  
+You make a Dexterity (Stealth) check to try to hide. You can't hide from a creature that sees you clearly: you need cover, darkness or fog, and to stay quiet. Against your check, the DM uses the Wisdom (Perception) of whoever is looking for you.
+
+**READY**  
+*Action ➔ Reaction | Tactical*  
+You prepare an action to trigger later in the round. You define a perceivable **trigger** (e.g. "if the orc crosses the door") and what action you will take (e.g. "I hit him with the sword"). When the trigger happens, you spend your **reaction** to carry it out. If you ready a spell, you must cast it on your turn and hold the energy, which requires *concentration*.
+
+**SEARCH**  
+*Action | Perception*  
+You devote all your attention to finding something hidden amid the chaos of combat. Depending on what you try to find, the DM will ask for a Wisdom (Perception) or Intelligence (Investigation) check.
+}}
+
+{{pageNumber 1}}
+
+\page
+
+### Bonus Actions
+
+- **Martial Arts** — *PHB 78*: if you used the Attack action with an Unarmed Strike or monk weapon, you make **1 free Unarmed Strike**.
+- **Flurry of Blows** (1 ki) — *PHB 78*: right after Attack, you make **2 Unarmed Strikes**. It replaces the free strike: 4 blows in the turn.
+- **Patient Defense** (1 ki) — *PHB 78*: **Dodge** as a bonus action.
+- **Step of the Wind** (1 ki) — *PHB 78*: **Disengage** or **Dash** as a bonus action; your jump distance is doubled.
+
+### Reactions
+
+Only one per round; you regain it at the start of your turn — *PHB 190*.
+
+- **Deflect Missiles** — *PHB 78*: you reduce the damage of a ranged weapon attack by **1d10 + DEX + 5**. If it drops to 0 and you have a free hand, you catch the missile and, spending **1 ki**, throw it back (20/60 ft).
+- **Slow Fall** — *PHB 78*: you reduce falling damage by **25**.
+- **Opportunity Attack** — *PHB 195*: an Unarmed Strike against an enemy leaving your reach. You can add *Stunning Strike*.
+
+{{descriptive
+#### Ki Points
+*PHB 78* — You have **5 ki**. Your **Ki save DC** = 8 + 3 (proficiency) + WIS.
+- **Costs**: Flurry of Blows, Patient Defense, Step of the Wind and Stunning Strike cost **1 ki**; Shadow Arts costs **2 ki**.
+- **Recharge**: finish a short or long rest (at least 1 hour) and you recover everything.
+}}
+
+{{descriptive
+#### Mobile
+*PHB 168* — Feat. +10 ft speed. If you use **Dash**, difficult terrain costs you no extra movement. When you make a melee attack against a creature (hit or miss), **it can't make opportunity attacks against you** for the rest of the turn.
+}}
+
+{{watercolor2,top:20px,left:30px,width:300px,background-color:#BBAD82,opacity:80%}}
+
+{{position:absolute,left:0,top:550px,width:816px,height:500px,margin:0,padding:0
+![Narxira leaping out of the shadows, fire in her fists and breath](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/narxira-p2.webp){width:816px,height:500px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 2 — FEATURES & EQUIPMENT
+{{watercolor8,top:500px,left:300px,width:500px,background-color:#BBAD82,opacity:60%}}
+### Racial Traits (Dragonborn)
+*PHB 32-34* — Basic rules to keep in mind in exploration and combat:
+- **Speed:** Your base walking speed is **30 ft**.
+- **Size:** You are Medium. You occupy a 5x5 ft space.
+- **Draconic Ancestry** — *PHB 34*: your dragon sets the **damage type**, the **area** and the **save** of your Breath Weapon and your resistance. **[TO COMPLETE: ancestry color]**
+- **Breath Weapon** — *PHB 34*: you use your **Action**. Everyone in the area (5×30 ft line or 15 ft cone, depending on ancestry) makes a save (DEX or CON, depending on ancestry) against **DC 8 + CON + 3**. **2d6** damage (3d6 at level 6): half on a save. **1 use** per short or long rest.
+- **Damage Resistance** — *PHB 34*: resistance to the damage type of your Draconic Ancestry.
+
+### Monk Features
+- **Unarmored Defense** — *PHB 78*. Without armor or shield, your AC is **10 + DEX + WIS**.
+- **Martial Arts** — *PHB 78*. You use DEX instead of STR for Unarmed Strikes and monk weapons, and your damage die is **d6**. The free bonus action strike is in CHAPTER 1.
+- **Unarmored Movement** — *PHB 78*. **+10 ft** speed while you wear no armor or shield.
+- **Extra Attack** — *PHB 79*. You attack **twice** instead of once when you take the Attack action.
+- **Ki-Empowered Strikes** (level 6): **not yet**. Your strikes don't count as magical for overcoming resistances.
+
+### Way of Shadow
+*PHB 80* — You follow a tradition of stealth and subterfuge.
+- **Shadow Arts** (level 3): spend **2 ki** and an Action to cast *Darkness*, *Darkvision*, *Pass without Trace* or *Silence*, with no material components. You also know the *Minor Illusion* cantrip. See **CHAPTER 3**.
+- **Shadow Step** (level 6): **not yet**.
+
+{{pageNumber,auto}}
+
+\page
+
+### Inventory: Starting Equipment
+*PHB 77-78* — Besides your armor (the Monk wears none), the Monk's starting equipment includes:
+- A shortsword or a simple weapon.
+- **10 darts** (simple ranged weapon, 20/60 ft).
+- An adventurer's pack: **[TO COMPLETE: Dungeoneer's Pack or Explorer's Pack — PHB 151]**.
+
+## CHAPTER 3 — KI & SHADOW ARTS
+
+### Shadow Arts Spells
+*You spend 2 ki and your Action. No material components needed.*
+
+{{spells-grid
+**DARKNESS**  
+*Action | 60 ft | 10 min (conc.)*  
+A magical sphere of darkness with a 15 ft radius. Neither darkvision nor non-magical light penetrates it. If it touches light from a spell of level 2 or lower, it dispels it.
+
+**DARKVISION**  
+*Action | Touch | 8 hours*  
+A willing creature you touch gains 60 ft darkvision. Dragonborn don't have it racially.
+
+**PASS WITHOUT TRACE**  
+*Action | Self | 1 hour (conc.)*  
+You and allies within 30 ft gain **+10 to Stealth** and can't be tracked except by magical means. You leave no tracks. Ideal for ambushes.
+
+**SILENCE**  
+*Action | 120 ft | 10 min (conc.)*  
+No sound leaves or crosses a 20 ft radius sphere. Inside, nobody can cast spells with *verbal components*, everyone is **deafened** and immune to thunder damage.
+
+**MINOR ILLUSION** (cantrip)  
+*Action | 30 ft | 1 min*  
+You create a sound or the image of an object in a 5 ft cube. Useful to distract or to hide behind a fake object. No ki cost.
+}}
+
+### Ki Costs
+- **1 ki**: Flurry of Blows, Patient Defense, Step of the Wind, Stunning Strike, throwing the missile back with Deflect Missiles.
+- **2 ki**: Shadow Arts.
+- **Best use**: Stunning Strike on the most dangerous enemy. If ki is left over, Flurry of Blows.
+
+{{position:absolute,left:0,top:590px,width:816px,height:346px,margin:0,padding:0
+![Narxira advancing hugging the wall as darkness covers the corridor](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/narxira-cap3.webp){width:816px,height:346px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 4 — HOMEBREW
+
+### Resurrection Rules
+
+For resurrection to be possible, the body must be recognizable and the vital organs intact. A cremated or dismembered body won't do. The time window is extremely short: **one minute** from death. After that, the soul is lost.
+:
+The basic spell for this is Revivify (lvl 3). The dead character rolls the **Final Life-or-Death Saving Throw**. The DC rises with previous deaths:
+*   1st death: **DC 5**
+*   2nd death: **DC 10**
+*   3rd death: **DC 15**
+*   4th death: **DC 20**
+*   5th death: **Final.** No roll.
+
+**The price of magic.** No ritual is free. Tearing a soul back costs energy. The caster suffers a **permanent** reduction of maximum HP (1d6), not curable by resting.
+*   **Revivify (lvl 3):** caster takes the full 1d6 of permanent damage.
+:
+*   **Raise Dead / Reincarnate (lvl 5):** caster takes half the 1d6 (rounded up).
+:
+*   **Resurrection (lvl 7):** caster chooses between taking half the damage **or** giving the dead character advantage on the Final Saving Throw.
+:
+*   **True Resurrection / Wish (lvl 9):** caster gets **both** benefits.
+
+{{watercolor5,top:50px,rotation:90%,left:-150px,width:1000px,background-color:#BBAD82,opacity:60%}}
+
+{{position:absolute,left:0,top:490px,width:816px,height:548px,margin:0,padding:0
+![Narxira on the ruins of an arch, looking at the valley through the mist](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/narxira-cierre.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+

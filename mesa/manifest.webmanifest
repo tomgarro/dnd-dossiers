@@ -1,8 +1,8 @@
 {
-  "name": "Fogón · de Růnica",
+  "name": "Fogón · by Růnica",
   "short_name": "Fogón",
-  "description": "Fogón, de Růnica: la mesa de D&D con personajes, vida, recursos y dossiers. Liviano y sin conexión.",
-  "lang": "es-AR",
+  "description": "Fogón, by Růnica: the D&D table with characters, HP, resources, spells and dossiers. Light and offline.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

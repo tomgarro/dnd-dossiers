@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fogón · Růnica</title>
 <meta name="theme-color" content="#0b0a08">
-<meta name="description" content="Fogón, de Růnica: la mesa de D&D con personajes, vida, recursos y dossiers. Liviana y sin conexión.">
+<meta name="description" content="Fogón, by Růnica: the D&D table with characters, HP, resources, spells and dossiers. Light and offline.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
@@ -189,9 +189,23 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:30;max-width:92vw;padding:11px 20px;background:#14110d;color:#f1e6cc;border:1px solid var(--gold);font:italic 17px var(--body);transition:opacity .25s,transform .25s;pointer-events:none;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 /* celu o pantalla vertical: todo en una columna con scroll */
+.spw{height:100%;display:grid;grid-template-columns:380px 1fr;gap:12px}
+.sl{padding:12px 14px}.sl input{width:100%;height:44px;background:var(--pnl2);border:1px solid var(--ln);color:var(--txt);padding:0 12px;font:17px var(--body);outline:none;border-radius:0}.sl input:focus{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0}.chips button{min-width:44px;height:44px;border:1px solid var(--ln);color:var(--mut);font:600 14px var(--disp)}.chips button.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}
+.sfr{display:flex;gap:8px;margin:8px 0 6px}.sfr select{flex:1;min-width:0;height:44px;background:var(--pnl2);border:1px solid var(--ln);color:var(--txt);font:16px var(--body);padding:0 8px}
+.sfr button{height:44px;padding:0 12px;border:1px solid var(--ln);color:var(--mut);font:600 12px var(--disp);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.sfr button.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}
+.sli{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow:auto}.sli li{border-top:1px solid rgba(201,164,92,.1)}
+.sli button{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 8px;text-align:left;font:17px var(--body);color:var(--txt)}
+.sli button.on{background:rgba(201,164,92,.12);box-shadow:inset 2px 0 0 var(--gold);color:#f6edda}.sli small{font:600 10px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.sd{padding:20px 26px}.spn{margin:0;font:400 28px/1.15 var(--disp);letter-spacing:.08em;color:#f6edda}.sps{margin:4px 0 14px;font:italic 16px var(--body);color:var(--gold2)}
+.spg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.spg>div{border:1px solid var(--ln);background:var(--pnl2);padding:8px 10px}.spg small{display:block;font:600 10px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.spg b{font:600 16px var(--body);color:#f3ead8}
+.spx{font-size:18px;line-height:1.55;color:#e3dac8}.spx p{margin:0 0 10px}.spx ul{margin:0 0 10px;padding-left:22px}.spx table{border-collapse:collapse;margin:0 0 10px;font-size:16px}.spx td,.spx th{border:1px solid var(--ln);padding:4px 10px;text-align:left}.spx th{color:var(--gold2)}
+.sd .mini{margin:0 0 12px}.cred{margin:18px 0 0;font:italic 12.5px var(--body);color:var(--dim)}
+.sl2{font:inherit;color:inherit;text-align:left;padding:0;min-height:30px;text-decoration:underline;text-decoration-color:rgba(201,164,92,.5);text-underline-offset:3px}
 @media (max-width:899px),(orientation:portrait){
   body{overflow:auto}#app{height:auto;min-height:100vh}
   .roster{height:auto;grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .spw{grid-template-columns:1fr;height:auto}.sli{max-height:44vh}.spg{grid-template-columns:1fr 1fr}
   .cmb,.hj{grid-template-columns:1fr;height:auto}.col{overflow:visible}
   .dz{grid-template-columns:1fr;height:auto}.toc{display:flex;flex-wrap:wrap;gap:4px}.toc button{width:auto;border-left:0;border-bottom:2px solid transparent}.rd{overflow:visible;padding:20px 16px}
   .top h1 small{display:none}.seg button{padding:7px 11px}
@@ -206,11 +220,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.5.1";
+const VER = "1.6.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
-const REST = { s: ["Corto", "descanso corto"], l: ["Largo", "descanso largo"], h: ["Mitad", "la mitad en descanso largo"], n: ["Manual", "a mano"] };
-const CONDS = ["Cegado","Hechizado","Ensordecido","Asustado","Agarrado","Incapacitado","Invisible","Paralizado","Petrificado","Envenenado","Derribado","Apresado","Aturdido","Inconsciente"];
+const REST = { s: ["Short", "short rest"], l: ["Long", "long rest"], h: ["Half", "half on a long rest"], n: ["Manual", "manual"] };
+const CONDS = ["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious"];
 const r = (n, max, rest) => ({ id: uid(), n, cur: max, max, rest });
 function uid() { return Math.random().toString(36).slice(2, 9); }
 /* Hojas de personaje (fuente: hoja física de cada jugador) */
@@ -224,59 +238,65 @@ const HOJAS = {
       ["Performance", "CHA", 3], ["Persuasion", "CHA", 3], ["Religion", "INT", 1], ["Sleight of Hand", "DEX", -2], ["Stealth", "DEX", -2], ["Survival", "WIS", 0]],
     attacks: [["Greatsword", "+7", "2d6 + 4 slashing", "Heavy, two-handed"], ["Javelin", "+7", "1d6 + 4 piercing", "Thrown 30/120 ft"]],
     items: [["Gauntlet of Lightning", "Wondrous item, uncommon · attuned",
-      ["<b>Uso.</b> Con el guantelete puesto, tus ataques melee con arma hacen <b>+1d6 lightning</b> al pegar.",
-       "<b>Recarga.</b> Cuando hace ese daño extra se descarga. Al inicio de cada turno tirás 1d6: con <b>5 o 6</b> se recarga (una vez por turno), y el daño va al próximo golpe que elijas.",
-       "<b>Fragilidad.</b> Si sacás un crítico con el guantelete cargado, la descarga lo daña. Aguanta <b>3 críticos</b>: al tercero se destruye para siempre. Si lo reparás antes, el conteo vuelve a cero."]]],
-    feats: [["Divine Sense", "Action · CHA + 1 por día", "Detectás celestials, fiends, undead y lugares consagrados o profanados a 60 ft."],
-      ["Lay on Hands", "Action · pool 25", "Tocás a una criatura y curás desde el pool, o gastás 5 HP para curar una enfermedad o veneno."],
-      ["Divine Smite", "Al pegar", "Gastás un slot: <b>2d8 radiant</b> extra con 1er nivel, +1d8 por cada nivel más."],
-      ["Great Weapon Fighting", "Pasiva", "Retirás los 1 y 2 en el daño de armas melee a dos manos."],
-      ["Divine Health", "Pasiva", "Inmune a las enfermedades."],
-      ["Extra Attack", "Pasiva", "Atacás dos veces cuando tomás la acción Attack."],
-      ["Channel Divinity", "1 por descanso", "<b>Abjure Enemy</b> (Action): una criatura (WIS save) queda Frightened y con speed 0 por 1 minuto. <b>Vow of Enmity</b> (Bonus Action): advantage en los ataques contra una criatura por 1 minuto."]],
+      ["<b>Use.</b> While wearing the gauntlet, your melee weapon attacks deal <b>+1d6 lightning</b> on a hit.",
+       "<b>Recharge.</b> Dealing that extra damage discharges it. At the start of each of your turns, roll 1d6: on a <b>5 or 6</b> it recharges (once per turn), and the extra damage goes to the next hit you choose.",
+       "<b>Fragile.</b> If you roll a critical hit while it is charged, the discharge damages it. It can take <b>3 crits</b>: on the third it is destroyed for good. If you repair it before then, the count resets to zero."]]],
+    feats: [["Divine Sense", "Action · CHA + 1 per day", "You detect celestials, fiends, undead and consecrated or desecrated places within 60 ft."],
+      ["Lay on Hands", "Action · pool 25", "Touch a creature and heal from the pool, or spend 5 HP to cure a disease or poison."],
+      ["Divine Smite", "On hit", "Spend a slot: <b>2d8 radiant</b> extra with a 1st-level slot, +1d8 for each level above."],
+      ["Great Weapon Fighting", "Passive", "Reroll 1s and 2s on damage with two-handed melee weapons."],
+      ["Divine Health", "Passive", "Immune to disease."],
+      ["Extra Attack", "Passive", "Attack twice when you take the Attack action."],
+      ["Channel Divinity", "1 per rest", "<b>Abjure Enemy</b> (Action): one creature (WIS save) is Frightened and has speed 0 for 1 minute. <b>Vow of Enmity</b> (Bonus Action): advantage on attacks against one creature for 1 minute."]],
     spell: { prep: 5, dc: 14, atk: "+6", slots: [[1, 4], [2, 2]],
       oath: [["Bane", 1], ["Hunter's Mark", 1], ["Misty Step", 2], ["Hold Person", 2]],
       prepared: [["Cure Wounds", 1], ["Searing Smite", 1], ["Shield of Faith", 1], ["Aid", 2], ["Find Steed", 2]],
       later: ["Haste", "Protection from Energy", "Banishment", "Dimension Door", "Hold Monster", "Scrying"] },
-    equip: ["Insignia de Arendal", "150 GP de Ront", "1 poción de curación (1d6)", "1 poción de curación (2d4)"], gp: 100,
+    equip: ["Arendal insignia", "150 GP from Ront", "1 healing potion (1d6)", "1 healing potion (2d4)"], gp: 100,
     langs: "Common, Orc", profs: "All armor, Shield · Simple & Martial weapons",
-    traits: [["Personalidad", "Dieter is a stoic observer who analyzes every situation like an ancient rune. Beneath his cold, military exterior burns a volatile rage of blue flames. His presence is as silent and cutting as the ice of his native Arendal."],
-      ["Ideales", "His primary drive is absolute retribution against those responsible for the Shadow Pestilence. He seeks to honor his father Sven's legacy through service and the protection of the innocent. He believes a survivor's duty is to punish the darkness that others choose to ignore."],
-      ["Vínculos", "His skeletal hand is the physical reminder of his failure and his primary focus for power. He is bound to Ront by a history of military rivalry and the shared tragedy of Nevandor. His commitment to the party is the final thread connecting him to the hope of Hazar."],
-      ["Defectos", "Haunted by survivor's guilt, he values his own life far less than the lives of others. He judges those who prioritize gold over survival with icy, immediate disdain. His thirst for vengeance often clouds his ability to offer mercy to his enemies."]],
+    traits: [["Personality", "Dieter is a stoic observer who analyzes every situation like an ancient rune. Beneath his cold, military exterior burns a volatile rage of blue flames. His presence is as silent and cutting as the ice of his native Arendal."],
+      ["Ideals", "His primary drive is absolute retribution against those responsible for the Shadow Pestilence. He seeks to honor his father Sven's legacy through service and the protection of the innocent. He believes a survivor's duty is to punish the darkness that others choose to ignore."],
+      ["Bonds", "His skeletal hand is the physical reminder of his failure and his primary focus for power. He is bound to Ront by a history of military rivalry and the shared tragedy of Nevandor. His commitment to the party is the final thread connecting him to the hope of Hazar."],
+      ["Flaws", "Haunted by survivor's guilt, he values his own life far less than the lives of others. He judges those who prioritize gold over survival with icy, immediate disdain. His thirst for vengeance often clouds his ability to offer mercy to his enemies."]],
   },
 };
 /* Estado inicial que viene de la hoja (HP, AC y recursos como estaban anotados) */
 const rc = (n, cur, max, rest) => ({ id: uid(), n, cur, max, rest });
 const INICIO = {
   dieter: () => ({ hp: { cur: 26, max: 48, tmp: 0 }, ac: 16, res: [
-    rc("Slots de 1er nivel", 1, 4, "l"), rc("Slots de 2do nivel", 0, 2, "l"), rc("Lay on Hands", 25, 25, "l"), rc("Channel Divinity", 0, 1, "s"),
-    rc("Divine Sense", 3, 4, "l"), rc("Hit Dice (d10)", 3, 5, "h"), rc("Guantelete cargado", 1, 1, "n"), rc("Guantelete: críticos que aguanta", 3, 3, "n"),
-    rc("Poción 1d6", 1, 1, "n"), rc("Poción 2d4", 1, 1, "n")] }),
+    rc("1st-level slots", 1, 4, "l"), rc("2nd-level slots", 0, 2, "l"), rc("Lay on Hands", 25, 25, "l"), rc("Channel Divinity", 0, 1, "s"),
+    rc("Divine Sense", 3, 4, "l"), rc("Hit Dice (d10)", 3, 5, "h"), rc("Gauntlet charged", 1, 1, "n"), rc("Gauntlet: crits it can take", 3, 3, "n"),
+    rc("Potion 1d6", 1, 1, "n"), rc("Potion 2d4", 1, 1, "n")] }),
 };
 function base() {
   return [
-    { slug: "dieter", name: "Dieter", sub: "Paladin · Level 5", motto: "Remember. Punish. Repeat.", acc: "#2fc6ff", res: [r("Slots de 1er nivel", 4, "l"), r("Slots de 2do nivel", 2, "l"), r("Lay on Hands", 25, "l"), r("Channel Divinity", 1, "s")] },
+    { slug: "dieter", name: "Dieter", sub: "Paladin · Level 5", motto: "Remember. Punish. Repeat.", acc: "#2fc6ff", res: [r("1st-level slots", 4, "l"), r("2nd-level slots", 2, "l"), r("Lay on Hands", 25, "l"), r("Channel Divinity", 1, "s")] },
     { slug: "eclipso", name: "Eclipso", sub: "Rogue · Level 5", motto: "Quiet steps. Sharp ends.", acc: "#b48cff", res: [] },
-    { slug: "nabi", name: "Nabi", sub: "Druid · Level 5", motto: "Dry land. Deep roots.", acc: "#f0c66e", res: [r("Slots de 1er nivel", 4, "l"), r("Slots de 2do nivel", 3, "l"), r("Slots de 3er nivel", 2, "l"), r("Wild Shape", 2, "s"), r("Natural Recovery", 1, "l")] },
+    { slug: "nabi", name: "Nabi", sub: "Druid · Level 5", motto: "Dry land. Deep roots.", acc: "#f0c66e", res: [r("1st-level slots", 4, "l"), r("2nd-level slots", 3, "l"), r("3rd-level slots", 2, "l"), r("Wild Shape", 2, "s"), r("Natural Recovery", 1, "l")] },
     { slug: "narxira", name: "Narxira", sub: "Monk · Level 5", motto: "Burn bright. Strike once. Vanish.", acc: "#ff8a2a", res: [r("Ki", 5, "s")] },
     { slug: "ront", name: "Ront", sub: "Barbarian · Level 5", motto: "Rage is a promise.", acc: "#4fd13a", res: [r("Rage", 3, "l"), r("Relentless Endurance", 1, "l")] },
   ].map(c => nuevo({ ...c, repo: c.slug, img: "img/" + c.slug + ".webp", ...(INICIO[c.slug] ? INICIO[c.slug]() : {}) }));
 }
 function nuevo(o) {
-  return Object.assign({ id: uid(), name: "Personaje", sub: "", motto: "", acc: COLORES[0], repo: null, text: null, img: null,
+  return Object.assign({ id: uid(), name: "Character", sub: "", motto: "", acc: COLORES[0], repo: null, text: null, img: null,
     hp: { cur: null, max: null, tmp: 0 }, ac: null, conds: [], conc: false, insp: false, exh: 0, ds: { s: 0, f: 0 }, res: [] }, o);
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false, v: 2 };
+if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false, v: 3 };
 if ((S.v || 1) < 2) {   // v1.1: Dieter toma los datos de su hoja (una sola vez)
   S.chars.forEach(c => { if (c.repo === "dieter") Object.assign(c, INICIO.dieter()); });
   S.v = 2;
 }
+if ((S.v || 1) < 3) {   // v1.6: Fogón pasa a inglés; se traducen los nombres ya guardados
+  const RN = { "Slots de 1er nivel": "1st-level slots", "Slots de 2do nivel": "2nd-level slots", "Slots de 3er nivel": "3rd-level slots", "Guantelete cargado": "Gauntlet charged", "Guantelete: críticos que aguanta": "Gauntlet: crits it can take", "Poción 1d6": "Potion 1d6", "Poción 2d4": "Potion 2d4", "Nuevo recurso": "New resource" };
+  const CN = { Cegado: "Blinded", Hechizado: "Charmed", Ensordecido: "Deafened", Asustado: "Frightened", Agarrado: "Grappled", Incapacitado: "Incapacitated", Paralizado: "Paralyzed", Petrificado: "Petrified", Envenenado: "Poisoned", Derribado: "Prone", Apresado: "Restrained", Aturdido: "Stunned", Inconsciente: "Unconscious" };
+  S.chars.forEach(c => { (c.res || []).forEach(x => { if (RN[x.n]) x.n = RN[x.n]; }); c.conds = (c.conds || []).map(k => CN[k] || k); if (c.name === "Personaje") c.name = "Character"; });
+  S.v = Math.max(S.v || 1, 3);
+}
 const hojaDe = c => c.repo ? HOJAS[c.repo] : c.sheet;
 let tSave;
-function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No se pudo guardar: falta espacio."); } }, 150); }
+function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Could not save: out of storage."); } }, 150); }
 const $ = s => document.querySelector(s);
 try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -374,7 +394,7 @@ function dossierHTML(src) {
   });
   const toc = caps.map(([k, t], i) => {
     const [a, b] = t.split(" — ");
-    const cap = /^chapter/i.test(a) ? a.replace(/^chapter\s*/i, "Capítulo ") : a;
+    const cap = /^chapter/i.test(a) ? a.replace(/^chapter\s*/i, "Chapter ") : a;
     return '<button data-toc="c-' + k + '"' + (i === 0 ? ' class="on"' : "") + "><small>" + esc(b ? cap : "") + "</small>" + esc(b ? b.toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase()) : cap) + "</button>";
   }).join("");
   return { toc, body: pages.join("") };
@@ -394,7 +414,7 @@ async function textoDe(c) {
   if (c.text) return c.text;
   if (!c.repo) return "";
   if (cacheTxt[c.repo]) return cacheTxt[c.repo];
-  const res = await fetch("../dossiers/" + c.repo + ".txt");
+  const res = await fetch("dossiers/" + c.repo + ".txt");
   if (!res.ok) throw new Error(res.status);
   return (cacheTxt[c.repo] = await res.text());
 }
@@ -414,8 +434,8 @@ function render() {
 }
 function barra(izq, der) { return '<header class="top">' + izq + der + "</header>"; }
 function botonesDer(c) {
-  return '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Pantalla siempre encendida">' + I.sun + "</button>" +
-    (c ? '<button class="ib" data-a="editar" aria-label="Editar personaje">' + I.pen + "</button>" : '<button class="ib" data-a="menu" aria-label="Más opciones">' + I.dots + "</button>");
+  return '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Keep screen on">' + I.sun + "</button>" +
+    (c ? '<button class="ib" data-a="editar" aria-label="Edit character">' + I.pen + "</button>" : '<button class="ib" data-a="menu" aria-label="More options">' + I.dots + "</button>");
 }
 function roster() {
   const cards = S.chars.map(c => {
@@ -423,24 +443,24 @@ function roster() {
     return '<button class="card fr" data-go="' + c.id + '">' +
       (c.img ? '<img src="' + esc(c.img) + '" alt="" decoding="async">' : '<span class="ph">' + esc(c.name[0] || "?") + "</span>") +
       '<span class="sh"></span>' + (c.hp.max ? '<span class="hpt">' + c.hp.cur + " / " + c.hp.max + "</span>" : "") +
-      '<span class="tx"><b>' + esc(c.name) + "</b><i>" + esc(c.sub || "Sin clase") + "</i>" +
+      '<span class="tx"><b>' + esc(c.name) + "</b><i>" + esc(c.sub || "No class") + "</i>" +
       (c.hp.max ? '<span class="hpb"><span style="width:' + pct + '%"></span></span>' : "") + "</span></button>";
   }).join("");
-  $("#app").innerHTML = barra('<div class="tt"><h1>Fogón<small>de Růnica · ' + S.chars.length + " personaje" + (S.chars.length === 1 ? "" : "s") + " · v" + VER + "</small></h1></div>", botonesDer(null)) +
-    '<div class="main"><div class="roster">' + cards + '<button class="add" data-a="nuevo"><span>' + I.plus + "Agregar personaje</span></button></div></div>";
+  $("#app").innerHTML = barra('<div class="tt"><h1>Fogón<small>by Růnica · ' + S.chars.length + " character" + (S.chars.length === 1 ? "" : "s") + " · v" + VER + "</small></h1></div>", botonesDer(null)) +
+    '<div class="main"><div class="roster">' + cards + '<button class="add" data-a="nuevo"><span>' + I.plus + "Add character</span></button></div></div>";
   const hr = new Date().getHours();   /* 🥚 ver docs/EASTER_EGGS.md */
   if (!roster.ya && (hr >= 20 || hr < 5)) { roster.ya = 1; const a = $("#app"); a.classList.add("fuego"); setTimeout(() => a.classList.remove("fuego"), 7000); }
 }
 function ficha(c, tab) {
   const h = hojaDe(c);
   if (tab === "hoja" && !h) tab = "combate";
-  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat([["dossier", "Dossier"]]);
+  const tabs = [["combate", "Combat"]].concat(h ? [["hoja", "Sheet"]] : []).concat([["spells", "Spells"], ["dossier", "Dossier"]]);
   $("#app").innerHTML = barra(
-    '<button class="ib" data-a="volver" aria-label="Volver">' + I.back + "</button>" +
+    '<button class="ib" data-a="volver" aria-label="Back">' + I.back + "</button>" +
     '<div class="tt">' + (c.img ? '<span class="ava"><img src="' + esc(c.img) + '" alt=""></span>' : "") + "<h1>" + esc(c.name) + "<small>" + esc(c.sub) + "</small></h1></div>" +
     '<nav class="seg">' + tabs.map(([k, t]) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t + "</button>").join("") + "</nav>",
     botonesDer(c)) + '<main class="main" id="cuerpo"></main>';
-  if (tab === "dossier") dossier(c); else if (tab === "hoja") hoja(c, h); else combate(c);
+  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "hoja") hoja(c, h); else combate(c);
 }
 function anillo(pct) {
   const R = 68, L = 2 * Math.PI * R;
@@ -449,73 +469,73 @@ function anillo(pct) {
 }
 let kp = null;   // teclado de vida: null = cerrado, o "dmg" / "heal" / "tmp" / "" (sin elegir)
 function teclado() {
-  const t = { dmg: "Daño", heal: "Curar", tmp: "Temporales" }[kp] || "Vida";
-  return '<div class="kp"><p class="lbl">' + t + '</p><button class="cl" data-a="kpx" aria-label="Cerrar">✕</button><div class="pad"><div class="v' + (valor === "20" ? " n20" : "") + '">' + (valor === "20" ? "20 ✦" : valor || "–") + "</div>" +
+  const t = { dmg: "Damage", heal: "Heal", tmp: "Temp HP" }[kp] || "HP";
+  return '<div class="kp"><p class="lbl">' + t + '</p><button class="cl" data-a="kpx" aria-label="Close">✕</button><div class="pad"><div class="v' + (valor === "20" ? " n20" : "") + '">' + (valor === "20" ? "20 ✦" : valor || "–") + "</div>" +
     [1, 2, 3, "⌫", 4, 5, 6, 0, 7, 8, 9, "C"].map(k => '<button data-k="' + k + '">' + k + "</button>").join("") + "</div>" +
-    '<div class="acts">' + (kp ? '<button class="' + { dmg: "dmg", heal: "heal", tmp: "tmpb" }[kp] + '" data-a="' + kp + '" style="grid-column:1/-1">Aplicar ' + t.toLowerCase() + "</button>"
-      : '<button class="dmg" data-a="dmg">Daño</button><button class="heal" data-a="heal">Curar</button><button class="tmpb" data-a="tmp">Temp</button>') + "</div></div>";
+    '<div class="acts">' + (kp ? '<button class="' + { dmg: "dmg", heal: "heal", tmp: "tmpb" }[kp] + '" data-a="' + kp + '" style="grid-column:1/-1">Apply ' + t.toLowerCase() + "</button>"
+      : '<button class="dmg" data-a="dmg">Damage</button><button class="heal" data-a="heal">Heal</button><button class="tmpb" data-a="tmp">Temp</button>') + "</div></div>";
 }
 function combate(c) {
   const h = c.hp, max = h.max, hj = hojaDe(c);
   const pct = max ? Math.max(0, Math.min(100, 100 * h.cur / max)) : 0;
   const vida = max == null
-    ? '<p class="hint">Todavía no cargaste la vida de ' + esc(c.name) + ".</p>" + '<button class="lnk" data-a="hpmax">Cargar HP máximo y AC</button>'
-    : '<div class="hpw"><div class="ring" data-a="kp" role="button" aria-label="Cambiar la vida">' + anillo(pct) +
+    ? '<p class="hint">You haven\'t set the HP of ' + esc(c.name) + " yet.</p>" + '<button class="lnk" data-a="hpmax">Set max HP and AC</button>'
+    : '<div class="hpw"><div class="ring" data-a="kp" role="button" aria-label="Change HP">' + anillo(pct) +
       '<div class="v"><b>' + h.cur + "</b><span>/ " + max + "</span><em>HIT POINTS</em></div></div>" +
       '<div class="side"><div class="stat" data-a="ac" role="button"><small>Armor Class</small><b>' + (c.ac ?? "–") + "</b></div>" +
-      '<div class="stat"><small>Temporales</small><b>' + (h.tmp || 0) + "</b></div>" +
-      (hj ? '<div class="stat"><small>Iniciativa</small><b>' + sg(hj.init) + "</b></div>" : '<div class="stat"><small>Máximo</small><b>' + max + "</b></div>") + "</div></div>" +
-      '<div class="acts big"><button class="dmg" data-kp="dmg">Daño</button><button class="heal" data-kp="heal">Curar</button><button class="tmpb" data-kp="tmp">Temp</button></div>' +
-      (h.cur <= 0 ? '<div class="ds"><div class="ok">Éxitos ' + [0, 1, 2].map(i => '<button data-ds="s' + i + '" class="' + (i < c.ds.s ? "on" : "") + '" aria-label="Éxito ' + (i + 1) + '"></button>').join("") +
-        '</div><div class="ko">Fallos ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Fallo ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
+      '<div class="stat"><small>Temp HP</small><b>' + (h.tmp || 0) + "</b></div>" +
+      (hj ? '<div class="stat"><small>Initiative</small><b>' + sg(hj.init) + "</b></div>" : '<div class="stat"><small>Max</small><b>' + max + "</b></div>") + "</div></div>" +
+      '<div class="acts big"><button class="dmg" data-kp="dmg">Damage</button><button class="heal" data-kp="heal">Heal</button><button class="tmpb" data-kp="tmp">Temp</button></div>' +
+      (h.cur <= 0 ? '<div class="ds"><div class="ok">Successes ' + [0, 1, 2].map(i => '<button data-ds="s' + i + '" class="' + (i < c.ds.s ? "on" : "") + '" aria-label="Success ' + (i + 1) + '"></button>').join("") +
+        '</div><div class="ko">Failures ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Failure ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
   const recursos = editRes
-    ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Nombre"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Máximo">' +
-        '<select data-f="rest" aria-label="Se recupera">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
-        '<button class="sm" data-a="rdel" aria-label="Borrar">✕</button></div>').join("") + '<button class="lnk" data-a="radd">+ Agregar recurso</button>'
+    ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Name"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Max">' +
+        '<select data-f="rest" aria-label="Recovers on">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
+        '<button class="sm" data-a="rdel" aria-label="Delete">✕</button></div>').join("") + '<button class="lnk" data-a="radd">+ Add resource</button>'
     : (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (REST[x.rest] || REST.l)[1] + "</small></div>" +
         (x.max <= 10
           ? '<div class="pips">' + Array.from({ length: x.max }, (_, i) => '<button class="pip' + (i < x.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(x.n) + " " + (i + 1) + '"></button>').join("") + "</div>"
           : '<div class="cnt"><button class="sm" data-d="-5">−5</button><button class="sm" data-d="-1">−1</button><b>' + x.cur + "<small>/" + x.max + '</small></b><button class="sm" data-d="1">+1</button><button class="sm" data-d="5">+5</button></div>') +
-        "</div>").join("") : '<p class="hint">Sin recursos. Tocá “Editar” para sumar slots, usos o pools.</p>');
-  const rapido = hj ? '<div class="qk">' + [["Velocidad", hj.speed], ["Competencia", sg(hj.prof)], ["Perc. pasiva", hj.pp]]
-      .concat(hj.spell ? [["CD conjuros", hj.spell.dc], ["Atq. conjuro", hj.spell.atk], ["Preparados", hj.spell.prep]] : [])
+        "</div>").join("") : '<p class="hint">No resources. Tap “Edit” to add slots, uses or pools.</p>');
+  const rapido = hj ? '<div class="qk">' + [["Speed", hj.speed], ["Proficiency", sg(hj.prof)], ["Passive Perc.", hj.pp]]
+      .concat(hj.spell ? [["Spell save DC", hj.spell.dc], ["Spell attack", hj.spell.atk], ["Prepared", hj.spell.prep]] : [])
       .map(([k, v]) => "<div><b>" + esc(v) + "</b><small>" + k + "</small></div>").join("") + "</div>" +
-    '<p class="lbl">Ataques</p>' + hj.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") + '<div class="gap"></div>' : "";
+    '<p class="lbl">Attacks</p>' + hj.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") + '<div class="gap"></div>' : "";
   $("#cuerpo").innerHTML = '<div class="cmb">' +
-    '<section class="col fr"><p class="lbl">Vida' + (max != null ? ' <button class="x" data-a="hpmax">Editar</button>' : "") + "</p>" + vida + (kp !== null && max != null ? teclado() : "") + "</section>" +
-    '<section class="col fr"><p class="lbl">Recursos <button class="x" data-a="redit">' + (editRes ? "Listo" : "Editar") + "</button></p>" + recursos + "</section>" +
-    '<section class="col fr">' + rapido + '<p class="lbl">Estado</p><div class="conds">' +
-    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentración</button><button class="cc' + (c.insp ? " on" : "") + '" data-a="insp">Inspiración</button>' +
+    '<section class="col fr"><p class="lbl">HP' + (max != null ? ' <button class="x" data-a="hpmax">Edit</button>' : "") + "</p>" + vida + (kp !== null && max != null ? teclado() : "") + "</section>" +
+    '<section class="col fr"><p class="lbl">Resources <button class="x" data-a="redit">' + (editRes ? "Done" : "Edit") + "</button></p>" + recursos + "</section>" +
+    '<section class="col fr">' + rapido + '<p class="lbl">Status</p><div class="conds">' +
+    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentration</button><button class="cc' + (c.insp ? " on" : "") + '" data-a="insp">Inspiration</button>' +
     CONDS.map(n => '<button data-c="' + n + '" class="' + (c.conds.includes(n) ? "on" : "") + '">' + n + "</button>").join("") + "</div>" +
-    '<div class="exh">Agotamiento <button class="sm" data-a="exh-">−</button><b>' + c.exh + '</b><button class="sm" data-a="exh+">+</button></div>' +
-    '<div class="rest"><button data-a="corto">Descanso corto</button><button data-a="largo">Descanso largo</button></div></section></div>';
+    '<div class="exh">Exhaustion <button class="sm" data-a="exh-">−</button><b>' + c.exh + '</b><button class="sm" data-a="exh+">+</button></div>' +
+    '<div class="rest"><button data-a="corto">Short rest</button><button data-a="largo">Long rest</button></div></section></div>';
 }
 function hoja(c, h) {
   const dot = on => '<i class="dot' + (on ? " on" : "") + '"></i>';
-  const nivel = n => ["", "1er nivel", "2do nivel", "3er nivel", "4to nivel", "5to nivel"][n] || n + "° nivel";
+  const nivel = n => ["", "1st level", "2nd level", "3rd level", "4th level", "5th level"][n] || n + "th level";
   const sp = h.spell;
   $("#cuerpo").innerHTML = '<div class="hj">' +
-    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Jugador: " + esc(h.player) : "") + "</p>" +
-    '<div class="abil">' + h.abil.map(a => "<div><small>" + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Tirada de salvación">' + dot(a[4]) + "salv. " + sg(a[3]) + "</em></div>").join("") + "</div>" +
-    '<p class="lbl">Habilidades</p><ul class="skl">' + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b>" + esc(k[0]) + "<small>" + k[1] + "</small></li>").join("") + "</ul>" +
-    '<p class="mini">Competencia ' + sg(h.prof) + " · Percepción pasiva " + h.pp + " · Hit Dice " + esc(h.hd) + "</p></section>" +
-    '<section class="col fr"><p class="lbl">Ataques</p>' + h.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") +
+    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + esc([h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Player: " + esc(h.player) : "") + "</p>" +
+    '<div class="abil">' + h.abil.map(a => "<div><small>" + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Saving throw">' + dot(a[4]) + "save " + sg(a[3]) + "</em></div>").join("") + "</div>" +
+    '<p class="lbl">Skills</p><ul class="skl">' + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b>" + esc(k[0]) + "<small>" + k[1] + "</small></li>").join("") + "</ul>" +
+    '<p class="mini">Proficiency ' + sg(h.prof) + " · Passive Perception " + h.pp + " · Hit Dice " + esc(h.hd) + "</p></section>" +
+    '<section class="col fr"><p class="lbl">Attacks</p>' + h.attacks.map(a => '<div class="atk"><b>' + esc(a[0]) + "</b><span>" + esc(a[1]) + "</span><em>" + esc(a[2]) + "</em></div>").join("") +
     h.items.map(it => '<div class="box"><h4>' + esc(it[0]) + '</h4><p class="sub">' + esc(it[1]) + "</p>" + it[2].map(t => "<p>" + t + "</p>").join("") + "</div>").join("") +
-    (sp ? '<div class="gap"></div><p class="lbl">Conjuros</p><div class="qk"><div><b>' + sp.dc + "</b><small>CD salvación</small></div><div><b>" + esc(sp.atk) + "</b><small>Ataque</small></div><div><b>" + sp.prep + "</b><small>Preparados</small></div></div>" +
+    (sp ? '<div class="gap"></div><p class="lbl">Spells</p><div class="qk"><div><b>' + sp.dc + "</b><small>Save DC</small></div><div><b>" + esc(sp.atk) + "</b><small>Attack</small></div><div><b>" + sp.prep + "</b><small>Prepared</small></div></div>" +
       [1, 2].map(n => {
         const o = sp.oath.filter(x => x[1] === n), pr = sp.prepared.filter(x => x[1] === n), sl = (sp.slots.find(s => s[0] === n) || [0, 0])[1];
-        return o.length || pr.length ? "<h3>" + nivel(n) + " · " + sl + " slots</h3><ul class=\"spl\">" + o.map(x => "<li>" + esc(x[0]) + "<small>juramento</small></li>").join("") + pr.map(x => "<li>" + esc(x[0]) + "</li>").join("") + "</ul>" : "";
-      }).join("") + '<p class="mini">Del juramento, para más adelante: ' + esc(sp.later.join(", ")) + "</p>" : "") +
-    '<div class="gap"></div><p class="lbl">Equipo</p><ul class="spl">' + h.equip.map(e => "<li>" + esc(e) + "</li>").join("") + "<li><b>" + h.gp + " GP</b></li></ul>" +
-    '<p class="mini">Idiomas: ' + esc(h.langs) + "<br>Competencias: " + esc(h.profs) + "</p>" +
+        return o.length || pr.length ? "<h3>" + nivel(n) + " · " + sl + " slots</h3><ul class=\"spl\">" + o.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button><small>oath</small></li>").join("") + pr.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button></li>").join("") + "</ul>" : "";
+      }).join("") + '<p class="mini">Oath spells for later: ' + esc(sp.later.join(", ")) + "</p>" : "") +
+    '<div class="gap"></div><p class="lbl">Equipment</p><ul class="spl">' + h.equip.map(e => "<li>" + esc(e) + "</li>").join("") + "<li><b>" + h.gp + " GP</b></li></ul>" +
+    '<p class="mini">Languages: ' + esc(h.langs) + "<br>Proficiencies: " + esc(h.profs) + "</p>" +
     "</section>" +
-    '<section class="col fr"><p class="lbl">Rasgos de clase</p>' + h.feats.map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + esc(f[1]) + "</small><p>" + f[2] + "</p></div>").join("") +
-    '<div class="gap"></div><p class="lbl">Personaje</p>' + h.traits.map(t => '<div class="tr"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + "</p></div>").join("") + "</section></div>";
+    '<section class="col fr"><p class="lbl">Class features</p>' + h.feats.map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + esc(f[1]) + "</small><p>" + f[2] + "</p></div>").join("") +
+    '<div class="gap"></div><p class="lbl">Character</p>' + h.traits.map(t => '<div class="tr"><h4>' + esc(t[0]) + "</h4><p>" + esc(t[1]) + "</p></div>").join("") + "</section></div>";
 }
 async function dossier(c) {
   const el = $("#cuerpo");
-  if (!c.repo && !c.text) { el.innerHTML = '<div class="fr col"><p class="hint">Este personaje no tiene dossier. Tocá el lápiz para subir su .txt de Homebrewery.</p></div>'; return; }
-  el.innerHTML = '<div class="fr col"><p class="hint">Abriendo el dossier…</p></div>';
+  if (!c.repo && !c.text) { el.innerHTML = '<div class="fr col"><p class="hint">This character has no dossier. Tap the pencil to upload its Homebrewery .txt.</p></div>'; return; }
+  el.innerHTML = '<div class="fr col"><p class="hint">Opening the dossier…</p></div>';
   try {
     const t = await textoDe(c); if (ruta().id !== c.id || ruta().tab !== "dossier") return;
     const d = dossierHTML(t);
@@ -525,22 +545,105 @@ async function dossier(c) {
       let k = 0; heads.forEach((hh, i) => { if (hh.offsetTop - rd.scrollTop < 140) k = i; });
       btns.forEach((b, i) => b.classList.toggle("on", i === k));
     }, { passive: true });
-  } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">No pude abrir el dossier. Revisá la conexión la primera vez; después queda guardado.</p></div>'; }
+  } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not open the dossier. Check your connection the first time; after that it is saved.</p></div>'; }
+}
+
+/* ============ Spells (SRD 5.1, CC BY 4.0) ============ */
+const CLS = { Bd: "Bard", Cl: "Cleric", Dr: "Druid", Pa: "Paladin", Rg: "Ranger", So: "Sorcerer", Wl: "Warlock", Wz: "Wizard" };
+const ordn = n => n === 0 ? "Cantrip" : n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th") + "-level";
+/* Spells that are not in the free SRD: short summaries in my own words (check the PHB for the exact text). */
+const EXTRA = [
+  { n: "Searing Smite", l: 1, s: "Evocation", t: "1 bonus action", r: "Self", c: "V", d: "Up to 1 minute", k: 1, cl: "Pa", own: 1,
+    x: "The next time you hit a creature with a melee weapon attack before the spell ends, the weapon flares with white-hot light and the attack deals an extra 1d6 fire damage. The target must also succeed on a Constitution save or catch fire until the spell ends.\nA burning target takes 1d6 fire damage at the start of each of its turns, and at the end of each of its turns it can repeat the Constitution save to put the fire out and end the spell.",
+    h: "When you cast it with a slot of 2nd level or higher, the extra damage on the first hit increases by 1d6 for each slot level above 1st." },
+  { n: "Protection from Energy", l: 3, s: "Abjuration", t: "1 action", r: "Touch", c: "V S", d: "Up to 1 hour", k: 1, cl: "Cl Dr Rg So Wz", own: 1,
+    x: "For the duration, the willing creature you touch has resistance to one damage type of your choice: acid, cold, fire, lightning or thunder." }
+];
+let SPELLS = null;
+const sp = { q: "", lvl: "all", cls: null, mine: false, sel: null };
+async function loadSpells() {
+  if (SPELLS) return SPELLS;
+  const res = await fetch("spells.json"); if (!res.ok) throw new Error(res.status);
+  const a = await res.json(); const have = new Set(a.map(x => x.n));
+  SPELLS = a.concat(EXTRA.filter(x => !have.has(x.n))).sort((p, q) => p.l - q.l || p.n.localeCompare(q.n));
+  return SPELLS;
+}
+function claseDe(c) { const m = /Bard|Cleric|Druid|Paladin|Ranger|Sorcerer|Warlock|Wizard/i.exec(c.sub || ""); if (!m) return "all"; return Object.keys(CLS).find(k => CLS[k].toLowerCase() === m[0].toLowerCase()); }
+function misConjuros(c) { const h = hojaDe(c), z = h && h.spell; return z ? [].concat(z.oath.map(x => x[0]), z.prepared.map(x => x[0]), z.later) : []; }
+function spInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+function spText(x) {
+  const out = []; let tb = null, ul = false;
+  const fin = () => { if (tb) { out.push("<table>" + tb.join("") + "</table>"); tb = null; } if (ul) { out.push("</ul>"); ul = false; } };
+  x.split("\n").forEach(l => {
+    if (/^\|/.test(l)) { if (/^\|[-| :]+\|$/.test(l)) return; if (ul) fin(); const cells = l.replace(/^\||\|$/g, "").split("|"); (tb = tb || []).push("<tr>" + cells.map(c => (tb.length ? "<td>" : "<th>") + spInline(c.trim()) + (tb.length ? "</td>" : "</th>")).join("") + "</tr>"); return; }
+    if (/^[-*]\s/.test(l)) { if (tb) fin(); if (!ul) { out.push("<ul>"); ul = true; } out.push("<li>" + spInline(l.replace(/^[-*]\s+/, "")) + "</li>"); return; }
+    fin(); if (l.trim()) out.push("<p>" + spInline(l.trim()) + "</p>");
+  });
+  fin(); return out.join("");
+}
+const GLOSS = [
+  ["Spell slots", "Casting a spell of 1st level or higher spends a slot of that level or higher. A long rest gives all your slots back (Pact Magic slots return on a short rest)."],
+  ["Cantrips", "Level 0 spells. They cost no slot and can be cast at will; their damage grows with your character level, not with slots."],
+  ["Casting time", "Usually 1 action. A bonus-action spell means that turn you can only cast another spell if it is a cantrip with a casting time of 1 action. A reaction spell is cast in response to its trigger. Longer times (minutes, hours) take that time with no other actions."],
+  ["Range", "Distance to the target or the point of origin. Self means it affects you (or starts from you); Touch means you must reach the target; Sight means any creature or point you can see."],
+  ["Components", "V (verbal) needs speech; S (somatic) needs a free hand; M (material) needs the listed item, or a spellcasting focus / component pouch. Only materials with a stated cost are consumed or must be bought."],
+  ["Duration", "Instantaneous spells take effect at once. Others last for a time, at most the listed one. “Until dispelled” spells last until ended."],
+  ["Concentration", "Some spells need it. You can concentrate on one spell at a time; casting another concentration spell, being incapacitated or killed ends it. When you take damage, make a Constitution save: DC 10 or half the damage, whichever is higher."],
+  ["Ritual", "A spell tagged Ritual can be cast without a slot if you have it prepared (or known, for casters that learn them) and add 10 minutes to the casting time."],
+  ["Higher levels", "Casting with a higher-level slot makes some spells stronger (more damage, more targets, longer duration), as written in their “At higher levels” entry."],
+  ["Save DC and attack", "Spell save DC = 8 + proficiency bonus + spellcasting ability modifier. Spell attack bonus = proficiency bonus + spellcasting ability modifier."]
+];
+function spLista() {
+  const q = sp.q.trim().toLowerCase(), c = byId(ruta().id), mine = new Set(misConjuros(c));
+  const l = SPELLS.filter(x => (sp.lvl === "all" || x.l === sp.lvl) && (sp.mine || !sp.cls || sp.cls === "all" || x.cl.split(" ").includes(sp.cls)) &&
+    (!sp.mine || mine.has(x.n)) && (!q || x.n.toLowerCase().includes(q)));
+  $("#sli").innerHTML = l.length ? l.map(x => '<li><button data-sp="' + esc(x.n) + '" class="' + (sp.sel === x.n ? "on" : "") + '"><b>' + esc(x.n) + "</b><small>" + (x.l ? "L" + x.l : "Cantrip") + " · " + x.s.slice(0, 4) + (x.k ? " · C" : "") + (x.ri ? " · R" : "") + (mine.has(x.n) ? " ★" : "") + "</small></button></li>").join("") : '<li class="hint">No spells match.</li>';
+}
+function spDetalle() {
+  const el = $("#sd"), x = sp.sel && SPELLS.find(s => s.n === sp.sel);
+  if (!x) {
+    el.innerHTML = '<p class="lbl">Spellcasting basics</p>' + GLOSS.map(g => '<div class="ft"><b>' + g[0] + "</b><p>" + esc(g[1]) + "</p></div>").join("") +
+      '<p class="mini">Pick a spell on the left to read it. ★ marks this character\'s spells; C = concentration, R = ritual.</p>' + spCred();
+    return;
+  }
+  el.scrollTop = 0;
+  el.innerHTML = '<h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + ordn(x.l) + (x.l ? " " + x.s.toLowerCase() : " " + x.s.toLowerCase() + " (cantrip)") + (x.ri ? " · ritual" : "") + (x.k ? " · concentration" : "") + " · " + x.cl.split(" ").map(k => CLS[k]).join(", ") + "</p>" +
+    '<div class="spg"><div><small>Casting time</small><b>' + esc(x.t) + "</b></div><div><small>Range</small><b>" + esc(x.r) + "</b></div><div><small>Components</small><b>" + esc(x.c) + "</b></div><div><small>Duration</small><b>" + (x.k ? "Conc., " : "") + esc(x.d.replace(/^Up to /, "up to ")) + "</b></div></div>" +
+    (x.own ? '<p class="mini">Not in the free SRD: this is a short summary in my own words. Check the PHB for the exact text.</p>' : "") +
+    '<div class="spx">' + spText(x.x) + (x.h ? "<p><b>At higher levels.</b> " + spInline(x.h.replace(/^At Higher Levels\.\s*/i, "")) + "</p>" : "") + "</div>" + spCred();
+}
+function spCred() { return '<p class="cred">Spell text: System Reference Document 5.1, © Wizards of the Coast LLC, licensed under CC BY 4.0. Spells and rules belong to the Player’s Handbook; for the full PHB use your own copy.</p>'; }
+async function spells(c) {
+  const h = hojaDe(c), tengo = misConjuros(c).length > 0;
+  if (sp.cls === null || sp.owner !== c.id) { sp.cls = claseDe(c); sp.mine = tengo; sp.q = ""; sp.lvl = "all"; sp.owner = c.id; if (!sp.keep) sp.sel = null; }
+  const el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Opening the spellbook…</p></div>';
+  try { await loadSpells(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">Could not load the spells. Check your connection the first time; after that they are saved.</p></div>'; return; }
+  if (ruta().id !== c.id || ruta().tab !== "spells") return;
+  if (sp.keep) { sp.q = ""; sp.lvl = "all"; } sp.keep = 0;
+  el.innerHTML = '<div class="spw"><section class="col fr sl"><input id="spq" type="search" placeholder="Search spells…" autocomplete="off" value="' + esc(sp.q) + '" aria-label="Search spells">' +
+    '<div class="chips" id="splv">' + ["all", 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => '<button data-lv="' + v + '" class="' + (sp.lvl === v ? "on" : "") + '">' + (v === "all" ? "All" : v === 0 ? "0" : v) + "</button>").join("") + "</div>" +
+    '<div class="sfr"><select id="spc" aria-label="Class">' + [["all", "All classes"]].concat(Object.entries(CLS)).map(([k, v]) => '<option value="' + k + '"' + ((sp.cls || "all") === k ? " selected" : "") + ">" + v + "</option>").join("") + "</select>" +
+    (tengo ? '<button data-a="spmine" id="spm" class="' + (sp.mine ? "on" : "") + '">★ ' + esc(c.name) + "</button>" : "") + "</div>" +
+    '<ul class="sli" id="sli"></ul></section><section class="col fr sd" id="sd"></section></div>';
+  spLista(); spDetalle();
+  $("#spq").addEventListener("input", e => { sp.q = e.target.value; spLista(); });
+  $("#spc").addEventListener("change", e => { sp.cls = e.target.value; spLista(); });
+  const sel = $("#sli .on"); if (sel) sel.scrollIntoView({ block: "center" });
 }
 
 function cambiar(c, fn) { fn(); save(); render(); }
 function aplicar(c, tipo) {
-  const n = parseInt(valor, 10); if (!n) { toast("Marcá un número primero."); return false; }
+  const n = parseInt(valor, 10); if (!n) { toast("Enter a number first."); return false; }
   const h = c.hp;
   cambiar(c, () => {
     if (tipo === "dmg") {
       let d = n; const t = Math.min(h.tmp, d); h.tmp -= t; d -= t;
       const antes = h.cur; h.cur = Math.max(0, h.cur - d);
-      if (c.conc) toast("Concentración: tirada de CON, CD " + Math.max(10, Math.floor(n / 2)), 4000);
-      if (antes > 0 && h.cur === 0) { c.ds = { s: 0, f: 0 }; if (!c.conds.includes("Inconsciente")) c.conds.push("Inconsciente"); }
+      if (c.conc) toast("Concentration: CON save, DC " + Math.max(10, Math.floor(n / 2)), 4000);
+      if (antes > 0 && h.cur === 0) { c.ds = { s: 0, f: 0 }; if (!c.conds.includes("Unconscious")) c.conds.push("Unconscious"); }
       else if (antes === 0 && d > 0) c.ds.f = Math.min(3, c.ds.f + 1);
     } else if (tipo === "heal") {
-      if (h.cur === 0) { c.ds = { s: 0, f: 0 }; c.conds = c.conds.filter(x => x !== "Inconsciente"); }
+      if (h.cur === 0) { c.ds = { s: 0, f: 0 }; c.conds = c.conds.filter(x => x !== "Unconscious"); }
       h.cur = Math.min(h.max, h.cur + n);
     } else h.tmp = Math.max(h.tmp, n);
     valor = "";
@@ -555,16 +658,18 @@ function descanso(c, largo) {
     });
     if (largo) {
       if (c.hp.max != null) { c.hp.cur = c.hp.max; c.hp.tmp = 0; }
-      c.ds = { s: 0, f: 0 }; c.conds = c.conds.filter(x => x !== "Inconsciente"); c.exh = Math.max(0, c.exh - 1);
+      c.ds = { s: 0, f: 0 }; c.conds = c.conds.filter(x => x !== "Unconscious"); c.exh = Math.max(0, c.exh - 1);
     }
   });
   const hr = new Date().getHours();   // detalle: descanso largo de madrugada
-  toast(largo && hr < 6 ? "Descanso largo a las " + hr + " de la mañana… hasta los dragones duermen 🌙" : largo ? "Descanso largo: todo recuperado." : "Descanso corto: recuperaste lo de descanso corto. Podés gastar Hit Dice para curarte.", largo && hr < 6 ? 4200 : 2600);
+  toast(largo && hr < 6 ? "Long rest at " + hr + " in the morning… even dragons sleep 🌙" : largo ? "Long rest: everything recovered." : "Short rest: short-rest resources recovered. You can spend Hit Dice to heal.", largo && hr < 6 ? 4200 : 2600);
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-a]"); if (!t) return;
   const { id, tab } = ruta(); const c = id && byId(id); const d = t.dataset;
   if (d.go) return ir("#/p/" + d.go + "/combate");
+  if (d.sp && c) { sp.sel = d.sp; if (tab !== "spells") { sp.keep = 1; return ir("#/p/" + id + "/spells"); } document.querySelectorAll(".sli button").forEach(b => b.classList.toggle("on", b.dataset.sp === d.sp)); return spDetalle(); }
+  if (d.lv !== undefined && c) { sp.lvl = d.lv === "all" ? "all" : +d.lv; document.querySelectorAll("#splv button").forEach(b => b.classList.toggle("on", b.dataset.lv === d.lv)); return spLista(); }
   if (d.tab) return ir("#/p/" + id + "/" + d.tab);
   if (d.kp) { kp = d.kp; valor = ""; return render(); }
   if (d.toc) { const h2 = document.getElementById(d.toc); if (h2) h2.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -572,9 +677,10 @@ document.addEventListener("click", e => {
   if (d.pip !== undefined && c) { const x = c.res.find(x => x.id === t.closest("[data-r]").dataset.r); const i = +d.pip; return cambiar(c, () => { x.cur = Math.max(0, Math.min(x.max, x.cur + (i < x.cur ? -1 : 1))); }); }
   if (d.d && c) { const x = c.res.find(x => x.id === t.closest("[data-r]").dataset.r); return cambiar(c, () => { x.cur = Math.max(0, Math.min(x.max, x.cur + +d.d)); }); }
   if (d.c && c) return cambiar(c, () => { c.conds = c.conds.includes(d.c) ? c.conds.filter(x => x !== d.c) : c.conds.concat(d.c); });
-  if (d.ds && c) { const k = d.ds[0], i = +d.ds[1]; return cambiar(c, () => { c.ds[k] = Math.max(0, Math.min(3, c.ds[k] + (i < c.ds[k] ? -1 : 1))); if (c.ds.s === 3) toast("Tres éxitos: estable."); if (c.ds.f === 3) toast("Tres fallos… que en paz descanse.", 3500); }); }
+  if (d.ds && c) { const k = d.ds[0], i = +d.ds[1]; return cambiar(c, () => { c.ds[k] = Math.max(0, Math.min(3, c.ds[k] + (i < c.ds[k] ? -1 : 1))); if (c.ds.s === 3) toast("Three successes: stable."); if (c.ds.f === 3) toast("Three failures… rest in peace.", 3500); }); }
   switch (d.a) {
     case "volver": return ir("#/");
+    case "spmine": sp.mine = !sp.mine; t.classList.toggle("on", sp.mine); return spLista();
     case "wake": return wake(!S.wake);
     case "menu": return menu();
     case "nuevo": return formulario(null);
@@ -589,7 +695,7 @@ document.addEventListener("click", e => {
     case "conc": return cambiar(c, () => { c.conc = !c.conc; });
     case "insp": return cambiar(c, () => { c.insp = !c.insp; });
     case "exh-": return cambiar(c, () => { c.exh = Math.max(0, c.exh - 1); });
-    case "exh+": return cambiar(c, () => { c.exh = Math.min(6, c.exh + 1); if (c.exh === 6) toast("Agotamiento 6: muerte."); });
+    case "exh+": return cambiar(c, () => { c.exh = Math.min(6, c.exh + 1); if (c.exh === 6) toast("Exhaustion 6: death."); });
     case "redit": editRes = !editRes; return render();
     case "radd": return cambiar(c, () => { c.res.push(r("Nuevo recurso", 1, "l")); });
     case "rdel": { const rid = t.closest("[data-r]").dataset.r; return cambiar(c, () => { c.res = c.res.filter(x => x.id !== rid); }); }
@@ -616,13 +722,13 @@ function dialogo(html, alListo) {
   return d;
 }
 function hpForm(c) {
-  dialogo('<h2>Vida y armadura</h2><div class="row2"><label class="fld">HP máximo<input name="max" type="number" inputmode="numeric" min="1" value="' + (c.hp.max ?? "") + '"></label>' +
-    '<label class="fld">HP actual<input name="cur" type="number" inputmode="numeric" min="0" value="' + (c.hp.cur ?? "") + '"></label></div>' +
+  dialogo('<h2>HP and armor</h2><div class="row2"><label class="fld">Max HP<input name="max" type="number" inputmode="numeric" min="1" value="' + (c.hp.max ?? "") + '"></label>' +
+    '<label class="fld">Current HP<input name="cur" type="number" inputmode="numeric" min="0" value="' + (c.hp.cur ?? "") + '"></label></div>' +
     '<div class="row2"><label class="fld">Armor Class<input name="ac" type="number" inputmode="numeric" min="0" value="' + (c.ac ?? "") + '"></label>' +
-    '<label class="fld">HP temporales<input name="tmp" type="number" inputmode="numeric" min="0" value="' + (c.hp.tmp || 0) + '"></label></div>' +
-    '<div class="btns"><button type="button" data-x="cancel">Cancelar</button><button class="pri">Guardar</button></div>', f => {
+    '<label class="fld">Temp HP<input name="tmp" type="number" inputmode="numeric" min="0" value="' + (c.hp.tmp || 0) + '"></label></div>' +
+    '<div class="btns"><button type="button" data-x="cancel">Cancel</button><button class="pri">Save</button></div>', f => {
       const n = k => { const v = parseInt(f[k].value, 10); return isNaN(v) ? null : v; };
-      const max = n("max"); if (!max || max < 1) { toast("Poné un HP máximo."); return false; }
+      const max = n("max"); if (!max || max < 1) { toast("Enter a max HP."); return false; }
       cambiar(c, () => { c.hp.max = max; const cur = n("cur"); c.hp.cur = Math.min(max, cur == null ? max : cur); c.hp.tmp = Math.max(0, n("tmp") || 0); c.ac = n("ac"); });
     });
 }
@@ -637,21 +743,21 @@ async function achicar(file) {   // la imagen queda en 720×450 para no llenar l
 }
 function formulario(c) {
   const nuevoPj = !c; let col = c ? c.acc : COLORES[S.chars.length % COLORES.length];
-  const d = dialogo('<h2>' + (nuevoPj ? "Nuevo personaje" : "Editar personaje") + "</h2>" +
-    '<label class="fld">Dossier de Homebrewery (.txt, opcional)<input name="txt" type="file" accept=".txt,.md,text/plain"></label>' +
-    '<label class="fld">Nombre<input name="name" value="' + esc(c ? c.name : "") + '" placeholder="Se completa con el dossier"></label>' +
-    '<label class="fld">Clase y nivel<input name="sub" value="' + esc(c ? c.sub : "") + '" placeholder="Ej: Wizard · Level 5"></label>' +
-    '<label class="fld">Lema<input name="motto" value="' + esc(c ? c.motto : "") + '"></label>' +
-    '<label class="fld">Imagen (opcional)<input name="img" type="file" accept="image/*"></label>' +
-    '<div class="btns">' + (nuevoPj ? "" : '<button type="button" class="del" data-x="borrar">Borrar</button>') + '<button type="button" data-x="cancel">Cancelar</button><button class="pri">' + (nuevoPj ? "Agregar" : "Guardar") + "</button></div>",
+  const d = dialogo('<h2>' + (nuevoPj ? "New character" : "Edit character") + "</h2>" +
+    '<label class="fld">Homebrewery dossier (.txt, optional)<input name="txt" type="file" accept=".txt,.md,text/plain"></label>' +
+    '<label class="fld">Name<input name="name" value="' + esc(c ? c.name : "") + '" placeholder="Filled in from the dossier"></label>' +
+    '<label class="fld">Class and level<input name="sub" value="' + esc(c ? c.sub : "") + '" placeholder="e.g. Wizard · Level 5"></label>' +
+    '<label class="fld">Motto<input name="motto" value="' + esc(c ? c.motto : "") + '"></label>' +
+    '<label class="fld">Image (optional)<input name="img" type="file" accept="image/*"></label>' +
+    '<div class="btns">' + (nuevoPj ? "" : '<button type="button" class="del" data-x="borrar">Delete</button>') + '<button type="button" data-x="cancel">Cancelar</button><button class="pri">' + (nuevoPj ? "Add" : "Save") + "</button></div>",
     async f => {
       let text = null, m = {};
       if (f.txt.files[0]) { text = await leer(f.txt.files[0]); m = meta(text); }
-      const name = f.name.value.trim() || m.name; if (!name) { toast("Poné un nombre o subí el dossier."); return false; }
-      let img = null; if (f.img.files[0]) { try { img = await achicar(f.img.files[0]); } catch (e) { toast("No pude leer la imagen."); } }
+      const name = f.name.value.trim() || m.name; if (!name) { toast("Enter a name or upload the dossier."); return false; }
+      let img = null; if (f.img.files[0]) { try { img = await achicar(f.img.files[0]); } catch (e) { toast("Could not read the image."); } }
       if (nuevoPj) {
         const pj = nuevo({ name, sub: f.sub.value.trim() || m.sub || "", motto: f.motto.value.trim() || m.motto || "", acc: col, text, img });
-        S.chars.push(pj); save(); ir("#/p/" + pj.id + "/combate"); toast(name + " se sumó a la mesa.");
+        S.chars.push(pj); save(); ir("#/p/" + pj.id + "/combate"); toast(name + " joined the table.");
       } else cambiar(c, () => {
         c.name = name; c.sub = f.sub.value.trim() || m.sub || c.sub; c.motto = f.motto.value.trim() || m.motto || ""; c.acc = col;
         if (text) { c.text = text; c.repo = null; } if (img) c.img = img;
@@ -659,7 +765,7 @@ function formulario(c) {
     });
   d.addEventListener("click", e => {
     const b = e.target.closest("[data-col]"); if (b) { col = b.dataset.col; d.querySelectorAll("[data-col]").forEach(x => x.classList.toggle("on", x === b)); }
-    if (e.target.dataset.x === "borrar") confirmar("¿Borrar a " + c.name + " de la mesa?", () => { S.chars = S.chars.filter(x => x !== c); save(); d.remove(); ir("#/"); });
+    if (e.target.dataset.x === "borrar") confirmar("Remove " + c.name + " from the table?", () => { S.chars = S.chars.filter(x => x !== c); save(); d.remove(); ir("#/"); });
   });
   d.querySelector("[name=txt]").addEventListener("change", async e => {   // autocompleta con el dossier
     const fl = e.target.files[0]; if (!fl) return; const m = meta(await leer(fl)); const f = d.querySelector("form");
@@ -667,12 +773,12 @@ function formulario(c) {
   });
 }
 function confirmar(txt, si) {
-  dialogo("<h2>Confirmar</h2><p>" + esc(txt) + '</p><div class="btns"><button type="button" data-x="cancel">No</button><button class="pri">Sí</button></div>', () => si());
+  dialogo("<h2>Confirm</h2><p>" + esc(txt) + '</p><div class="btns"><button type="button" data-x="cancel">No</button><button class="pri">Yes</button></div>', () => si());
 }
 function menu() {
-  const d = dialogo('<h2>Opciones</h2><div class="menu"><button type="button" data-m="exp">Guardar copia de la mesa (.json)</button>' +
-    '<button type="button" data-m="imp">Cargar copia de la mesa</button><button type="button" data-m="reset">Volver a los 5 personajes originales</button></div>' +
-    '<input type="file" accept=".json,application/json" hidden><p class="madre">Fogón es parte de <b>Růnica</b>, el códex de campaña.</p><div class="btns"><button type="button" data-x="cancel">Cerrar</button></div>', () => {});
+  const d = dialogo('<h2>Options</h2><div class="menu"><button type="button" data-m="exp">Save a backup of the table (.json)</button>' +
+    '<button type="button" data-m="imp">Load a table backup</button><button type="button" data-m="reset">Reset to the 5 original characters</button></div>' +
+    '<input type="file" accept=".json,application/json" hidden><p class="madre">Fogón is part of <b>Růnica</b>, the campaign codex.<br>Spell text: SRD 5.1 © Wizards of the Coast LLC, CC BY 4.0.</p><div class="btns"><button type="button" data-x="cancel">Close</button></div>', () => {});
   const inp = d.querySelector("input[type=file]");
   d.addEventListener("click", e => {
     const m = e.target.dataset.m; if (!m) return;
@@ -681,11 +787,11 @@ function menu() {
       a.download = "mesa-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); d.remove();
     }
     if (m === "imp") inp.click();
-    if (m === "reset") { d.remove(); confirmar("Se borran los cambios y quedan los 5 originales. ¿Seguro?", () => { S = { chars: base(), wake: S.wake }; save(); ir("#/"); }); }
+    if (m === "reset") { d.remove(); confirmar("Your changes will be erased and the 5 originals restored. Sure?", () => { S = { chars: base(), wake: S.wake }; save(); ir("#/"); }); }
   });
   inp.addEventListener("change", async () => {
-    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; save(); d.remove(); ir("#/"); toast("Mesa cargada."); }
-    catch (e) { toast("Ese archivo no es una copia de la mesa."); }
+    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; save(); d.remove(); ir("#/"); toast("Table loaded."); }
+    catch (e) { toast("That file is not a table backup."); }
   });
 }
 
@@ -694,8 +800,8 @@ let lock = null;
 async function wake(on) {
   S.wake = on; save();
   if (on) {
-    if (!("wakeLock" in navigator)) { toast("Este navegador no deja mantener la pantalla encendida."); S.wake = false; save(); render(); return; }
-    try { lock = await navigator.wakeLock.request("screen"); toast("La pantalla queda encendida mientras uses la mesa."); } catch (e) { toast("No se pudo mantener encendida."); }
+    if (!("wakeLock" in navigator)) { toast("This browser cannot keep the screen on."); S.wake = false; save(); render(); return; }
+    try { lock = await navigator.wakeLock.request("screen"); toast("The screen stays on while you use the table."); } catch (e) { toast("Could not keep the screen on."); }
   } else if (lock) { lock.release(); lock = null; }
   render();
 }

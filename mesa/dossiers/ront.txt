@@ -1,0 +1,217 @@
+<style>
+.page { column-count: 1; }
+.page .spells-grid { column-count: 2; column-gap: 36px; display: block; margin: 6px 0; }
+.page .spells-grid p { break-inside: avoid; margin-bottom: 9px; }
+</style>
+
+{{watercolor3,top:720px,rotation:90%,left:154px,width:700px,background-color:#BBAD82,opacity:80%}}
+
+
+:::
+<div style="text-align: center">
+
+# RONT
+
+:
+##### Barbarian · Level **5** · Combat and Mechanics Dossier
+*Rage is a promise.*
+::
+</div>
+
+## CHAPTER 1 — ACTION ECONOMY
+
+### Actions
+
+- **Attack** (with *Extra Attack*, you attack twice per turn) — *PHB 49*
+  - **Two-handed** (greatsword or maul): d20 + STR + 3 to hit, **2d6 + STR**. Heavy, two-handed. While raging, **+2** damage.
+  - **With shield** (battleaxe or warhammer): d20 + STR + 3 to hit, **1d8 + STR**. The shield adds **+2 AC**. While raging, **+2** damage.
+- **Grapple or Shove** — *PHB 195*: in place of one of your attacks. Athletics (STR) check against the enemy's Athletics or Acrobatics; while raging, with **advantage**.
+- **Reckless Attack** — *PHB 48*: on your first attack of the turn, **advantage** on all your STR attacks this turn. Attacks against you also have advantage until your next turn.
+- **Javelin** — *PHB 149*: d20 + STR + 3 to hit, **1d6 + STR piercing**. Thrown, range 30/120 ft.
+
+### Combat Basic Actions (PHB 192-193)
+
+{{spells-grid
+**DASH**  
+*Action | Movement*  
+You gain extra movement for this turn equal to your current speed (after modifiers). With your speed of 40 ft (30 base + 10 Fast Movement), Dash lets you move up to 80 ft in total that turn.
+
+**DISENGAGE**  
+*Action | Defense / Movement*  
+If you take this action, your movement does not provoke *opportunity attacks* for the rest of your turn. Ideal for repositioning or escaping several melee enemies without taking free damage.
+
+**DODGE**  
+*Action | Defense*  
+You focus entirely on dodging. Until the start of your next turn, any attack roll against you has **disadvantage** (as long as you can see the attacker), and you make all DEX saving throws with **advantage**. You lose this benefit if you are *incapacitated* or your speed drops to 0.
+
+**HELP**  
+*Action | Utility / Combat*  
+You help another creature. If you assist with a task, you give it **advantage** on its next ability check. In combat, you can distract an enemy within 5 ft of you: the first attack roll an ally makes against that enemy has **advantage** (as long as the attack happens before your next turn).
+
+**HIDE**  
+*Action | Stealth*  
+You make a Dexterity (Stealth) check to try to hide. You can't hide from a creature that sees you clearly: you need cover, darkness or fog, and to stay quiet. Against your check, the DM uses the Wisdom (Perception) of whoever is looking for you.
+
+**READY**  
+*Action ➔ Reaction | Tactical*  
+You prepare an action to trigger later in the round. You define a perceivable **trigger** (e.g. "if the orc crosses the door") and what action you will take (e.g. "I hit him with the axe"). When the trigger happens, you spend your **reaction** to carry it out. If you ready a spell, you must cast it on your turn and hold the energy, which requires *concentration*.
+
+**SEARCH**  
+*Action | Perception*  
+You devote all your attention to finding something hidden amid the chaos of combat. Depending on what you try to find, the DM will ask for a Wisdom (Perception) or Intelligence (Investigation) check.
+}}
+
+{{pageNumber 1}}
+
+\page
+
+### Bonus Actions
+
+- **Rage** — *PHB 48*: you enter a Rage (**3 uses** per long rest). Best done **before** attacking.
+- **Frenzy attack** — *PHB 49*: only if you chose Frenzy when entering Rage. **1 extra melee weapon attack** per turn. That makes 3 blows instead of 2.
+- **End the Rage** — *PHB 48*: you can end it whenever you want, for free.
+
+### Reactions
+
+Only one per round; you regain it at the start of your turn — *PHB 190*.
+
+- **Opportunity Attack** — *PHB 195*: a melee attack against an enemy leaving your reach. While raging it adds **+2** damage. *Reckless Attack* only works on your turn: this blow has no advantage.
+- **Danger Sense** and **Relentless Endurance** are passive: they don't spend your Reaction.
+
+{{descriptive
+#### Rage
+*PHB 48* — Bonus action. Doesn't work with heavy armor. Lasts **1 minute**. While active: **advantage** on **STR** checks and saves, **+2** melee damage with STR, and **resistance** to bludgeoning, piercing and slashing damage. You can't cast spells or concentrate. It ends if you fall unconscious or if your turn ends without you having attacked or taken damage since the last one.
+}}
+
+{{descriptive
+#### Frenzy
+*PHB 49* — Berserker. While Rage lasts: one extra melee weapon attack as a bonus action on each turn after the first. When the Rage ends you gain **1 level of exhaustion**. Save it for the day's important fight, not every one.
+}}
+
+{{watercolor2,top:20px,left:30px,width:300px,background-color:#BBAD82,opacity:80%}}
+
+{{position:absolute,left:0,top:485px,width:816px,height:548px,margin:0,padding:0
+![Ront raging among the pines, at night](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/ront-p2.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 2 — FEATURES & EQUIPMENT
+{{watercolor8,top:500px,left:300px,width:500px,background-color:#BBAD82,opacity:60%}}
+### Racial Traits (Half-Orc)
+*PHB 40-41* — Basic rules to keep in mind in exploration and combat:
+- **Speed:** Your base walking speed is **30 ft**.
+- **Size:** You are Medium. You occupy a 5x5 ft space.
+- **Darkvision** — *PHB 41*: in dim light you see up to 60 ft as if it were bright, and in darkness as if it were dim (no color).
+- **Menacing** — *PHB 41*: proficiency in **Intimidation**.
+- **Relentless Endurance** — *PHB 41*: when you drop to 0 HP but aren't killed outright, you drop to **1 HP** instead. **1 use** per long rest.
+- **Savage Attacks** — *PHB 41*: on a critical hit with a melee weapon, roll **one extra** weapon damage die and add it.
+
+### Barbarian Features
+- **Rage** — *PHB 48*. **3 uses** per long rest, **+2** damage (see CHAPTER 1).
+- **Unarmored Defense** — *PHB 48*. Without armor, your AC is **10 + DEX + CON**. You can add a shield.
+- **Reckless Attack** — *PHB 48*. Advantage in exchange for giving it to enemies.
+- **Danger Sense** — *PHB 48*. **Advantage** on DEX saves against effects you can see (traps, area spells). Doesn't work if you are *blinded*, *deafened* or *incapacitated*.
+- **Fast Movement** — *PHB 49*. **+10 ft** speed without heavy armor.
+- **Extra Attack** — *PHB 49*. You attack **twice** instead of once when you take the Attack action.
+
+### Path of the Berserker
+*PHB 49* — Your fury is pure violence.
+- **Frenzy** (level 3): see CHAPTER 1.
+- **Mindless Rage** (level 6): **not yet**.
+
+### Feat (level 4)
+**[TO COMPLETE: feat name and what it does]**
+
+{{position:absolute,left:0,top:610px,width:816px,height:346px,margin:0,padding:0
+![Ront with his back turned, facing a horde](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/ront-cap3.webp){width:816px,height:346px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+### Inventory: Explorer's Pack
+*PHB 47 and 151* — Besides your weapons and shield, you carry this basic survival pack:
+- Backpack.
+- Bedroll (sleeping bag).
+- Mess kit (field cooking and eating kit).
+- Tinderbox (for starting fires).
+- 10 torches.
+- 10 days of rations (dry travel rations).
+- Waterskin (water skin).
+- 50 feet of hempen rope (tied to the side of the backpack).
+- **Four javelins**.
+
+## CHAPTER 3 — RAGE, GRAPPLE & EXHAUSTION
+
+{{spells-grid
+**RAGE**  
+*Bonus Action | Self | 1 min*  
+**3 uses** per long rest. **Advantage** on STR checks and saves. **+2** melee damage with STR. **Resistance** to bludgeoning, piercing and slashing. No spells, no concentration. It ends if a turn passes without you attacking or taking damage.
+
+**FRENZY**  
+*PHB 49 | While raging*  
+If you choose it when entering, you make an **extra melee weapon attack** as a bonus action each turn. When the Rage ends: **1 level of exhaustion**.
+
+**RECKLESS ATTACK**  
+*PHB 48 | First attack of the turn*  
+**Advantage** on all your STR melee attacks this turn. Until your next turn, attacks against you have **advantage**. Almost always worth it while raging; avoid it if you are surrounded or low on HP.
+
+**GRAPPLE**  
+*PHB 195 | In place of an attack*  
+With a free hand, make an **Athletics** check against the target's Athletics or Acrobatics (up to one size larger). If you win, its speed becomes **0**. While raging, with advantage.
+
+**SHOVE**  
+*PHB 195 | In place of an attack*  
+Same check. If you win, the target falls **prone** or you push it **5 ft** away from you. Combo: Shove to the ground and the second blow with advantage.
+
+**DAMAGE RESISTANCE**  
+*PHB 197*  
+Damage is **halved**, rounded down. While raging, it applies to bludgeoning, piercing and slashing; it does not cover fire, cold, lightning, poison, necrotic or other magical types.
+
+**SWITCHING WEAPONS**  
+*PHB 146 and 190*  
+Dropping a weapon is free. Drawing another is your free *object interaction* for the turn. **Donning or doffing the shield** costs your Action: choose before you start according to the enemy.
+
+**EXHAUSTION**  
+*PHB 291 | Levels stack*  
+1: disadvantage on ability checks. 2: speed halved. 3: disadvantage on attacks and saves. 4: HP maximum halved. 5: speed 0. 6: death. A long rest (with food and water) removes **1 level**.
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 4 — HOMEBREW
+
+### Resurrection Rules
+
+For resurrection to be possible, the body must be recognizable and the vital organs intact. A cremated or dismembered body won't do. The time window is extremely short: **one minute** from death. After that, the soul is lost.
+:
+The basic spell for this is Revivify (lvl 3). The dead character rolls the **Final Life-or-Death Saving Throw**. The DC rises with previous deaths:
+*   1st death: **DC 5**
+*   2nd death: **DC 10**
+*   3rd death: **DC 15**
+*   4th death: **DC 20**
+*   5th death: **Final.** No roll.
+
+**The price of magic.** No ritual is free. Tearing a soul back costs energy. The caster suffers a **permanent** reduction of maximum HP (1d6), not curable by resting.
+*   **Revivify (lvl 3):** caster takes the full 1d6 of permanent damage.
+:
+*   **Raise Dead / Reincarnate (lvl 5):** caster takes half the 1d6 (rounded up).
+:
+*   **Resurrection (lvl 7):** caster chooses between taking half the damage **or** giving the dead character advantage on the Final Saving Throw.
+:
+*   **True Resurrection / Wish (lvl 9):** caster gets **both** benefits.
+
+{{watercolor5,top:50px,rotation:90%,left:-150px,width:1000px,background-color:#BBAD82,opacity:60%}}
+
+{{position:absolute,left:0,top:490px,width:816px,height:548px,margin:0,padding:0
+![Ront on a hill at sunset, leaning on his sword](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/ront-cierre.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+

@@ -1,0 +1,211 @@
+<style>
+.page { column-count: 1; }
+.page .spells-grid { column-count: 2; column-gap: 36px; display: block; margin: 6px 0; }
+.page .spells-grid p { break-inside: avoid; margin-bottom: 9px; }
+</style>
+
+{{watercolor3,top:720px,rotation:90%,left:154px,width:700px,background-color:#BBAD82,opacity:80%}}
+
+
+:::
+<div style="text-align: center">
+
+# ECLIPSO
+
+:
+##### Rogue · Level **5** · Combat and Mechanics Dossier
+*Quiet steps. Sharp ends.*
+::
+</div>
+
+## CHAPTER 1 — ACTION ECONOMY
+
+### Actions
+
+- **Attack** (a single attack: the Rogue has no *Extra Attack*) — *PHB 192*
+  - **Finesse weapons** (rapier 1d8, shortsword 1d6, dagger 1d4): d20 + DEX + 3 to hit, weapon damage + DEX.
+  - **Shortbow**: d20 + DEX + 3 to hit, **1d6 + DEX piercing**. Ranged, range 80/320 ft.
+- **Sneak Attack** — *PHB 96*: once per turn, **+3d6** damage if you meet the condition. See the box below and **CHAPTER 3**.
+- **Hide** — *PHB 177*: as an Action if you don't spend it on something else. Usually better to use Cunning Action.
+- **Use an Object** — *PHB 193*: a second object interaction in the turn. With *Fast Hands* it becomes a bonus action.
+
+### Combat Basic Actions (PHB 192-193)
+
+{{spells-grid
+**DASH**  
+*Action | Movement*  
+You gain extra movement for this turn equal to your current speed (after modifiers). With your base speed of 30 ft, Dash lets you move up to 60 ft in total that turn. With *Cunning Action* you do it as a bonus action.
+
+**DISENGAGE**  
+*Action | Defense / Movement*  
+If you take this action, your movement does not provoke *opportunity attacks* for the rest of your turn. Ideal for repositioning or escaping several melee enemies without taking free damage. With *Cunning Action* you do it as a bonus action.
+
+**DODGE**  
+*Action | Defense*  
+You focus entirely on dodging. Until the start of your next turn, any attack roll against you has **disadvantage** (as long as you can see the attacker), and you make all DEX saving throws with **advantage**. You lose this benefit if you are *incapacitated* or your speed drops to 0.
+
+**HELP**  
+*Action | Utility / Combat*  
+You help another creature. If you assist with a task, you give it **advantage** on its next ability check. In combat, you can distract an enemy within 5 ft of you: the first attack roll an ally makes against that enemy has **advantage** (as long as the attack happens before your next turn).
+
+**HIDE**  
+*Action | Stealth*  
+You make a Dexterity (Stealth) check to try to hide. You can't hide from a creature that sees you clearly: you need cover, darkness or fog, and to stay quiet. Against your check, the DM uses the Wisdom (Perception) of whoever is looking for you. With *Cunning Action* you do it as a bonus action.
+
+**READY**  
+*Action ➔ Reaction | Tactical*  
+You prepare an action to trigger later in the round. You define a perceivable **trigger** (e.g. "if the orc crosses the door") and what action you will take (e.g. "I shoot him"). When the trigger happens, you spend your **reaction** to carry it out. If you ready a spell, you must cast it on your turn and hold the energy, which requires *concentration*.
+
+**SEARCH**  
+*Action | Perception*  
+You devote all your attention to finding something hidden amid the chaos of combat. Depending on what you try to find, the DM will ask for a Wisdom (Perception) or Intelligence (Investigation) check.
+}}
+
+{{pageNumber 1}}
+
+\page
+
+### Bonus Actions
+
+- **Cunning Action** — *PHB 96*: **Dash**, **Disengage** or **Hide** as a bonus action. Bow: Hide. Sword: Disengage. Need to cover distance: Dash.
+- **Fast Hands** (Thief) — *PHB 97*: the Cunning Action bonus action can also be used for a **Sleight of Hand** check, **thieves' tools**, or the **Use an Object** action.
+- **Two-Weapon Fighting** — *PHB 195*: if you attacked with a *light* weapon and hold another *light* one in the other hand, you attack with the second as a bonus action. This damage **doesn't add DEX**.
+
+### Reactions
+
+Only one per round; you regain it at the start of your turn — *PHB 190*.
+
+- **Uncanny Dodge** — *PHB 96*: when an attacker you **can see** hits you, you halve the damage.
+- **Opportunity Attack** — *PHB 195*: an attack against an enemy leaving your reach. You can add Sneak Attack: it works once per **each** turn, including other creatures' turns.
+
+{{descriptive
+#### Sneak Attack
+*PHB 96* — Costs no action. It's a rider: **once per turn**, when you hit with a *finesse* or ranged weapon, you add **+3d6** damage if **one** of these holds:
+- You have **advantage** on the attack.
+- An enemy of the target is within **5 ft** of it, isn't *incapacitated*, and you **don't** have disadvantage.
+}}
+
+{{descriptive
+#### Uncanny Dodge
+*PHB 96* — Only works if you **can see** the attacker, and only against an attack that **hits**. You halve the damage. Uses your Reaction.
+}}
+
+{{watercolor2,top:20px,left:30px,width:300px,background-color:#BBAD82,opacity:80%}}
+
+{{position:absolute,left:0,top:497px,width:816px,height:548px,margin:0,padding:0
+![Eclipso crouched on a roof with the bow drawn](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/eclipso-p2.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 2 — FEATURES & EQUIPMENT
+{{watercolor8,top:500px,left:300px,width:500px,background-color:#BBAD82,opacity:60%}}
+### Racial Traits (Half-Elf)
+*PHB 38-39* — Basic rules to keep in mind in exploration and combat:
+- **Speed:** Your base walking speed is **30 ft**.
+- **Size:** You are Medium. You occupy a 5x5 ft space.
+- **Darkvision** — *PHB 39*: in dim light you see up to 60 ft as if it were bright, and in darkness as if it were dim (no color).
+- **Fey Ancestry** — *PHB 39*: **advantage** on saving throws against *charmed*, and magic can't put you to sleep.
+- **Skill Versatility** — *PHB 39*: proficiency in two skills of your choice.
+
+### Rogue Features
+- **Expertise** — *PHB 96*. Double your proficiency bonus in two skills (or one skill and *thieves' tools*) of your choice. If you choose Stealth, it applies to Hide.
+- **Sneak Attack** — *PHB 96*. **+3d6** once per turn (see CHAPTER 1).
+- **Thieves' Cant** — *PHB 96*. Secret thieves' jargon: hidden messages inside a normal conversation.
+- **Cunning Action** — *PHB 96*. Dash, Disengage or Hide as a bonus action.
+- **Uncanny Dodge** — *PHB 96*. Halve the damage of one attack that hits you.
+
+### Roguish Archetype: Thief
+*PHB 97* — Your specialty is sleight of hand and agility.
+- **Fast Hands** — *PHB 97*. Your Cunning Action bonus action can also be used for Sleight of Hand, *thieves' tools* and *Use an Object*.
+- **Second-Story Work** — *PHB 97*. Climbing **costs no extra movement**. When making a running jump, the distance grows by your DEX modifier in ft.
+- **Supreme Sneak** (level 9): **not yet**.
+
+{{pageNumber,auto}}
+
+\page
+
+### Inventory: Starting Equipment
+*PHB 96* — The Rogue's starting equipment includes:
+- **Leather armor** (AC 11 + DEX).
+- **Two daggers**.
+- **Thieves' tools** (lockpicks, file, mirror, scissors and more).
+- A **rapier** or a shortsword; a **shortbow with 20 arrows** or a shortsword.
+- An adventurer's pack: **[TO COMPLETE: Burglar's, Dungeoneer's or Explorer's Pack — PHB 151]**.
+
+## CHAPTER 3 — STEALTH & SNEAK ATTACK
+
+{{spells-grid
+**SNEAK ATTACK**  
+*PHB 96 | Once per turn*  
+A **finesse** or ranged weapon. You add **+3d6** if you have advantage, **or** if another enemy of the target is within 5 ft of it (not *incapacitated*) and you don't have disadvantage. On a crit the dice double. You can use it on someone else's turn too (with an Opportunity Attack).
+
+**ADVANTAGE**  
+*PHB 173 | How do I get it?*  
+You are hidden when you attack. The target is *prone* and you hit it in melee. The target is *blinded*, *restrained*, *stunned* or *paralyzed*. An ally **Helps** you.
+
+**HIDE**  
+*PHB 177 | Dexterity (Stealth)*  
+You can't hide from a creature that sees you clearly. Your check is contested by the Wisdom (Perception) of whoever is looking for you. If you make noise, you give away your position. Attacking from hiding reveals you, hit or miss.
+
+**UNSEEN ATTACKER**  
+*PHB 194*  
+Attacking from where you aren't seen gives **advantage**. When you attack, the target knows where the attack came from, even if you miss.
+
+**RANGED IN CLOSE COMBAT**  
+*PHB 195*  
+If you shoot with a hostile enemy within 5 ft who sees you and isn't incapacitated, you have **disadvantage** and therefore **no Sneak Attack** unless another condition covers you.
+
+**COVER**  
+*PHB 196*  
+**Half cover**: +2 to AC and DEX saves. **Three-quarters cover**: +5. **Total cover**: they can't target you directly. Behind something that hides you, you can hide next turn.
+
+**TWO-WEAPON FIGHTING**  
+*PHB 195*  
+With two *light* weapons, one in each hand, the second attacks as a bonus action, without adding your DEX modifier to damage. If the first attack missed, it's another chance to land Sneak Attack. It uses the bonus action: no Cunning Action that turn.
+
+**PASSIVE PERCEPTION**  
+*PHB 175*  
+10 + Wisdom (Perception) modifiers. The DM uses it to know whether an enemy notices your hiding place without rolling dice.
+}}
+
+{{position:absolute,left:0,top:673px,width:816px,height:346px,margin:0,padding:0
+![Eclipso behind a guard who doesn't see him](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/eclipso-cap3.webp){width:816px,height:346px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 4 — HOMEBREW
+
+### Resurrection Rules
+
+For resurrection to be possible, the body must be recognizable and the vital organs intact. A cremated or dismembered body won't do. The time window is extremely short: **one minute** from death. After that, the soul is lost.
+:
+The basic spell for this is Revivify (lvl 3). The dead character rolls the **Final Life-or-Death Saving Throw**. The DC rises with previous deaths:
+*   1st death: **DC 5**
+*   2nd death: **DC 10**
+*   3rd death: **DC 15**
+*   4th death: **DC 20**
+*   5th death: **Final.** No roll.
+
+**The price of magic.** No ritual is free. Tearing a soul back costs energy. The caster suffers a **permanent** reduction of maximum HP (1d6), not curable by resting.
+*   **Revivify (lvl 3):** caster takes the full 1d6 of permanent damage.
+:
+*   **Raise Dead / Reincarnate (lvl 5):** caster takes half the 1d6 (rounded up).
+:
+*   **Resurrection (lvl 7):** caster chooses between taking half the damage **or** giving the dead character advantage on the Final Saving Throw.
+:
+*   **True Resurrection / Wish (lvl 9):** caster gets **both** benefits.
+
+{{watercolor5,top:50px,rotation:90%,left:-150px,width:1000px,background-color:#BBAD82,opacity:60%}}
+
+{{position:absolute,left:0,top:490px,width:816px,height:548px,margin:0,padding:0
+![Eclipso watching the city from a rooftop](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/eclipso-cierre.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+

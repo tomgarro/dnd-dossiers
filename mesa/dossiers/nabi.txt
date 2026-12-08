@@ -1,0 +1,444 @@
+<style>
+.page { column-count: 1; }
+.page .spells-grid { column-count: 2; column-gap: 36px; display: block; margin: 6px 0; }
+.page .spells-grid p { break-inside: avoid; margin-bottom: 9px; }
+</style>
+
+{{watercolor3,top:720px,rotation:90%,left:154px,width:700px,background-color:#BBAD82,opacity:80%}}
+
+
+:::
+<div style="text-align: center">
+
+# NABI
+
+:
+##### Druid · Level **5** · Combat and Mechanics Dossier
+*Dry land. Deep roots.*
+::
+</div>
+
+## CHAPTER 1 — ACTION ECONOMY
+
+### Actions
+
+- **Cast a Spell** — *PHB 192*: your main Action. **Spell save DC** = 8 + 3 + WIS. **Spell attack** = d20 + 3 + WIS. Slots: **4** 1st, **3** 2nd, **2** 3rd. See **CHAPTER 3**.
+- **Cantrips** — *PHB 201*: they use no slots. At level 5 their damage goes up:
+  - **Produce Flame**: spell attack, 30 ft, **2d8 fire**.
+  - **Thorn Whip**: spell attack, 30 ft, **2d6 piercing** and you pull the target 10 ft closer.
+  - **Poison Spray**: CON save, 10 ft, **2d12 poison**.
+- **Wild Shape** — *PHB 66*: you turn into a beast. **2 uses** per short rest. See the box below.
+- **Good opening turns** (if you have them prepared): *Entangle*, *Spike Growth*, *Moonbeam*, *Conjure Animals*, *Call Lightning*. All require **concentration**: only one at a time.
+
+### Combat Basic Actions (PHB 192-193)
+
+{{spells-grid
+**DASH**  
+*Action | Movement*  
+You gain extra movement for this turn equal to your current speed (after modifiers). With your base speed of 30 ft, Dash lets you move up to 60 ft in total that turn.
+
+**DISENGAGE**  
+*Action | Defense / Movement*  
+If you take this action, your movement does not provoke *opportunity attacks* for the rest of your turn. Ideal for repositioning or escaping several melee enemies without taking free damage.
+
+**DODGE**  
+*Action | Defense*  
+You focus entirely on dodging. Until the start of your next turn, any attack roll against you has **disadvantage** (as long as you can see the attacker), and you make all DEX saving throws with **advantage**. You lose this benefit if you are *incapacitated* or your speed drops to 0. Ideal for protecting your concentration.
+
+**HELP**  
+*Action | Utility / Combat*  
+You help another creature. If you assist with a task, you give it **advantage** on its next ability check. In combat, you can distract an enemy within 5 ft of you: the first attack roll an ally makes against that enemy has **advantage** (as long as the attack happens before your next turn).
+
+**HIDE**  
+*Action | Stealth*  
+You make a Dexterity (Stealth) check to try to hide. You can't hide from a creature that sees you clearly: you need cover, darkness or fog, and to stay quiet. Against your check, the DM uses the Wisdom (Perception) of whoever is looking for you.
+
+**READY**  
+*Action ➔ Reaction | Tactical*  
+You prepare an action to trigger later in the round. You define a perceivable **trigger** (e.g. "if the orc crosses the door") and what action you will take (e.g. "I cast the spell at him"). When the trigger happens, you spend your **reaction** to carry it out. If you ready a spell, you must cast it on your turn and hold the energy, which requires *concentration*.
+
+**SEARCH**  
+*Action | Perception*  
+You devote all your attention to finding something hidden amid the chaos of combat. Depending on what you try to find, the DM will ask for a Wisdom (Perception) or Intelligence (Investigation) check.
+}}
+
+{{pageNumber 1}}
+
+\page
+
+### Bonus Actions
+
+- **Misty Step** (Fey Touched) — *PHB 260*: teleport 30 ft to a visible space. **Once per long rest for free**; after that, with a 2nd-level slot.
+- **Healing Word** — *PHB 250*: at 60 ft, heal **1d4 + WIS**. Lifts a fallen ally without spending your Action.
+- **Shillelagh** (cantrip) — *PHB 275*: your club or quarterstaff hits with **WIS** and deals **1d8**.
+- **Fey Touched spell** — *Tasha's 79*: a 1st-level divination or enchantment spell, **once per long rest for free**. **[TO COMPLETE: which one]**
+- **Leaving Wild Shape** — *PHB 67*: free with your bonus action.
+- **Two-spell rule** — *PHB 202*: if you cast a spell as a bonus action, with your Action you can **only** cast a cantrip. Healing Word + Produce Flame is fine. Healing Word + Moonbeam is not.
+
+### Reactions
+
+Only one per round; you regain it at the start of your turn — *PHB 190*.
+
+- **Opportunity Attack** — *PHB 195*: an attack against an enemy leaving your reach. With *Shillelagh*, you hit with WIS. In Wild Shape, with the beast's attack.
+- **Concentration save**: automatic, costs no Reaction. See the box below.
+
+{{descriptive
+#### Concentration
+*PHB 203* — Only **one** concentration spell at a time. If you cast another, the first ends. Each time you take damage, you make a **CON save** (**DC 10** or **half the damage**, whichever is higher): one save **per hit**. Failing ends the spell. It also ends if you are *incapacitated* or die. You can end it for free whenever you want. It is kept in Wild Shape.
+}}
+
+{{descriptive
+#### Wild Shape
+*PHB 66-67* — Action. **2 uses** per short or long rest. You become a beast you have seen: **maximum CR 1/2** and **no flying speed**. Lasts up to **2 hours**. You use the beast's HP: if they drop to 0, you return to your form and the leftover damage carries over to your HP. You can't cast spells while transformed, but you **keep concentration**.
+
+**Useful forms** (CR 1/2 or lower, no flying): Jackal, Giant Lizard, Giant Wolf Spider (scouting) · Camel (hauling) · Panther (stalking) · Black Bear, Ape, Warhorse (fighting) · Crocodile (water).
+}}
+
+{{watercolor2,top:20px,left:30px,width:300px,background-color:#BBAD82,opacity:80%}}
+
+{{position:absolute,left:0,top:605px,width:816px,height:445px,margin:0,padding:0
+![Nabi making life sprout in the dead desert, at night](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/nabi-p2.webp){width:816px,height:445px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 2 — FEATURES & EQUIPMENT
+{{watercolor8,top:500px,left:300px,width:500px,background-color:#BBAD82,opacity:60%}}
+### Racial Traits (Elf)
+*PHB 21-24* — Basic rules to keep in mind in exploration and combat:
+- **Speed:** Your base walking speed is **30 ft** (35 ft if you are a Wood Elf). **Size:** Medium.
+- **Darkvision** — *PHB 23*: in dim light you see up to 60 ft as if it were bright, and in darkness as if it were dim.
+- **Keen Senses** — *PHB 23*: proficiency in **Perception**.
+- **Fey Ancestry** — *PHB 23*: **advantage** on saves against *charmed*; magic can't put you to sleep.
+- **Trance** — *PHB 23*: instead of sleeping, you meditate for 4 hours and gain the benefits of a long rest.
+- **Subrace** — *PHB 23-24*: **[COMPLETAR: High, Wood o Dark Elf]**.
+
+### Druid Features
+- **Druidic** — *PHB 66*. The druids' secret language. You can leave hidden messages.
+- **Spellcasting** — *PHB 66*. Your spellcasting ability is **WIS**. You prepare **WIS + 5** spells per long rest, from the Druid list. **Cantrips**: you know 4 (3 + the Circle's Bonus Cantrip).
+- **Wild Shape** — *PHB 66*. See CHAPTER 1. Goes up to CR 1 only at level 8.
+- **Spellcasting Focus** — *PHB 66*. A druidic focus (sprig of mistletoe, totem, wooden staff).
+
+### Circle of the Land (Desert)
+*PHB 68* — Your magic comes from the land where you were initiated.
+- **Bonus Cantrip** (level 2): an extra Druid cantrip.
+- **Natural Recovery** (level 2): on a short rest you recover slots totaling up to **3 levels** (none of 6th or higher). **Once** per long rest.
+- **Circle Spells: Desert**: always prepared, they don't count against your limit.
+  - **Blur** (2nd) · **Silence** (2nd)
+  - **Create Food and Water** (3rd) · **Protection from Energy** (3rd)
+- **Land's Stride** (level 6): **not yet**.
+
+### Feat: Fey Touched
+*Tasha's Cauldron of Everything, p. 79* — +1 to INT, WIS or CHA. You learn **Misty Step** and a 1st-level divination or enchantment spell. Each can be cast **once per long rest** without a slot; you can also cast them with slots. Your spellcasting ability for them is the one the feat raised.
+
+### Inventory: Explorer's Pack
+*PHB 67 and 151* — Besides your focus and your weapon, you carry this survival pack: backpack, bedroll, mess kit, tinderbox, 10 torches, 10 days of rations, waterskin and 50 feet of hempen rope. Druids don't wear metal armor or shields.
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 3 — SPELLCASTING
+
+**Spell DC** 8 + 3 + WIS · **Spell attack** d20 + 3 + WIS · **Slots** 4 / 3 / 2 · **Prepared** WIS + 5 (+ Circle Spells).
+
+### Cantrips (you know 4)
+
+{{spells-grid
+**DRUIDCRAFT**  
+*Action | 30 ft | Instant*  
+Minor nature effects: predict the weather, make a plant bloom, light or snuff a candle.
+
+**GUIDANCE**  
+*Action | Touch | 1 min (conc.)*  
+An ally adds **+1d4** to one ability check, once.
+
+**MENDING**  
+*1 min | Touch | Instant*  
+You repair a break or tear in an object (up to 1 ft).
+
+**POISON SPRAY**  
+*Action | 10 ft | Instant*  
+CON save or **2d12 poison**.
+
+**PRODUCE FLAME**  
+*Action | Self | 10 min*  
+A flame in your hand that lights 10 ft. As an Action you hurl it 30 ft (spell attack): **2d8 fire**.
+
+**RESISTANCE**  
+*Action | Touch | 1 min (conc.)*  
+An ally adds **+1d4** to one saving throw, once.
+
+**SHILLELAGH**  
+*Bonus Action | Touch | 1 min*  
+Your club or quarterstaff becomes magical: it hits with **WIS** and deals **1d8**.
+
+**THORN WHIP**  
+*Action | 30 ft | Instant*  
+Melee spell attack: **2d6 piercing**. If the target is Large or smaller, you pull it 10 ft closer.
+}}
+
+### Level 1 Spells
+
+{{spells-grid
+**ANIMAL FRIENDSHIP**  
+*Action | 30 ft | 24 hours*  
+A beast with INT 3 or less makes a WIS save or is *charmed*.
+
+**CHARM PERSON**  
+*Action | 30 ft | 1 hour*  
+A Humanoid makes a WIS save or is *charmed*. It knows you charmed it when the spell ends.
+
+**CREATE OR DESTROY WATER**  
+*Action | 30 ft | Instant*  
+You create up to 10 gallons of water or destroy it (or disperse fog).
+
+**CURE WOUNDS**  
+*Action | Touch | Instant*  
+You heal **1d8 + WIS**. No effect on undead or constructs.
+
+**DETECT MAGIC**  
+*Action (ritual) | Self | 10 min (conc.)*  
+You sense magic within 30 ft and see its aura and school.
+
+**DETECT POISON AND DISEASE**  
+*Action (ritual) | Self | 10 min (conc.)*  
+You sense poisons, poisonous creatures and diseases within 30 ft.
+
+**ENTANGLE**  
+*Action | 90 ft | 1 min (conc.)*  
+A 20 ft square: STR save or *restrained*. Difficult terrain.
+
+**FAERIE FIRE**  
+*Action | 60 ft | 1 min (conc.)*  
+A 20 ft cube: DEX save or they glow. **Advantage** on attacks against them; they can't be invisible.
+
+**FOG CLOUD**  
+*Action | 120 ft | 1 hour (conc.)*  
+A 20 ft radius sphere of fog. *Heavily obscured*.
+
+**GOODBERRY**  
+*Action | Touch | Instant*  
+10 berries: each heals 1 HP and feeds for a day. They last 24 hours.
+
+**HEALING WORD**  
+*Bonus Action | 60 ft | Instant*  
+You heal **1d4 + WIS** to an ally you can see.
+
+**JUMP**  
+*Action | Touch | 1 min*  
+You triple a creature's jump distance.
+
+**LONGSTRIDER**  
+*Action | Touch | 1 hour*  
+**+10 ft** speed to one creature.
+
+**PURIFY FOOD AND DRINK**  
+*Action | 10 ft | Instant*  
+Purges non-magical food and drink of poison and disease within a 5 ft radius.
+
+**SPEAK WITH ANIMALS**  
+*Action (ritual) | Self | 10 min*  
+You speak with and understand beasts.
+
+**THUNDERWAVE**  
+*Action | Self (15 ft cube) | Instant*  
+CON save or **2d8 thunder** and you push them 10 ft; half on a save. It can be heard 300 ft away.
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+### Level 2 Spells
+
+{{spells-grid
+**BLUR** ✓ PREPARED (Circle)  
+*Action | Self | 1 min (conc.)*  
+Attacks against you have **disadvantage**, except from anyone who doesn't rely on sight.
+
+**SILENCE** ✓ PREPARED (Circle)  
+*Action (ritual) | 120 ft | 10 min (conc.)*  
+A 20 ft sphere: no sound, no spells with *verbal components*, everyone *deafened* and immune to thunder.
+
+**MISTY STEP** ✓ FEY TOUCHED  
+*Bonus Action | Self | Instant*  
+You teleport up to 30 ft to a space you can see. Once per long rest for free.
+
+**ANIMAL MESSENGER**  
+*Action (ritual) | 30 ft | 24 hours*  
+A Tiny beast carries a message to a place.
+
+**BARKSKIN**  
+*Action | Touch | 1 hour (conc.)*  
+Your AC can't drop below **16**, regardless of your armor.
+
+**BEAST SENSE**  
+*Action (ritual) | Touch | 1 hour (conc.)*  
+You see and hear through a willing beast.
+
+**DARKVISION**  
+*Action | Touch | 8 hours*  
+A willing creature gains 60 ft darkvision.
+
+**ENHANCE ABILITY**  
+*Action | Touch | 1 hour (conc.)*  
+Advantage on checks of one ability, plus an extra effect depending on the one you choose.
+
+**FIND TRAPS**  
+*Action | 120 ft | Instant*  
+You sense whether traps are in your line of sight (not which ones).
+
+**FLAME BLADE**  
+*Bonus Action | Self | 10 min (conc.)*  
+A fiery sword: melee spell attack, **3d6 fire**.
+
+**FLAMING SPHERE**  
+*Action | 60 ft | 1 min (conc.)*  
+A 5 ft sphere: DEX save or **2d6 fire**. You move it 30 ft with your bonus action.
+
+**GUST OF WIND**  
+*Action | Self (60 ft line) | 1 min (conc.)*  
+Strong wind: pushes, snuffs flames, slows advance.
+
+**HEAT METAL**  
+*Action | 60 ft | 1 min (conc.)*  
+A metal object glows: **2d8 fire** each turn with your bonus action. CON save or they drop it.
+
+**HOLD PERSON**  
+*Action | 60 ft | 1 min (conc.)*  
+A Humanoid makes a WIS save or is *paralyzed*. It repeats the save each turn.
+
+**LESSER RESTORATION**  
+*Action | Touch | Instant*  
+You remove a disease or *blinded*, *deafened*, *paralyzed* or *poisoned*.
+
+**LOCATE ANIMALS OR PLANTS**  
+*Action (ritual) | Self | Instant*  
+You sense the direction and distance of the animal or plant you seek within 5 miles.
+
+**LOCATE OBJECT**  
+*Action | Self | 10 min (conc.)*  
+You sense the direction of an object within 1000 ft.
+
+**MOONBEAM**  
+*Action | 120 ft | 1 min (conc.)*  
+A 5 ft radius column of light: CON save or **2d10 radiant**. You can move it with your Action.
+
+**PASS WITHOUT TRACE**  
+*Action | Self | 1 hour (conc.)*  
+You and allies within 30 ft: **+10 to Stealth** and no trail.
+
+**PROTECTION FROM POISON**  
+*Action | Touch | 1 hour*  
+You neutralize a poison. Advantage on saves against poison and **resistance** to poison damage.
+
+**SPIKE GROWTH**  
+*Action | 150 ft | 10 min (conc.)*  
+A 20 ft radius area: **2d4 piercing** for every 5 ft they move. Almost invisible.
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+### Level 3 Spells
+
+{{spells-grid
+**CREATE FOOD AND WATER** ✓ PREPARED (Circle)  
+*Action | 30 ft | Instant*  
+Food and water for 15 humanoids or 5 steeds for a day.
+
+**PROTECTION FROM ENERGY** ✓ PREPARED (Circle)  
+*Action | Touch | 1 hour (conc.)*  
+An ally gains **resistance** to acid, cold, fire, lightning or thunder.
+
+**CALL LIGHTNING**  
+*Action | 120 ft | 10 min (conc.)*  
+Storm cloud: each turn, with your Action, a bolt of **3d10 lightning** (DEX save for half). +1d10 if outdoors during a storm.
+
+**CONJURE ANIMALS**  
+*Action | 60 ft | 1 hour (conc.)*  
+You summon fey spirits in beast form: one of CR 2, two of CR 1, four of CR 1/2 or eight of CR 1/4. They obey your commands.
+
+**DAYLIGHT**  
+*Action | 60 ft | 1 hour*  
+A 60 ft sphere of bright light. Dispels magical darkness of 3rd level or lower.
+
+**DISPEL MAGIC**  
+*Action | 120 ft | Instant*  
+Ends spells of 3rd level or lower. Higher-level ones require a check with your spellcasting ability (DC 10 + level).
+
+**FEIGN DEATH**  
+*Action (ritual) | Touch | 1 hour*  
+A willing creature appears dead. Resistance to all damage except psychic.
+
+**MELD INTO STONE**  
+*Action (ritual) | Self | 8 hours*  
+You meld into a stone large enough.
+
+**PLANT GROWTH**  
+*1 action u 8 hours | 150 ft | Instant*  
+Plants grow: difficult terrain (1 action), or a better harvest (8 hours).
+
+**SLEET STORM**  
+*Action | 150 ft | 1 min (conc.)*  
+A 40 ft cylinder: difficult terrain, *heavily obscured*, snuffs fires. DEX save or *prone*. Concentration saves have disadvantage.
+
+**SPEAK WITH PLANTS**  
+*Action | Self (30 ft) | 10 min*  
+You speak to plants and move them in a limited way.
+
+**WATER BREATHING**  
+*Action (ritual) | 30 ft | 24 hours*  
+Up to 10 creatures breathe underwater.
+
+**WATER WALK**  
+*Action (ritual) | 30 ft | 1 hour*  
+Up to 10 creatures walk on liquids.
+
+**WIND WALL**  
+*Action | 120 ft | 1 min (conc.)*  
+A 50 ft wall of wind: **3d8 bludgeoning** (STR save for half). Stops projectiles and gases.
+}}
+
+{{position:absolute,left:0,top:643px,width:816px,height:407px,margin:0,padding:0
+![Nabi in the middle of a sandstorm with three Wild Shapes](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/nabi-cap3.webp){width:816px,height:407px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
+\page
+
+## CHAPTER 4 — HOMEBREW
+
+### Resurrection Rules
+
+For resurrection to be possible, the body must be recognizable and the vital organs intact. A cremated or dismembered body won't do. The time window is extremely short: **one minute** from death. After that, the soul is lost.
+:
+The basic spell for this is Revivify (lvl 3). The dead character rolls the **Final Life-or-Death Saving Throw**. The DC rises with previous deaths:
+*   1st death: **DC 5**
+*   2nd death: **DC 10**
+*   3rd death: **DC 15**
+*   4th death: **DC 20**
+*   5th death: **Final.** No roll.
+
+**The price of magic.** No ritual is free. Tearing a soul back costs energy. The caster suffers a **permanent** reduction of maximum HP (1d6), not curable by resting.
+*   **Revivify (lvl 3):** caster takes the full 1d6 of permanent damage.
+:
+*   **Raise Dead / Reincarnate (lvl 5):** caster takes half the 1d6 (rounded up).
+:
+*   **Resurrection (lvl 7):** caster chooses between taking half the damage **or** giving the dead character advantage on the Final Saving Throw.
+:
+*   **True Resurrection / Wish (lvl 9):** caster gets **both** benefits.
+
+{{watercolor5,top:50px,rotation:90%,left:-150px,width:1000px,background-color:#BBAD82,opacity:60%}}
+
+{{position:absolute,left:0,top:490px,width:816px,height:548px,margin:0,padding:0
+![Nabi on a dune under the moon](https://raw.githubusercontent.com/tomgarro/dnd-dossiers/main/img/nabi-cierre.webp){width:816px,height:548px,display:block,margin:0}
+}}
+
+{{pageNumber,auto}}
+
