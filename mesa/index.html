@@ -241,7 +241,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.9.1";
+const VER = "1.9.2";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -510,11 +510,12 @@ function combate(c) {
       '<div class="acts big"><button class="dmg" data-kp="dmg">Daño</button><button class="heal" data-kp="heal">Curar</button><button class="tmpb" data-kp="tmp">Temp</button></div>' +
       (h.cur <= 0 ? '<div class="ds"><div class="ok">Éxitos ' + [0, 1, 2].map(i => '<button data-ds="s' + i + '" class="' + (i < c.ds.s ? "on" : "") + '" aria-label="Éxito ' + (i + 1) + '"></button>').join("") +
         '</div><div class="ko">Fallos ' + [0, 1, 2].map(i => '<button data-ds="f' + i + '" class="' + (i < c.ds.f ? "on" : "") + '" aria-label="Fallo ' + (i + 1) + '"></button>').join("") + "</div></div>" : "");
+  const insp = '<div class="res"><div class="n">Inspiration<small>reroll de un d20 · regalo del DM</small></div><div class="pips"><button class="pip' + (c.insp ? " on" : "") + '" data-a="insp" aria-label="Inspiration"></button></div></div>';
   const recursos = editRes
     ? c.res.map(x => '<div class="ed" data-r="' + x.id + '"><input data-f="n" value="' + esc(x.n) + '" aria-label="Nombre"><input data-f="max" type="number" inputmode="numeric" min="1" value="' + x.max + '" aria-label="Máx">' +
         '<select data-f="rest" aria-label="Se recupera en">' + Object.entries(REST).map(([k, v]) => '<option value="' + k + '"' + (x.rest === k ? " selected" : "") + ">" + v[0] + "</option>").join("") + "</select>" +
         '<button class="sm" data-a="rdel" aria-label="Borrar">✕</button></div>').join("") + '<button class="lnk" data-a="radd">+ Agregar recurso</button>'
-    : (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (REST[x.rest] || REST.l)[1] + "</small></div>" +
+    : insp + (c.res.length ? c.res.map(x => '<div class="res" data-r="' + x.id + '"><div class="n">' + esc(x.n) + "<small>" + (REST[x.rest] || REST.l)[1] + "</small></div>" +
         (x.max <= 10
           ? '<div class="pips">' + Array.from({ length: x.max }, (_, i) => '<button class="pip' + (i < x.cur ? " on" : "") + '" data-pip="' + i + '" aria-label="' + esc(x.n) + " " + (i + 1) + '"></button>').join("") + "</div>"
           : '<div class="cnt"><button class="sm" data-d="-5">−5</button><button class="sm" data-d="-1">−1</button><b>' + x.cur + "<small>/" + x.max + '</small></b><button class="sm" data-d="1">+1</button><button class="sm" data-d="5">+5</button></div>') +
@@ -527,7 +528,7 @@ function combate(c) {
     '<section class="col fr"><p class="lbl">HP' + (max != null ? ' <button class="x" data-a="hpmax">Editar</button>' : "") + "</p>" + vida + (kp !== null && max != null ? teclado() : "") + "</section>" +
     '<section class="col fr"><p class="lbl">Recursos <button class="x" data-a="redit">' + (editRes ? "Listo" : "Editar") + "</button></p>" + recursos + "</section>" +
     '<section class="col fr">' + rapido + '<p class="lbl">Estado</p><div class="conds">' +
-    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentración</button><button class="cc' + (c.insp ? " on" : "") + '" data-a="insp">Inspiration</button>' +
+    '<button class="cc' + (c.conc ? " on" : "") + '" data-a="conc">Concentración</button>' +
     CONDS.map(n => '<button data-c="' + n + '" class="' + (c.conds.includes(n) ? "on" : "") + '">' + n + "</button>").join("") + "</div>" +
     '<div class="exh">Exhaustion <button class="sm" data-a="exh-">−</button><b>' + c.exh + '</b><button class="sm" data-a="exh+">+</button></div>' +
     '<div class="rest"><button data-a="corto">Short rest</button><button data-a="largo">Long rest</button></div></section></div>';
@@ -995,7 +996,7 @@ document.addEventListener("click", e => {
     case "corto": return descanso(c, false);
     case "largo": return descanso(c, true);
     case "conc": return cambiar(c, () => { c.conc = !c.conc; });
-    case "insp": return cambiar(c, () => { c.insp = !c.insp; });
+    case "insp": return cambiar(c, () => { c.insp = !c.insp; if (c.insp) toast("Inspiration lista: un reroll de d20 cuando quieras.", 2400); });
     case "exh-": return cambiar(c, () => { c.exh = Math.max(0, c.exh - 1); });
     case "exh+": return cambiar(c, () => { c.exh = Math.min(6, c.exh + 1); if (c.exh === 6) toast("Exhaustion 6: muerte."); });
     case "redit": editRes = !editRes; return render();
