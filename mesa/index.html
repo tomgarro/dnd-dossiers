@@ -200,7 +200,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .sd{padding:20px 26px}.spn{margin:0;font:400 28px/1.15 var(--disp);letter-spacing:.08em;color:#f6edda}.sps{margin:4px 0 14px;font:italic 16px var(--body);color:var(--gold2)}
 .spg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.spg>div{border:1px solid var(--ln);background:var(--pnl2);padding:8px 10px}.spg small{display:block;font:600 10px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.spg b{font:600 16px var(--body);color:#f3ead8}
 .spx{font-size:18px;line-height:1.55;color:#e3dac8}.spx p{margin:0 0 10px}.spx ul{margin:0 0 10px;padding-left:22px}.spx table{border-collapse:collapse;margin:0 0 10px;font-size:16px}.spx td,.spx th{border:1px solid var(--ln);padding:4px 10px;text-align:left}.spx th{color:var(--gold2)}
-.sd .mini{margin:0 0 12px}.cred{margin:18px 0 0;font:italic 12.5px var(--body);color:var(--dim)}
+.sd .mini{margin:0 0 12px}.ci{flex:none;width:26px;height:26px;fill:var(--gold);align-self:center}.sli li button .ci+b{flex:1;min-width:0}.cb{flex:none;width:84px;height:84px;fill:var(--gold2);background:var(--pnl2);border:1px solid var(--ln);padding:10px}.ch{display:flex;gap:16px;align-items:center;margin-bottom:12px}.cst{grid-template-columns:repeat(2,1fr)}.cst>div:nth-child(3){grid-column:1/-1}.sd .pb{margin:0 0 14px}
+.cred{margin:18px 0 0;font:italic 12.5px var(--body);color:var(--dim)}
 .spr{display:flex;align-items:stretch;gap:6px}.spr.hi{opacity:.5}.sli .pk{flex:none;width:44px;min-width:44px;min-height:44px;margin:0;padding:0;justify-content:center;align-items:center;border:1px solid var(--ln);color:var(--gold2);font:600 20px var(--body)}.sli .pk.on{background:rgba(201,164,92,.22);border-color:var(--ln2)}.sli .pk.ot{color:var(--gold);font-size:15px;background:rgba(201,164,92,.07)}
 .pb{display:block;width:100%;min-height:44px;padding:0 16px;margin:0 0 14px;border:1px solid var(--ln);color:var(--mut);font:600 12px var(--disp);letter-spacing:.12em;text-transform:uppercase}.pb.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}.pb.ot{color:var(--gold)}
 .cdw{height:100%;overflow:auto;padding:12px 14px}.cdw h3{margin:12px 0 8px;font:600 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
@@ -249,7 +250,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.10.0";
+const VER = "1.11.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -484,14 +485,14 @@ function roster() {
 function ficha(c, tab) {
   const h = hojaDe(c);
   if (tab === "hoja" && !h) tab = "combate"; if (tab === "cards" && !spZ(c)) tab = "combate";
-  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["inv", "Inventory"]]).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
+  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["inv", "Inventory"], ["cat", "Catalog"]]).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
   $("#app").innerHTML = barra(
     '<button class="ib" data-a="volver" aria-label="Volver">' + I.back + "</button>" +
     '<div class="tt">' + (c.img ? '<span class="ava"><img src="' + esc(c.img) + '" alt=""></span>' : "") + "<h1>" + esc(c.name) + "<small>" + esc(c.sub) + "</small></h1></div>" +
     '<nav class="seg">' + tabs.map(([k, t]) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t + "</button>").join("") + "</nav>",
     botonesDer(c)) + '<main class="main" id="cuerpo"></main>';
   { const sg2 = $(".seg"), on = $(".seg .on"); if (sg2 && on) sg2.scrollLeft = on.offsetLeft - sg2.clientWidth / 2 + on.offsetWidth / 2; }
-  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "cards") cartas(c); else if (tab === "inv") inventario(c); else if (tab === "hoja") hoja(c, h); else combate(c);
+  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "cards") cartas(c); else if (tab === "inv") inventario(c); else if (tab === "cat") catalogo(c); else if (tab === "hoja") hoja(c, h); else combate(c);
 }
 function anillo(pct) {
   const R = 68, L = 2 * Math.PI * R;
@@ -986,9 +987,9 @@ function inventario(c) {
     (x.ch ? '<div class="pips">' + Array.from({ length: x.ch[1] }, (_, i) => '<button class="pip' + (i < x.ch[0] ? " on" : "") + '" data-ich="' + x.id + ":" + i + '" aria-label="Carga ' + (i + 1) + '"></button>').join("") + "</div>" : "") + "</div></div>").join("");
   $("#cuerpo").innerHTML = '<div class="cmb inv">' +
     '<section class="col fr"><p class="lbl">Money</p>' + dinero + '<p class="mini">Total: <b>' + fmt(tot) + " GP</b></p>" +
-    '<p class="lbl" style="margin-top:14px">Gear</p>' + (by("g").map(ivFila).join("") || '<p class="hint">Sin equipo.</p>') + '<button class="lnk" data-iadd="g">+ Gear</button></section>' +
-    '<section class="col fr"><p class="lbl">Potions</p>' + (by("p").map(ivFila).join("") || '<p class="hint">Sin pociones.</p>') + '<button class="lnk" data-iadd="p">+ Potion</button></section>' +
-    '<section class="col fr"><p class="lbl">Magic items <span class="x">Attuned ' + att + " / 3</span></p>" + (mag || '<p class="hint">Sin objetos mágicos.</p>') + '<button class="lnk" data-iadd="m">+ Magic item</button></section></div>';
+    '<p class="lbl" style="margin-top:14px">Gear</p>' + (by("g").map(ivFila).join("") || '<p class="hint">Sin equipo.</p>') + '<button class="lnk" data-iadd="g">+ Gear</button><button class="lnk" data-icat="g">Del Catalog</button></section>' +
+    '<section class="col fr"><p class="lbl">Potions</p>' + (by("p").map(ivFila).join("") || '<p class="hint">Sin pociones.</p>') + '<button class="lnk" data-iadd="p">+ Potion</button><button class="lnk" data-icat="p">Del Catalog</button></section>' +
+    '<section class="col fr"><p class="lbl">Magic items <span class="x">Attuned ' + att + " / 3</span></p>" + (mag || '<p class="hint">Sin objetos mágicos.</p>') + '<button class="lnk" data-iadd="m">+ Magic item</button><button class="lnk" data-icat="m">Del Catalog</button></section></div>';
 }
 function invClick(c, t) {
   const d = t.dataset, I = invDe(c), it = id => I.it.find(x => x.id === id);
@@ -1037,6 +1038,68 @@ function itemDlg(c, id, kind) {
   d.addEventListener("click", e => { if (e.target.dataset.x === "del") confirmar("¿Borrás " + it.n + "?", () => { cambiar(c, () => { I.it = I.it.filter(x => x !== it); }); }), d.remove(); });
 }
 
+/* ============ Catalog: objetos mágicos y equipo del SRD 5.1, con el texto original (en inglés) e íconos ============ */
+let CAT = null;
+const cg = { q: "", t: "all", cat: "all", rar: "all", sel: null };
+async function loadCat() {
+  if (CAT) return CAT;
+  const res = await fetch("catalog.json"); if (!res.ok) throw new Error(res.status);
+  const j = await res.json();
+  CAT = j.m.map((x, i) => ({ id: "m" + i, k: "m", n: x[0], cat: x[1], r: x[2], a: x[3], d: x[4], ic: x[5] })).concat(j.e.map((x, i) => ({ id: "e" + i, k: "e", n: x[0], cat: x[1], sub: x[2], cost: x[3], wt: x[4], st: x[5], d: x[6], ic: x[7] })));
+  const sv = document.createElement("div"); sv.style.display = "none";
+  sv.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + Object.entries(j.i).map(([k, d]) => '<symbol id="ic-' + k + '" viewBox="0 0 512 512"><path d="' + d + '"/></symbol>').join("") + "</svg>";
+  document.body.appendChild(sv);
+  return CAT;
+}
+const ico = (x, cl) => '<svg class="' + (cl || "ci") + '" aria-hidden="true"><use href="#ic-' + x.ic + '"/></svg>';
+const CATLIST = t => Array.from(new Set(CAT.filter(x => t === "all" || x.k === t).map(x => x.cat))).sort();
+const RARC = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact", "Varies"];
+function catFiltrado() {
+  const q = cg.q.trim().toLowerCase();
+  return CAT.filter(x => (cg.t === "all" || x.k === cg.t) && (cg.cat === "all" || x.cat === cg.cat) && (cg.rar === "all" || x.r === cg.rar) && (!q || x.n.toLowerCase().includes(q)));
+}
+function catLista() {
+  const l = catFiltrado();
+  $("#cli").innerHTML = l.length ? l.map(x => '<li><button data-cit="' + x.id + '" class="' + (cg.sel === x.id ? "on" : "") + '">' + ico(x) + "<b>" + esc(x.n) + "</b><small>" + (x.k === "m" ? esc(x.r || "") + (x.a ? " · A" : "") : esc(x.cost || x.cat)) + "</small></button></li>").join("") : '<li class="hint">Nada coincide.</li>';
+  $("#ccnt").textContent = l.length + " de " + CAT.length;
+}
+function catDetalle() {
+  const el = $("#cd"), x = CAT.find(y => y.id === cg.sel);
+  if (!x) { el.innerHTML = '<p class="lbl">Catalog</p><p class="hint">Elegí un objeto de la lista para leer su descripción original del SRD (en inglés), con su ícono.</p><p class="mini">A = requiere attunement. Buscá por nombre, filtrá por tipo, categoría o rareza, y agregalo a tu Inventory con un toque.</p>' + catCred(); return; }
+  const sub = x.k === "m" ? esc(x.cat) + " · " + esc(x.r || "") + (x.a ? " · requires attunement" : "") : esc(x.cat) + (x.sub ? " · " + esc(x.sub) : "");
+  const stats = x.k === "e" ? [["Cost", x.cost], ["Weight", x.wt], ["Properties", x.st]].filter(z => z[1]).map(z => "<div><small>" + z[0] + "</small><b>" + esc(z[1]) + "</b></div>").join("") : "";
+  const c = byId(ruta().id);
+  el.scrollTop = 0; el.innerHTML = '<div class="ch">' + ico(x, "cb") + '<div><h2 class="spn">' + esc(x.n) + '</h2><p class="sps">' + sub + "</p></div></div>" + (stats ? '<div class="spg cst">' + stats + "</div>" : "") +
+    (c ? '<button class="pb" data-cadd="' + x.id + '">+ Agregar al Inventory</button>' : "") +
+    '<div class="spx">' + (x.d ? spText(x.d) : '<p class="hint">El SRD no trae descripción para este objeto, solo sus números.</p>') + "</div>" + catCred();
+}
+function catCred() { return '<p class="cred">Texto: System Reference Document 5.1, © Wizards of the Coast LLC, licencia CC BY 4.0 (Wizards no tiene ilustraciones del SRD para uso libre). Íconos ilustrativos de game-icons.net, licencia CC BY 3.0: Lorc, Delapouite, Willdabeast, Skoll, Carl Olsen, Sbed, Lucasms, Faithtoken, Darkzaitzev y otros autores.</p>'; }
+async function catalogo(c) {
+  const el = $("#cuerpo"); el.innerHTML = '<div class="fr col"><p class="hint">Abriendo el catálogo…</p></div>';
+  try { await loadCat(); } catch (e) { el.innerHTML = '<div class="fr col"><p class="hint">No pude cargar el catálogo. La primera vez necesitás conexión; después queda guardado.</p></div>'; return; }
+  if (ruta().id !== c.id || ruta().tab !== "cat") return;
+  const op = (l, v) => l.map(([k, t]) => '<option value="' + k + '"' + (v === k ? " selected" : "") + ">" + t + "</option>").join("");
+  el.innerHTML = '<div class="spw"><section class="col fr sl"><input id="cq" type="search" placeholder="Buscar objeto…" autocomplete="off" value="' + esc(cg.q) + '" aria-label="Buscar objeto">' +
+    '<div class="chips" id="ctp">' + [["all", "Todos"], ["m", "Magic items"], ["e", "Equipment"]].map(([k, t]) => '<button data-ct="' + k + '" class="' + (cg.t === k ? "on" : "") + '">' + t + "</button>").join("") + "</div>" +
+    '<div class="sfr"><select id="ccat" aria-label="Categoría"></select><select id="crar" aria-label="Rareza">' + op([["all", "Toda rareza"]].concat(RARC.map(r => [r, r])), cg.rar) + '</select></div><p class="mini" id="ccnt"></p>' +
+    '<ul class="sli" id="cli"></ul></section><section class="col fr sd" id="cd"></section></div>';
+  catSel(); catLista(); catDetalle();
+  $("#cq").addEventListener("input", e => { cg.q = e.target.value; catLista(); });
+  $("#ccat").addEventListener("change", e => { cg.cat = e.target.value; catLista(); });
+  $("#crar").addEventListener("change", e => { cg.rar = e.target.value; catLista(); });
+  const on = $("#cli .on"); if (on) on.scrollIntoView({ block: "center" });
+}
+function catSel() { const l = CATLIST(cg.t); if (cg.cat !== "all" && !l.includes(cg.cat)) cg.cat = "all"; $("#ccat").innerHTML = '<option value="all">Todas las categorías</option>' + l.map(k => '<option' + (cg.cat === k ? " selected" : "") + ">" + esc(k) + "</option>").join(""); }
+function catAgregar(c, x) {
+  const I = invDe(c), pot = x.k === "m" && x.cat === "Potion", k = x.k === "e" ? "g" : pot ? "p" : "m";
+  const hl = pot ? (POT.find(p => p[0].toLowerCase() === x.n.toLowerCase()) || [])[2] : null;
+  const note = x.k === "e" ? [x.st, x.cost, x.wt].filter(Boolean).join(" · ") : (pot ? (POT.find(p => p[0] === x.n) || [])[1] || x.r : "");
+  const e = k !== "m" && I.it.find(y => y.k === k && y.n.toLowerCase() === x.n.toLowerCase());
+  cambiar(c, () => { if (e) e.q++; else I.it.push({ id: uid(), n: x.n, q: 1, k, note: note || "", r: k === "m" ? (x.r === "Varies" ? "Common" : x.r.replace("Very Rare", "Very rare")) : undefined, a: 0, hl: hl || undefined }); });
+  const egg = /^Vorpal Sword/.test(x.n) ? " ¡Snicker-snack!" : /^Deck of Many/.test(x.n) ? " Sacá una carta… si te animás." : /^Ring of Three Wishes/.test(x.n) ? " Pensalo bien: tres." : "";
+  toast(x.n + (e ? ": ahora tenés " + e.q : " → Inventory") + "." + egg, egg ? 3600 : 2200);
+}
+
 function cambiar(c, fn) { fn(); save(); render(); }
 function aplicar(c, tipo) {
   const n = parseInt(valor, 10); if (!n) { toast("Poné un número primero."); return false; }
@@ -1073,6 +1136,10 @@ function descanso(c, largo) {
 document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-a],.cd"); if (!t) return;
   const { id, tab } = ruta(); const c = id && byId(id); const d = t.dataset;
+  if (d.ct !== undefined) { cg.t = d.ct; cg.cat = "all"; document.querySelectorAll("#ctp button").forEach(b => b.classList.toggle("on", b.dataset.ct === d.ct)); catSel(); return catLista(); }
+  if (d.cit && CAT) { cg.sel = d.cit; document.querySelectorAll("#cli button").forEach(b => b.classList.toggle("on", b.dataset.cit === d.cit)); return catDetalle(); }
+  if (d.cadd && c) { const x = CAT.find(y => y.id === d.cadd); if (x) catAgregar(c, x); return; }
+  if (d.icat && c) { cg.t = d.icat === "g" ? "e" : "m"; cg.cat = d.icat === "p" ? "Potion" : d.icat === "g" ? "Adventuring Gear" : "all"; cg.rar = "all"; cg.q = ""; cg.sel = null; return ir("#/p/" + id + "/cat"); }
   if (c && t.closest(".inv")) return invClick(c, t);
   const dl = t.closest(".dlg"); if (dl && (d.cast || d.prep || d.gocodex)) dl.remove();
   if (d.cf && c) { cf = d.cf; return render(); }

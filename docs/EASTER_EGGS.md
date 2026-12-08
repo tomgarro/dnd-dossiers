@@ -26,3 +26,7 @@ Los easter eggs de las hojas de combate están en el doc del proyecto (`EASTER_E
 - **Qué hace:** al lanzar cualquier spell "Smite" desde las tarjetas, el aviso termina con una frase corta ("Por Arendal." o "Sin piedad.").
 - **Cómo se activa:** pestaña Spells de Dieter, tocar Cast en un Smite (Searing, Thunderous, Wrathful, Branding…).
 - **Cómo se apaga:** en `mesa/index.html`, función `castSpell()`, borrar la línea `const egg` y el `+ egg` del toast.
+
+## Tomo v1.11 · Snicker-snack
+- **Cómo se activa:** en la pestaña Catalog, agregá al Inventory un **Vorpal Sword**, un **Deck of Many Things** o un **Ring of Three Wishes**. El aviso trae una frase extra.
+- **Cómo se apaga:** borrar la línea `const egg = …` en `catAgregar` (index.html) y dejar el toast sin `egg`.
