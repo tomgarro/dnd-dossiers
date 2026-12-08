@@ -221,6 +221,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cast.prp{border-style:dashed}
 .cfr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:10px 0 2px}.cfr .mini{margin:0}.cfr .seg button{min-height:44px;padding:0 16px}
 .rsm .st{margin:0 0 4px;font:600 11px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--sc)}.rsm .det{margin:0 0 4px;font-size:18px;line-height:1.5}.rsm .spn{margin:0}
+.inv .col{overflow:auto}.inv .sm{min-width:44px;height:44px}.inv .lnk{flex:none}
+.coin{display:grid;grid-template-columns:62px 44px 44px 1fr 44px 44px;gap:4px;align-items:center;padding:4px 0;border-bottom:1px solid var(--ln)}.coin .cl{display:block;font:400 20px var(--disp);color:var(--gold2)}.coin small{display:block;font:600 9px var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cv{height:44px;border:1px solid var(--ln2);background:#0e0c0a;font:400 22px var(--disp);color:var(--gold2)}
+.iv{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.iv.z{opacity:.45}.iv .n{flex:1;min-width:0}.iv .n small{display:block;font:italic 13.5px var(--body);color:var(--mut)}
+.nm{text-align:left;font:600 17px var(--body);color:#f1e8d6;min-height:36px}
+.use{min-height:44px;padding:0 14px;margin-top:4px;border:1px solid var(--gold);color:var(--gold2);font:600 11px var(--disp);letter-spacing:.14em;text-transform:uppercase}.use.on{background:rgba(201,164,92,.18)}.use:disabled{opacity:.4}
+.mg h4 .nm{font:400 17px var(--disp);letter-spacing:.08em}.mgr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}.mgr .use{margin:0}.mgr .pips{max-width:none;justify-content:flex-start}
 .sl2{font:inherit;color:inherit;text-align:left;padding:0;min-height:30px;text-decoration:underline;text-decoration-color:rgba(201,164,92,.5);text-underline-offset:3px}
 @media (max-width:899px),(orientation:portrait){
   body{overflow:auto}#app{height:auto;min-height:100vh}
@@ -229,6 +236,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
   .cmb,.hj{grid-template-columns:1fr;height:auto}.col{overflow:visible}
   .dz{grid-template-columns:1fr;height:auto}.toc{display:flex;flex-wrap:wrap;gap:4px}.toc button{width:auto;border-left:0;border-bottom:2px solid transparent}.rd{overflow:visible;padding:20px 16px}
   .top h1 small{display:none}.seg button{padding:7px 11px}
+  .top .tt{flex:0 1 auto;min-width:0}.top h1{font-size:19px}.seg{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}
   .top{position:sticky;top:0;z-index:15;margin:0 -14px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--ln)}
 }
 @media (max-width:560px){.roster{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.ava{display:none}}
@@ -241,7 +249,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.9.2";
+const VER = "1.10.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -476,13 +484,14 @@ function roster() {
 function ficha(c, tab) {
   const h = hojaDe(c);
   if (tab === "hoja" && !h) tab = "combate"; if (tab === "cards" && !spZ(c)) tab = "combate";
-  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
+  const tabs = [["combate", "Combate"]].concat(h ? [["hoja", "Hoja"]] : []).concat(spZ(c) ? [["cards", "Spells"]] : []).concat([["inv", "Inventory"]]).concat([["spells", "Codex"], ["dossier", "Dossier"]]);
   $("#app").innerHTML = barra(
     '<button class="ib" data-a="volver" aria-label="Volver">' + I.back + "</button>" +
     '<div class="tt">' + (c.img ? '<span class="ava"><img src="' + esc(c.img) + '" alt=""></span>' : "") + "<h1>" + esc(c.name) + "<small>" + esc(c.sub) + "</small></h1></div>" +
     '<nav class="seg">' + tabs.map(([k, t]) => '<button data-tab="' + k + '" class="' + (tab === k ? "on" : "") + '">' + t + "</button>").join("") + "</nav>",
     botonesDer(c)) + '<main class="main" id="cuerpo"></main>';
-  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "cards") cartas(c); else if (tab === "hoja") hoja(c, h); else combate(c);
+  { const sg2 = $(".seg"), on = $(".seg .on"); if (sg2 && on) sg2.scrollLeft = on.offsetLeft - sg2.clientWidth / 2 + on.offsetWidth / 2; }
+  if (tab === "dossier") dossier(c); else if (tab === "spells") spells(c); else if (tab === "cards") cartas(c); else if (tab === "inv") inventario(c); else if (tab === "hoja") hoja(c, h); else combate(c);
 }
 function anillo(pct) {
   const R = 68, L = 2 * Math.PI * R;
@@ -549,7 +558,7 @@ function hoja(c, h) {
         const o = sp.oath.filter(x => x[1] === n), pr = prepDe(c).filter(x => x[1] === n), sl = (sp.slots.find(s => s[0] === n) || [0, 0])[1];
         return o.length || pr.length ? "<h3>" + nivel(n) + " · " + sl + " slots</h3><ul class=\"spl\">" + o.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button><small>oath</small></li>").join("") + pr.map(x => '<li><button class="sl2" data-sp="' + esc(x[0]) + '">' + esc(x[0]) + "</button></li>").join("") + "</ul>" : "";
       }).join("") + '<p class="mini">Oath spells para más adelante (siempre prepared): ' + esc(sp.later.join(", ")) + "</p>" : "") +
-    '<div class="gap"></div><p class="lbl">Equipment</p><ul class="spl">' + h.equip.map(e => "<li>" + esc(e) + "</li>").join("") + "<li><b>" + h.gp + " GP</b></li></ul>" +
+    '<div class="gap"></div><p class="lbl">Equipment</p><ul class="spl">' + invHoja(c) + "</ul>" +
     '<p class="mini">Languages: ' + esc(h.langs) + "<br>Proficiencies: " + esc(h.profs) + "</p>" +
     "</section>" +
     '<section class="col fr"><p class="lbl">Class features</p>' + h.feats.map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + esc(f[1]) + "</small><p>" + f[2] + "</p></div>").join("") +
@@ -926,6 +935,108 @@ function aplicarNivel(c, nx, hpBase, a1, a2) {
 }
 
 
+/* ============ Inventory: dinero aparte, pociones, objetos mágicos y equipo ============ */
+const COINS = [["pp", "PP", "platinum", 10], ["gp", "GP", "gold", 1], ["ep", "EP", "electrum", .5], ["sp", "SP", "silver", .1], ["cp", "CP", "copper", .01]];
+const RAR = ["Common", "Uncommon", "Rare", "Very rare", "Legendary", "Artifact"];
+/* [nombre, efecto corto en español, heal [dados, caras, bono] si cura] */
+const POT = [
+  ["Potion of Healing", "Cura 2d4 + 2 HP", [2, 4, 2]], ["Potion of Greater Healing", "Cura 4d4 + 4 HP", [4, 4, 4]],
+  ["Potion of Superior Healing", "Cura 8d8 + 8 HP", [8, 8, 8]], ["Potion of Supreme Healing", "Cura 10d12 + 20 HP", [10, 12, 20]],
+  ["Potion of Resistance", "1 hora: resistencia a un tipo de daño"], ["Potion of Heroism", "1 hora: 10 temp HP y el efecto de Bless"],
+  ["Potion of Speed", "1 minuto: el efecto de Haste"], ["Potion of Invisibility", "1 hora: Invisible hasta que atacás o lanzás un spell"],
+  ["Potion of Fire Breath", "1 hora: bonus action para exhalar fuego 4d6 (DEX save), hasta 3 veces"], ["Potion of Climbing", "1 hora: climbing speed igual a tu speed y advantage para trepar"],
+  ["Potion of Giant Strength", "1 hora: tu STR pasa a 21 (Hill giant)"], ["Potion of Water Breathing", "24 horas: respirás bajo el agua"],
+  ["Potion of Gaseous Form", "1 hora: forma gaseosa"], ["Potion of Growth", "1d4 horas: el efecto de Enlarge"], ["Antitoxin", "1 hora: advantage en saves contra poison"]
+];
+function invDe(c) {
+  if (!c.inv) {
+    c.inv = { m: { pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 }, it: [] };
+    if (c.repo === "dieter") {   /* una sola vez: pasa lo anotado en la hoja de Dieter */
+      const I = c.inv, mk = (n, q, k, o) => I.it.push(Object.assign({ id: uid(), n, q, k, note: "" }, o));
+      I.m.gp = 100;
+      [["Potion 1d6", "Healing potion (1d6)", [1, 6, 0]], ["Potion 2d4", "Healing potion (2d4)", [2, 4, 0]]].forEach(p => {
+        const i = c.res.findIndex(x => x.n === p[0]); if (i >= 0) { mk(p[1], c.res[i].cur, "p", { note: "Cura " + p[2][0] + "d" + p[2][1] + " HP", hl: p[2] }); c.res.splice(i, 1); }
+      });
+      mk("Gauntlet of Lightning", 1, "m", { r: "Uncommon", a: 1, note: "Ver Hoja: recarga y críticos en Recursos" });
+      mk("Arendal insignia", 1, "g"); mk("150 GP from Ront", 1, "g");
+    }
+    save();
+  }
+  return c.inv;
+}
+const tirar = (n, s, b) => { let t = b || 0; for (let i = 0; i < n; i++) t += 1 + Math.floor(Math.random() * s); return t; };
+const fmt = n => (Math.round(n * 100) / 100).toLocaleString("es-AR");
+function invHoja(c) {
+  const I = invDe(c), m = COINS.filter(k => I.m[k[0]]).map(k => I.m[k[0]] + " " + k[1]).join(" · ");
+  return I.it.filter(x => x.q > 0).map(x => "<li>" + esc(x.n) + (x.k === "m" ? "" : x.q > 1 || x.k === "p" ? " ×" + x.q : "") + (x.a ? "<small>attuned</small>" : "") + "</li>").join("") + (m ? "<li><b>" + m + "</b></li>" : "");
+}
+function ivFila(x) {
+  const ctl = '<div class="cnt"><button class="sm" data-iq="' + x.id + ':-1" aria-label="Restar">−</button><b>' + x.q + '</b><button class="sm" data-iq="' + x.id + ':1" aria-label="Sumar">+</button></div>';
+  return '<div class="iv' + (x.q ? "" : " z") + '"><div class="n"><button class="nm" data-iedit="' + x.id + '">' + esc(x.n) + "</button>" + (x.note ? "<small>" + esc(x.note) + "</small>" : "") +
+    (x.k === "p" ? '<button class="use" data-drink="' + x.id + '"' + (x.q ? "" : " disabled") + ">" + (x.hl ? "Beber" : "Usar") + "</button>" : "") + "</div>" + ctl + "</div>";
+}
+function inventario(c) {
+  const I = invDe(c), tot = COINS.reduce((a, k) => a + (I.m[k[0]] || 0) * k[3], 0), att = I.it.filter(x => x.k === "m" && x.a).length;
+  const dinero = COINS.map(k => '<div class="coin"><div><b class="cl">' + k[1] + "</b><small>" + k[2] + "</small></div>" +
+    [-10, -1].map(n => '<button class="sm" data-coin="' + k[0] + ":" + n + '">−' + Math.abs(n) + "</button>").join("") + '<button class="cv" data-cedit="' + k[0] + '" aria-label="Editar ' + k[1] + '">' + (I.m[k[0]] || 0) + "</button>" +
+    [1, 10].map(n => '<button class="sm" data-coin="' + k[0] + ":" + n + '">+' + n + "</button>").join("") + "</div>").join("");
+  const by = k => I.it.filter(x => x.k === k);
+  const mag = by("m").map(x => '<div class="box mg"><h4><button class="nm" data-iedit="' + x.id + '">' + esc(x.n) + '</button></h4><p class="sub">' + esc(x.r || "Magic item") + (x.a ? " · attuned" : "") + "</p>" + (x.note ? "<p>" + esc(x.note) + "</p>" : "") +
+    '<div class="mgr"><button class="use' + (x.a ? " on" : "") + '" data-iatt="' + x.id + '">' + (x.a ? "Attuned ✓" : "Attune") + "</button>" +
+    (x.ch ? '<div class="pips">' + Array.from({ length: x.ch[1] }, (_, i) => '<button class="pip' + (i < x.ch[0] ? " on" : "") + '" data-ich="' + x.id + ":" + i + '" aria-label="Carga ' + (i + 1) + '"></button>').join("") + "</div>" : "") + "</div></div>").join("");
+  $("#cuerpo").innerHTML = '<div class="cmb inv">' +
+    '<section class="col fr"><p class="lbl">Money</p>' + dinero + '<p class="mini">Total: <b>' + fmt(tot) + " GP</b></p>" +
+    '<p class="lbl" style="margin-top:14px">Gear</p>' + (by("g").map(ivFila).join("") || '<p class="hint">Sin equipo.</p>') + '<button class="lnk" data-iadd="g">+ Gear</button></section>' +
+    '<section class="col fr"><p class="lbl">Potions</p>' + (by("p").map(ivFila).join("") || '<p class="hint">Sin pociones.</p>') + '<button class="lnk" data-iadd="p">+ Potion</button></section>' +
+    '<section class="col fr"><p class="lbl">Magic items <span class="x">Attuned ' + att + " / 3</span></p>" + (mag || '<p class="hint">Sin objetos mágicos.</p>') + '<button class="lnk" data-iadd="m">+ Magic item</button></section></div>';
+}
+function invClick(c, t) {
+  const d = t.dataset, I = invDe(c), it = id => I.it.find(x => x.id === id);
+  if (d.coin) { const [k, n] = d.coin.split(":"); return cambiar(c, () => { I.m[k] = Math.max(0, (I.m[k] || 0) + +n); }); }
+  if (d.cedit) return coinDlg(c, d.cedit);
+  if (d.iq) { const [id, n] = d.iq.split(":"), x = it(id); if (x) cambiar(c, () => { x.q = Math.max(0, x.q + +n); }); return; }
+  if (d.drink) return beber(c, d.drink);
+  if (d.iatt) { const x = it(d.iatt); if (!x) return; if (!x.a && I.it.filter(y => y.k === "m" && y.a).length >= 3) return toast("Solo podés estar attuned a 3 objetos mágicos: soltá uno primero.", 3200); return cambiar(c, () => { x.a = x.a ? 0 : 1; }); }
+  if (d.ich) { const [id, i] = d.ich.split(":"), x = it(id); if (x && x.ch) cambiar(c, () => { x.ch[0] = Math.max(0, Math.min(x.ch[1], x.ch[0] + (+i < x.ch[0] ? -1 : 1))); }); return; }
+  if (d.iadd) return itemDlg(c, null, d.iadd);
+  if (d.iedit) return itemDlg(c, d.iedit);
+}
+function beber(c, id) {
+  const x = invDe(c).it.find(y => y.id === id); if (!x || x.q < 1) return;
+  let msg = "Usaste " + x.n + ".";
+  if (x.hl && c.hp.max != null) { const r = tirar(x.hl[0], x.hl[1], x.hl[2]), antes = c.hp.cur; cambiar(c, () => { x.q--; c.hp.cur = Math.min(c.hp.max, c.hp.cur + r); }); return toast(x.n + ": " + x.hl[0] + "d" + x.hl[1] + (x.hl[2] ? " + " + x.hl[2] : "") + " = " + r + " · +" + (c.hp.cur - antes) + " HP (" + c.hp.cur + "/" + c.hp.max + ")", 3600); }
+  cambiar(c, () => { x.q--; }); toast(msg + (x.note ? " " + x.note + "." : ""), 3200);
+}
+function coinDlg(c, k) {
+  const I = invDe(c), nm = COINS.find(z => z[0] === k)[1];
+  dialogo("<h2>" + nm + '</h2><label class="fld">Cantidad exacta<input name="v" type="number" inputmode="numeric" min="0" value="' + (I.m[k] || 0) + '"></label><div class="btns"><button type="button" data-x="cancel">Cancelar</button><button class="pri">Guardar</button></div>',
+    f => { const v = parseInt(f.v.value, 10); if (isNaN(v) || v < 0) { toast("Poné un número."); return false; } cambiar(c, () => { I.m[k] = v; }); });
+}
+function itemDlg(c, id, kind) {
+  const I = invDe(c), it = id ? I.it.find(x => x.id === id) : null, k = it ? it.k : kind;
+  const tt = { p: "poción", m: "objeto mágico", g: "equipo" }[k];
+  const d = dialogo("<h2>" + (it ? "Editar " : "Nuevo ") + tt + "</h2>" +
+    '<label class="fld">Nombre<input name="n" ' + (k === "p" ? 'list="potl" ' : "") + 'value="' + esc(it ? it.n : "") + '" placeholder="' + (k === "p" ? "Elegí o escribí una poción" : "Nombre") + '" autocomplete="off"></label>' + (k === "p" ? '<datalist id="potl">' + POT.map(p => '<option value="' + p[0] + '">').join("") + "</datalist>" : "") +
+    (k !== "m" ? '<label class="fld">Cantidad<input name="q" type="number" inputmode="numeric" min="0" value="' + (it ? it.q : 1) + '"></label>'
+      : '<div class="row2"><label class="fld">Rareza<select name="r">' + RAR.map(r => "<option" + ((it && it.r === r) ? " selected" : "") + ">" + r + "</option>").join("") + '</select></label><label class="fld">Attuned<select name="a"><option value="0">No</option><option value="1"' + (it && it.a ? " selected" : "") + '>Sí</option></select></label></div>' +
+        '<label class="fld">Cargas (0 = no usa)<input name="ch" type="number" inputmode="numeric" min="0" max="20" value="' + (it && it.ch ? it.ch[1] : 0) + '"></label>') +
+    '<label class="fld">Nota<input name="note" value="' + esc(it ? it.note : "") + '" placeholder="Efecto, dónde lo conseguiste…"></label>' +
+    '<div class="btns">' + (it ? '<button type="button" class="del" data-x="del">Borrar</button>' : "") + '<button type="button" data-x="cancel">Cancelar</button><button class="pri">Guardar</button></div>', f => {
+      const n = f.n.value.trim(); if (!n) { toast("Poné un nombre."); return false; }
+      const pre = k === "p" && POT.find(p => p[0].toLowerCase() === n.toLowerCase());
+      let note = f.note.value.trim(); if (!note && pre) note = pre[1];
+      const q = f.q ? Math.max(0, parseInt(f.q.value, 10) || 0) : 1;
+      if (k === "m" && f.a.value === "1" && !(it && it.a) && I.it.filter(y => y.k === "m" && y.a).length >= 3) { toast("Solo podés estar attuned a 3 objetos mágicos.", 3200); return false; }
+      cambiar(c, () => {
+        if (it) { it.n = n; it.q = q; it.note = note; if (pre && pre[2]) it.hl = pre[2]; }
+        else { const e = k !== "m" && I.it.find(y => y.k === k && y.n.toLowerCase() === n.toLowerCase()); if (e) e.q += q; else I.it.push({ id: uid(), n, q, k, note, hl: pre && pre[2] ? pre[2] : undefined }); }
+        const x = it || I.it[I.it.length - 1];
+        if (k === "m" && x) { x.r = f.r.value; x.a = +f.a.value; const m = Math.max(0, Math.min(20, parseInt(f.ch.value, 10) || 0)); x.ch = m ? [Math.min(m, x.ch ? x.ch[0] : m), m] : null; }
+      });
+    });
+  d.addEventListener("click", e => { if (e.target.dataset.x === "del") confirmar("¿Borrás " + it.n + "?", () => { cambiar(c, () => { I.it = I.it.filter(x => x !== it); }); }), d.remove(); });
+}
+
 function cambiar(c, fn) { fn(); save(); render(); }
 function aplicar(c, tipo) {
   const n = parseInt(valor, 10); if (!n) { toast("Poné un número primero."); return false; }
@@ -962,6 +1073,7 @@ function descanso(c, largo) {
 document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-a],.cd"); if (!t) return;
   const { id, tab } = ruta(); const c = id && byId(id); const d = t.dataset;
+  if (c && t.closest(".inv")) return invClick(c, t);
   const dl = t.closest(".dlg"); if (dl && (d.cast || d.prep || d.gocodex)) dl.remove();
   if (d.cf && c) { cf = d.cf; return render(); }
   if (d.gocodex && c) { sp.sel = d.gocodex; sp.keep = 1; return ir("#/p/" + id + "/spells"); }
