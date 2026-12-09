@@ -30,3 +30,8 @@ Los easter eggs de las hojas de combate están en el doc del proyecto (`EASTER_E
 ## Tomo v1.11 · Snicker-snack
 - **Cómo se activa:** en la pestaña Catalog, agregá al Inventory un **Vorpal Sword**, un **Deck of Many Things** o un **Ring of Three Wishes**. El aviso trae una frase extra.
 - **Cómo se apaga:** borrar la línea `const egg = …` en `catAgregar` (index.html) y dejar el toast sin `egg`.
+
+## Tomo v1.13 · Todavía no te toca
+- **Qué hace:** al tocar "Nat 20" en el panel de death saves, el aviso al levantarte con 1 HP cambia: Dieter recibe "Remember. Punish. Repeat." y los demás "Todavía no te toca."
+- **Cómo se activa:** llegar a 0 HP y tocar "Nat 20" en Combate.
+- **Cómo se apaga:** en `dsAccion` (mesa/index.html), línea con el comentario 🥚, dejar solo el texto "20 natural: te levantás con 1 HP."
