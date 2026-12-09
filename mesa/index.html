@@ -250,7 +250,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.11.0";
+const VER = "1.12.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -289,6 +289,84 @@ const HOJAS = {
       ["Bonds", "Su mano esquelética es el recordatorio físico de su fracaso y su principal fuente de poder. Lo une a Ront una historia de rivalidad militar y la tragedia compartida de Nevandor. Su compromiso con el grupo es el último hilo que lo ata a la esperanza de Hazar."],
       ["Flaws", "Lo persigue la culpa del sobreviviente: valora su propia vida mucho menos que la de los demás. Juzga con desdén helado e inmediato a quienes ponen el oro por encima de la supervivencia. Su sed de venganza suele nublarle la capacidad de ser piadoso con sus enemigos."]],
   },
+  eclipso: {
+    full: "Eclipso", cls: null, race: "Half-Elf", bg: "", align: "", player: "Martín", sub: "Rogue (Thief) · Level 5",
+    init: 4, speed: "30 ft", prof: 3, pp: 16, hd: "d8",
+    abil: [["STR", 6, -2, -2, 0], ["DEX", 18, 4, 6, 1], ["CON", 16, 3, 3, 0], ["INT", 14, 2, 4, 1], ["WIS", 17, 3, 3, 0], ["CHA", 14, 2, 2, 0]],
+    skills: [["Acrobatics", "DEX", 9, 1], ["Animal Handling", "WIS", 3], ["Arcana", "INT", 2], ["Athletics", "STR", 2], ["Deception", "CHA", 5, 1], ["History", "INT", 2],
+      ["Insight", "WIS", 6, 1], ["Intimidation", "CHA", 2], ["Investigation", "INT", 2], ["Medicine", "WIS", 3], ["Nature", "INT", 2], ["Perception", "WIS", 6, 1],
+      ["Performance", "CHA", 2], ["Persuasion", "CHA", 2], ["Religion", "INT", 2], ["Sleight of Hand", "DEX", 7, 1], ["Stealth", "DEX", 9, 1], ["Survival", "WIS", 3]],
+    attacks: [["Rapier", "+6", "1d8 + 4 piercing", "Finesse"], ["Dagger", "+6", "1d4 + 4 piercing", "Finesse, light, thrown"], ["Shortbow", "+4", "1d6 + 4 piercing", "Range"], ["Pick", "+6", "1d6 + 4 piercing", ""], ["Dagger ×2", "+6", "2d4 + 4 piercing", "Dual wielder"]],
+    items: [], feats: [
+      ["Darkvision", "Pasiva", "Ves 60 ft en la oscuridad (no distinguís colores)."],
+      ["Fey Ancestry", "Pasiva", "Advantage en los saves contra Charmed; la magia no te duerme."],
+      ["Sneak Attack", "Una vez por turno", "Con advantage (o un aliado junto al objetivo), <b>+3d6</b> al daño."],
+      ["Cunning Action", "Bonus Action", "Dash, Disengage o Hide."],
+      ["Fast Hands (Thief)", "Bonus Action", "Sleight of Hand, usar thieves' tools para abrir una cerradura o desarmar una trampa, o la acción Use an Object."],
+      ["Uncanny Dodge", "Reaction", "El daño de un ataque que ves se reduce a la mitad."]],
+    langs: "Common, Elvish, Celestial", profs: "Light armor (studded leather) · Simple weapons, hand crossbows, longswords, rapiers, shortswords · Thieves' tools · Dual Wielder · Thieves' Cant", traits: []
+  },
+  nabi: {
+    full: "Nabi Xandeiee", cls: null, race: "Wood Elf", bg: "", align: "", player: "Creito", sub: "Druid (Circle of the Land · Desert) · Level 5",
+    init: 2, speed: "35 ft", prof: 3, pp: 18, hd: "d8",
+    abil: [["STR", 13, 1, 1, 0], ["DEX", 15, 2, 2, 0], ["CON", 15, 2, 2, 0], ["INT", 14, 2, 5, 1], ["WIS", 20, 5, 8, 1], ["CHA", 12, 1, 1, 0]],
+    skills: [["Acrobatics", "DEX", 2], ["Animal Handling", "WIS", 5], ["Arcana", "INT", 5, 1], ["Athletics", "STR", 1], ["Deception", "CHA", 1], ["History", "INT", 2],
+      ["Insight", "WIS", 5], ["Intimidation", "CHA", 1], ["Investigation", "INT", 2], ["Medicine", "WIS", 5], ["Nature", "INT", 2], ["Perception", "WIS", 8, 1],
+      ["Performance", "CHA", 1], ["Persuasion", "CHA", 1], ["Religion", "INT", 5, 1], ["Sleight of Hand", "DEX", 2], ["Stealth", "DEX", 2], ["Survival", "WIS", 5]],
+    attacks: [["Dagger", "+4", "1d8 + 2 piercing", ""], ["Shortsword", "+4", "1d6 + 2 piercing", ""]],
+    items: [["Spells", "Spellcasting ability WIS · Save DC 16 · Attack +8 · 10 prepared + 6 siempre", [
+      "<b>Cantrips:</b> Druidcraft, Guidance, Shillelagh, Produce Flame, Thorn Whip",
+      "<b>1st (4 slots):</b> Cure Wounds, Healing Word, Entangle, Purify Food and Drink, Speak with Animals, Thunderwave, Bless, Faerie Fire, Absorb Elements, Detect Magic",
+      "<b>2nd (3 slots):</b> Blur, Silence, Flame Blade, Misty Step, Spike Growth, Mirror Image, Animal Messenger, Moonbeam",
+      "<b>3rd (2 slots):</b> Create Food and Water, Protection from Energy, Revivify, Plant Growth"]]],
+    feats: [
+      ["Fey Ancestry", "Pasiva", "Advantage en los saves contra Charmed; la magia no te duerme."],
+      ["Trance", "Pasiva", "Meditás 4 horas en vez de dormir 8."],
+      ["Mask of the Wild", "Pasiva", "Podés esconderte aun con poca cobertura natural: follaje, lluvia fuerte, nieve, niebla."],
+      ["Wild Shape", "2 por short rest", "Te volvés bestia de CR 1/2 como máximo, sin flying speed."]],
+    langs: "Common, Elvish, Druidic, Ignan", profs: "Longsword, shortsword, shortbow, longbow", traits: [["Flaws", "Miedo a las alturas.", ""]].map(t => [t[0], t[1]])
+  },
+  narxira: {
+    full: "Narxira Vyrmalkesh", cls: null, race: "Dragonborn", bg: "Hermit", align: "", player: "Maru", sub: "Monk (Way of Shadow) · Level 4",
+    init: 3, speed: "50 ft", prof: 2, pp: 11, hd: "d8",
+    abil: [["STR", 11, 0, 2, 1], ["DEX", 17, 3, 5, 1], ["CON", 12, 1, 1, 0], ["INT", 11, 0, 0, 0], ["WIS", 13, 1, 1, 0], ["CHA", 8, -1, -1, 0]],
+    skills: [["Acrobatics", "DEX", 5, 1], ["Animal Handling", "WIS", 1], ["Arcana", "INT", 0], ["Athletics", "STR", 0], ["Deception", "CHA", -1], ["History", "INT", 0],
+      ["Insight", "WIS", 1], ["Intimidation", "CHA", -1], ["Investigation", "INT", 0], ["Medicine", "WIS", 1], ["Nature", "INT", 0], ["Perception", "WIS", 1],
+      ["Performance", "CHA", -1], ["Persuasion", "CHA", -1], ["Religion", "INT", 0], ["Sleight of Hand", "DEX", 3], ["Stealth", "DEX", 5, 1], ["Survival", "WIS", 1]],
+    attacks: [["Dagger ×2", "+5", "1d4 + 3 piercing", ""], ["Darts ×10", "+3", "1d4 + 3 piercing", "Thrown"], ["Scimitar ×2", "—", "1d6", ""]],
+    items: [], feats: [
+      ["Flurry of Blows", "Bonus Action · 1 ki", "Después de tu acción Attack, hacés dos unarmed strikes (1d4 cada uno)."],
+      ["Patient Defense", "Bonus Action · 1 ki", "Dodge como bonus action en tu turno."],
+      ["Step of the Wind", "Bonus Action · 1 ki", "Disengage o Dash; tu salto se duplica ese turno."],
+      ["Shadow Arts (Way of Shadow)", "2 ki", "Lanzás Darkness, Darkvision, Pass without Trace o Silence sin componentes."],
+      ["Mobile (feat)", "Pasiva", "+10 ft de speed, el Dash no se frena con difficult terrain y la criatura que atacás no te hace opportunity attack ese turno."]],
+    langs: "", profs: "Simple weapons, shortswords", traits: [
+      ["Personality", "He estado aislada tanto tiempo que rara vez hablo: prefiero los gestos y alguna frase suelta.", ""],
+      ["Ideals", "La soledad y la contemplación son caminos hacia el poder místico o mágico.", ""],
+      ["Bonds", "Entré en reclusión para esconderme de quienes todavía podrían estar buscándome. Algún día tendré que enfrentarlos.", ""],
+      ["Flaws", "Abrigo pensamientos oscuros y sedientos de sangre que mi aislamiento y mi meditación no lograron apagar.", ""]].map(t => [t[0], t[1]])
+  },
+  ront: {
+    full: "Ront Ülger", cls: null, race: "Half-Orc", bg: "", align: "", player: "Manu", sub: "Barbarian (Path of the Berserker) · Level 5",
+    init: 0, speed: "30 ft", prof: 3, pp: 12, hd: "d12",
+    abil: [["STR", 16, 3, 6, 1], ["DEX", 11, 0, 0, 0], ["CON", 15, 2, 5, 1], ["INT", 10, 0, 0, 0], ["WIS", 12, 1, 1, 0], ["CHA", 9, -1, -1, 0]],
+    skills: [["Acrobatics", "DEX", 0], ["Animal Handling", "WIS", 3, 1], ["Arcana", "INT", 0], ["Athletics", "STR", 6, 1], ["Deception", "CHA", -1], ["History", "INT", 0],
+      ["Insight", "WIS", 1, 1], ["Intimidation", "CHA", 2, 1], ["Investigation", "INT", 0], ["Medicine", "WIS", 1, 1], ["Nature", "INT", 0], ["Perception", "WIS", 2, 1],
+      ["Performance", "CHA", -1], ["Persuasion", "CHA", -1], ["Religion", "INT", 0], ["Sleight of Hand", "DEX", 0], ["Stealth", "DEX", 0], ["Survival", "WIS", 1, 1]],
+    attacks: [["Greatsword", "+6", "2d6 + 3 slashing", "Heavy, two-handed"], ["Greataxe", "+6", "1d12 + 3 slashing", "Heavy, two-handed"], ["Longsword", "+6", "1d8 + 3 slashing (1d10 a dos manos)", "Versatile"],
+      ["Pick", "+6", "1d6 + 3 piercing", ""], ["Javelin", "+6", "1d6 + 3 piercing", "Thrown 30/120 ft"]],
+    items: [], feats: [
+      ["Darkvision", "Pasiva", "Ves 60 ft en la oscuridad."],
+      ["Relentless Endurance", "1 por long rest", "Si bajás a 0 HP sin morir, quedás en 1 HP."],
+      ["Savage Attacks", "Pasiva", "En un crítico con arma melee tirás un dado de daño extra."],
+      ["Rage", "3 por long rest", "Advantage en los checks y saves de STR, +2 al daño melee con STR y resistencia a bludgeoning, piercing y slashing."],
+      ["Reckless Attack", "Al atacar", "Advantage en tus ataques melee con STR este turno; los ataques contra vos también tienen advantage."],
+      ["Danger Sense", "Pasiva", "Advantage en los DEX saves contra lo que podés ver."],
+      ["Frenzy (Berserker)", "Mientras estás en Rage", "Un ataque melee extra como bonus action en cada turno; al terminar el Rage sumás un nivel de exhaustion."],
+      ["Great Weapon Master (feat)", "Pasiva", "Con un crítico o al matar a una criatura hacés un ataque melee extra como bonus action. Podés tomar −5 al ataque para +10 al daño."],
+      ["Extra Attack", "Pasiva", "Atacás dos veces con la acción Attack."]],
+    langs: "Common, Orc", profs: "Light and medium armor, shields · Simple and martial weapons", traits: []
+  },
 };
 /* Estado inicial que viene de la hoja (HP, AC y recursos como estaban anotados) */
 const rc = (n, cur, max, rest) => ({ id: uid(), n, cur, max, rest });
@@ -298,12 +376,18 @@ const INICIO = {
     rc("Divine Sense", 3, 4, "l"), rc("Hit Dice (d10)", 3, 5, "h"), rc("Gauntlet charged", 1, 1, "n"), rc("Gauntlet: crits it can take", 3, 3, "n"),
     rc("Potion 1d6", 1, 1, "n"), rc("Potion 2d4", 1, 1, "n")] }),
 };
+Object.assign(INICIO, {
+  eclipso: () => ({ hp: { cur: 15, max: 33, tmp: 0 }, ac: 17, insp: true, res: [rc("Hit Dice (d8)", 3, 5, "h")] }),
+  nabi: () => ({ hp: { cur: 33, max: 33, tmp: 0 }, ac: 15, insp: true, res: [rc("1st-level slots", 4, 4, "l"), rc("2nd-level slots", 3, 3, "l"), rc("3rd-level slots", 2, 2, "l"), rc("Wild Shape", 2, 2, "s"), rc("Natural Recovery", 1, 1, "l"), rc("Hit Dice (d8)", 5, 5, "h")] }),
+  narxira: () => ({ hp: { cur: 21, max: 21, tmp: 0 }, ac: 14, insp: true, sub: "Monk · Level 4", res: [rc("Ki", 4, 4, "s"), rc("Hit Dice (d8)", 4, 4, "h")] }),
+  ront: () => ({ hp: { cur: 59, max: 59, tmp: 0 }, ac: 15, res: [rc("Rage", 3, 3, "l"), rc("Relentless Endurance", 1, 1, "l"), rc("Hit Dice (d12)", 5, 5, "h")] })
+});
 function base() {
   return [
     { slug: "dieter", name: "Dieter", sub: "Paladin · Level 5", motto: "Remember. Punish. Repeat.", acc: "#2fc6ff", res: [r("1st-level slots", 4, "l"), r("2nd-level slots", 2, "l"), r("Lay on Hands", 25, "l"), r("Channel Divinity", 1, "s")] },
     { slug: "eclipso", name: "Eclipso", sub: "Rogue · Level 5", motto: "Quiet steps. Sharp ends.", acc: "#b48cff", res: [] },
     { slug: "nabi", name: "Nabi", sub: "Druid · Level 5", motto: "Dry land. Deep roots.", acc: "#f0c66e", res: [r("1st-level slots", 4, "l"), r("2nd-level slots", 3, "l"), r("3rd-level slots", 2, "l"), r("Wild Shape", 2, "s"), r("Natural Recovery", 1, "l")] },
-    { slug: "narxira", name: "Narxira", sub: "Monk · Level 5", motto: "Burn bright. Strike once. Vanish.", acc: "#ff8a2a", res: [r("Ki", 5, "s")] },
+    { slug: "narxira", name: "Narxira", sub: "Monk · Level 4", motto: "Burn bright. Strike once. Vanish.", acc: "#ff8a2a", res: [r("Ki", 4, "s")] },
     { slug: "ront", name: "Ront", sub: "Barbarian · Level 5", motto: "Rage is a promise.", acc: "#4fd13a", res: [r("Rage", 3, "l"), r("Relentless Endurance", 1, "l")] },
   ].map(c => nuevo({ ...c, repo: c.slug, img: "img/" + c.slug + ".webp", ...(INICIO[c.slug] ? INICIO[c.slug]() : {}) }));
 }
@@ -313,7 +397,7 @@ function nuevo(o) {
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false, v: 3 };
+if (!S || !Array.isArray(S.chars)) S = { chars: base(), wake: false, v: 4 };
 if ((S.v || 1) < 2) {   // v1.1: Dieter toma los datos de su hoja (una sola vez)
   S.chars.forEach(c => { if (c.repo === "dieter") Object.assign(c, INICIO.dieter()); });
   S.v = 2;
@@ -323,6 +407,10 @@ if ((S.v || 1) < 3) {   // v1.6: Fogón pasa a inglés; se traducen los nombres 
   const CN = { Cegado: "Blinded", Hechizado: "Charmed", Ensordecido: "Deafened", Asustado: "Frightened", Agarrado: "Grappled", Incapacitado: "Incapacitated", Paralizado: "Paralyzed", Petrificado: "Petrified", Envenenado: "Poisoned", Derribado: "Prone", Apresado: "Restrained", Aturdido: "Stunned", Inconsciente: "Unconscious" };
   S.chars.forEach(c => { (c.res || []).forEach(x => { if (RN[x.n]) x.n = RN[x.n]; }); c.conds = (c.conds || []).map(k => CN[k] || k); });
   S.v = Math.max(S.v || 1, 3);
+}
+if ((S.v || 1) < 4) {   // v1.12: las hojas de Eclipso, Nabi, Narxira y Ront (una sola vez)
+  S.chars.forEach(c => { if (["eclipso", "nabi", "narxira", "ront"].includes(c.repo)) Object.assign(c, INICIO[c.repo](), { conds: c.conds || [] }); });
+  S.v = 4;
 }
 const hojaBase = c => c.repo ? HOJAS[c.repo] : c.sheet;
 const hojaDe = c => { const h = hojaBase(c); return h && h.cls ? vista(c, h) : h; };
@@ -949,9 +1037,21 @@ const POT = [
   ["Potion of Giant Strength", "1 hora: tu STR pasa a 21 (Hill giant)"], ["Potion of Water Breathing", "24 horas: respirás bajo el agua"],
   ["Potion of Gaseous Form", "1 hora: forma gaseosa"], ["Potion of Growth", "1d4 horas: el efecto de Enlarge"], ["Antitoxin", "1 hora: advantage en saves contra poison"]
 ];
+const HL = (n, q, h) => ({ n, q, k: "p", note: "Cura " + h[0] + "d" + h[1] + (h[2] ? " + " + h[2] : "") + " HP", hl: h });
+const INV_SEED = {
+  ront: { m: { gp: 36, sp: 13 }, it: [HL("Healing potion (1d6)", 2, [1, 6, 0]), HL("Healing potion (2d4)", 1, [2, 4, 0]), { n: "Shield +2", q: 1, k: "m", r: "Rare", a: 0 }, { n: "Half plate", q: 1, k: "g" }, { n: "Dientes y garras de leucrota", q: 1, k: "g" }] },
+  eclipso: { m: {}, it: [HL("Healing potion (1d6)", 3, [1, 6, 0]), HL("Healing potion (2d4)", 2, [2, 4, 0]), HL("Healing potion (1d4+2)", 3, [1, 4, 2]), { n: "Bag of Holding", q: 1, k: "m", r: "Uncommon", a: 0, note: "La mochila sin fin" },
+    { n: "Arrows", q: 20, k: "g" }, { n: "Thieves' tools", q: 1, k: "g" }, { n: "Libro religioso", q: 1, k: "g" }] },
+  nabi: { m: { gp: 30 }, it: [HL("Healing potion (1d6)", 1, [1, 6, 0]), HL("Healing potion (2d4+2)", 1, [2, 4, 2]), { n: "Semillas de transportación", q: 9, k: "g" }, { n: "Shortsword", q: 1, k: "g" }, { n: "Dagger", q: 1, k: "g" },
+    { n: "Leather armor", q: 1, k: "g" }, { n: "Explorer's pack", q: 1, k: "g" }, { n: "Druidic focus", q: 1, k: "g" }] },
+  narxira: { m: { gp: 30 }, it: [HL("Healing potion (1d6)", 1, [1, 6, 0]), HL("Healing potion (1d4+2)", 3, [1, 4, 2]), { n: "150 GP en la bag of holding", q: 1, k: "g" }, { n: "Llave: 3er piso, depto 6", q: 1, k: "g" },
+    { n: "Fotos creepys", q: 1, k: "g" }, { n: "Ropa de culto", q: 1, k: "g" }, { n: "Mapa", q: 1, k: "g" }] }
+};
 function invDe(c) {
   if (!c.inv) {
     c.inv = { m: { pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 }, it: [] };
+    const SEM = INV_SEED[c.repo];
+    if (SEM) { const I = c.inv; Object.assign(I.m, SEM.m || {}); SEM.it.forEach(x => I.it.push(Object.assign({ id: uid(), note: "" }, x))); }
     if (c.repo === "dieter") {   /* una sola vez: pasa lo anotado en la hoja de Dieter */
       const I = c.inv, mk = (n, q, k, o) => I.it.push(Object.assign({ id: uid(), n, q, k, note: "" }, o));
       I.m.gp = 100;
