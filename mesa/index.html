@@ -249,7 +249,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .cdb{flex:1;min-height:0;overflow:auto;padding:4px 14px 14px}
 .cdw .cfr{margin:8px 0 0}.cdw .cfr .seg{flex:none;max-width:100%;overflow-x:auto}
 .stp{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 10px}.stp b{min-width:70px;text-align:center;font:400 30px var(--disp);color:var(--gold2)}.stp .sm{min-width:56px;height:52px;border:1px solid var(--ln2);font:600 26px var(--body);color:var(--gold2)}
-.dch{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.dch button{min-width:56px;height:46px;padding:0 12px;border:1px solid var(--ln);color:var(--mut);font:600 15px var(--disp)}.dch button.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}
+.lud form .btns{position:sticky;bottom:-20px;margin:10px -22px -20px;padding:10px 22px;background:var(--pnl,#16120e);border-top:1px solid var(--ln);justify-content:stretch}.lud form .btns button{flex:1 1 auto;min-height:46px}.ib.off{opacity:.35}.und{font:400 26px/1 var(--body)}.ft.nx{background:rgba(201,164,92,.08)}.lud .dch button{min-width:48px}.dch{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}.dch button{min-width:56px;height:46px;padding:0 12px;border:1px solid var(--ln);color:var(--mut);font:600 15px var(--disp)}.dch button.on{color:var(--gold2);background:rgba(201,164,92,.16);border-color:var(--ln2)}
 .pv{margin:2px 0 10px;text-align:center;font:400 30px var(--disp);color:#f6edda;letter-spacing:.06em}
 .tgt{display:grid;gap:8px;margin:6px 0 10px}.tgt button{min-height:58px;padding:6px 14px;text-align:left;border:1px solid var(--ln2);background:var(--pnl2);font:600 19px var(--body);color:#f3ead8}.tgt button small{display:block;font:italic 14px var(--body);color:var(--mut);font-weight:400}.tgt button:active{background:rgba(201,164,92,.2)}
 .dlg .pad{margin:6px 0 10px}.dlg .lbl{margin:6px 0 4px}
@@ -271,7 +271,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.13.0";
+const VER = "1.14.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -281,7 +281,7 @@ function uid() { return Math.random().toString(36).slice(2, 9); }
 /* Hojas de personaje (fuente: hoja física de cada jugador) */
 const HOJAS = {
   dieter: {
-    full: "Dieter Ulgër", cls: "Paladin", subclass: "Oath of Vengeance", lvl: 5, race: "Human", bg: "Soldier", align: "True Neutral", player: "Tom",
+    full: "Dieter Ulgër", kl: "Paladin", cls: "Paladin", subclass: "Oath of Vengeance", lvl: 5, race: "Human", bg: "Soldier", align: "True Neutral", player: "Tom",
     init: -2, speed: "30 ft", prof: 3, pp: 10, hd: "d10",
     abil: [["STR", 18, 4, 4, 0], ["DEX", 6, -2, -2, 0], ["CON", 16, 3, 3, 0], ["INT", 12, 1, 1, 0], ["WIS", 11, 0, 3, 1], ["CHA", 16, 3, 6, 1]],
     skills: [["Acrobatics", "DEX", -2], ["Animal Handling", "WIS", 0], ["Arcana", "INT", 1], ["Athletics", "STR", 4], ["Deception", "CHA", 3], ["History", "INT", 1],
@@ -311,7 +311,7 @@ const HOJAS = {
       ["Flaws", "Lo persigue la culpa del sobreviviente: valora su propia vida mucho menos que la de los demás. Juzga con desdén helado e inmediato a quienes ponen el oro por encima de la supervivencia. Su sed de venganza suele nublarle la capacidad de ser piadoso con sus enemigos."]],
   },
   eclipso: {
-    full: "Eclipso", cls: null, race: "Half-Elf", bg: "", align: "", player: "Martín", sub: "Rogue (Thief) · Level 5",
+    full: "Eclipso", kl: "Rogue", lvl: 5, cls: null, race: "Half-Elf", bg: "", align: "", player: "Martín", sub: "Rogue (Thief) · Level 5",
     init: 4, speed: "30 ft", prof: 3, pp: 16, hd: "d8",
     abil: [["STR", 6, -2, -2, 0], ["DEX", 18, 4, 6, 1], ["CON", 16, 3, 3, 0], ["INT", 14, 2, 4, 1], ["WIS", 17, 3, 3, 0], ["CHA", 14, 2, 2, 0]],
     skills: [["Acrobatics", "DEX", 9, 1], ["Animal Handling", "WIS", 3], ["Arcana", "INT", 2], ["Athletics", "STR", 2], ["Deception", "CHA", 5, 1], ["History", "INT", 2],
@@ -328,7 +328,7 @@ const HOJAS = {
     langs: "Common, Elvish, Celestial", profs: "Light armor (studded leather) · Simple weapons, hand crossbows, longswords, rapiers, shortswords · Thieves' tools · Dual Wielder · Thieves' Cant", traits: []
   },
   nabi: {
-    full: "Nabi Xandeiee", cls: null, race: "Wood Elf", bg: "", align: "", player: "Creito", sub: "Druid (Circle of the Land · Desert) · Level 5",
+    full: "Nabi Xandeiee", kl: "Druid", lvl: 5, cls: null, race: "Wood Elf", bg: "", align: "", player: "Creito", sub: "Druid (Circle of the Land · Desert) · Level 5",
     init: 2, speed: "35 ft", prof: 3, pp: 18, hd: "d8",
     abil: [["STR", 13, 1, 1, 0], ["DEX", 15, 2, 2, 0], ["CON", 15, 2, 2, 0], ["INT", 14, 2, 5, 1], ["WIS", 20, 5, 8, 1], ["CHA", 12, 1, 1, 0]],
     skills: [["Acrobatics", "DEX", 2], ["Animal Handling", "WIS", 5], ["Arcana", "INT", 5, 1], ["Athletics", "STR", 1], ["Deception", "CHA", 1], ["History", "INT", 2],
@@ -348,7 +348,7 @@ const HOJAS = {
     langs: "Common, Elvish, Druidic, Ignan", profs: "Longsword, shortsword, shortbow, longbow", traits: [["Flaws", "Miedo a las alturas.", ""]].map(t => [t[0], t[1]])
   },
   narxira: {
-    full: "Narxira Vyrmalkesh", cls: null, race: "Dragonborn", bg: "Hermit", align: "", player: "Maru", sub: "Monk (Way of Shadow) · Level 4",
+    full: "Narxira Vyrmalkesh", kl: "Monk", lvl: 4, cls: null, race: "Dragonborn", bg: "Hermit", align: "", player: "Maru", sub: "Monk (Way of Shadow) · Level 4",
     init: 3, speed: "50 ft", prof: 2, pp: 11, hd: "d8",
     abil: [["STR", 11, 0, 2, 1], ["DEX", 17, 3, 5, 1], ["CON", 12, 1, 1, 0], ["INT", 11, 0, 0, 0], ["WIS", 13, 1, 1, 0], ["CHA", 8, -1, -1, 0]],
     skills: [["Acrobatics", "DEX", 5, 1], ["Animal Handling", "WIS", 1], ["Arcana", "INT", 0], ["Athletics", "STR", 0], ["Deception", "CHA", -1], ["History", "INT", 0],
@@ -368,7 +368,7 @@ const HOJAS = {
       ["Flaws", "Abrigo pensamientos oscuros y sedientos de sangre que mi aislamiento y mi meditación no lograron apagar.", ""]].map(t => [t[0], t[1]])
   },
   ront: {
-    full: "Ront Ülger", cls: null, race: "Half-Orc", bg: "", align: "", player: "Manu", sub: "Barbarian (Path of the Berserker) · Level 5",
+    full: "Ront Ülger", kl: "Barbarian", lvl: 5, cls: null, race: "Half-Orc", bg: "", align: "", player: "Manu", sub: "Barbarian (Path of the Berserker) · Level 5",
     init: 0, speed: "30 ft", prof: 3, pp: 12, hd: "d12",
     abil: [["STR", 16, 3, 6, 1], ["DEX", 11, 0, 0, 0], ["CON", 15, 2, 5, 1], ["INT", 10, 0, 0, 0], ["WIS", 12, 1, 1, 0], ["CHA", 9, -1, -1, 0]],
     skills: [["Acrobatics", "DEX", 0], ["Animal Handling", "WIS", 3], ["Arcana", "INT", 0], ["Athletics", "STR", 6, 1], ["Deception", "CHA", -1], ["History", "INT", 0],
@@ -434,7 +434,7 @@ if ((S.v || 1) < 4) {   // v1.12: las hojas de Eclipso, Nabi, Narxira y Ront (un
   S.v = 4;
 }
 const hojaBase = c => c.repo ? HOJAS[c.repo] : c.sheet;
-const hojaDe = c => { const h = hojaBase(c); return h && h.cls ? vista(c, h) : h; };
+const hojaDe = c => { const h = hojaBase(c); return h && (h.cls || h.kl) ? vista(c, h) : h; };
 let tSave;
 function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No pude guardar: sin espacio."); } }, 150); }
 const $ = s => document.querySelector(s);
@@ -574,7 +574,7 @@ function render() {
 }
 function barra(izq, der) { return '<header class="top">' + izq + der + "</header>"; }
 function botonesDer(c) {
-  return '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Mantener la pantalla prendida">' + I.sun + "</button>" +
+  return (c ? '<button class="ib' + (hayUndo(c) ? "" : " off") + '" data-a="undo" aria-label="Deshacer (Ctrl+Z)"><span class="und">↶</span></button>' : "") + '<button class="ib' + (S.wake ? " on" : "") + '" data-a="wake" aria-label="Mantener la pantalla prendida">' + I.sun + "</button>" +
     (c ? '<button class="ib" data-a="editar" aria-label="Editar personaje">' + I.pen + "</button>" : '<button class="ib" data-a="menu" aria-label="Más opciones">' + I.dots + "</button>");
 }
 function roster() {
@@ -591,7 +591,7 @@ function roster() {
   const hr = new Date().getHours();   /* 🥚 ver docs/EASTER_EGGS.md */
   if (!roster.ya && (hr >= 20 || hr < 5)) { roster.ya = 1; const a = $("#app"); a.classList.add("fuego"); setTimeout(() => a.classList.remove("fuego"), 7000); }
 }
-function claseTxt(c) { const h = hojaBase(c); let t = (h && h.sub) || c.sub || ""; if (h && h.cls && c.lvl) t = t.replace(/Level \d+/, "Level " + c.lvl); return t; }
+function claseTxt(c) { const h = hojaBase(c); let t = (h && h.sub) || c.sub || ""; if (h && h.kl && c.lvl) t = t.replace(/Level \d+/, "Level " + c.lvl); return t; }
 function ficha(c, tab) {
   const h = hojaDe(c);
   if (!["combate", "hoja", "cards", "inv", "dossier"].includes(tab)) tab = "combate"; if (tab === "hoja" && !h) tab = "combate"; if (tab === "cards" && !spZ(c)) tab = "combate";
@@ -683,7 +683,7 @@ function hoja(c, h) {
   const nivel = n => ["", "1st level", "2nd level", "3rd level", "4th level", "5th level"][n] || n + "th level";
   const sp = h.spell;
   $("#cuerpo").innerHTML = '<div class="hj">' +
-    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + (h.cls ? '<button class="x lv-up" data-a="levelup">Subir de nivel</button>' : "") + esc([claseTxt(c), h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Jugador: " + esc(h.player) : "") + "</p>" +
+    '<section class="col fr"><p class="idn"><b>' + esc(h.full || c.name) + "</b>" + (h.kl ? '<button class="x lv-up" data-a="levelup">Subir de nivel</button>' : "") + esc([claseTxt(c), h.race, h.bg, h.align].filter(Boolean).join(" · ")) + (h.player ? " · Jugador: " + esc(h.player) : "") + "</p>" +
     '<div class="abil">' + h.abil.map(a => "<div><small>" + a[0] + "</small><b>" + sg(a[2]) + "</b><span>" + a[1] + '</span><em title="Saving throw">' + dot(a[4]) + "save " + sg(a[3]) + "</em></div>").join("") + "</div>" +
     '<p class="lbl">Skills</p><ul class="skl">' + h.skills.map(k => "<li" + (k[3] ? ' class="pf"' : "") + ">" + dot(k[3]) + "<b>" + sg(k[2]) + "</b>" + esc(k[0]) + "<small>" + k[1] + "</small></li>").join("") + "</ul>" +
     '<p class="mini">Proficiency ' + sg(h.prof) + " · Passive Perception " + h.pp + " · Hit Dice " + esc(h.hd) + "</p></section>" +
@@ -759,14 +759,13 @@ function maxSlot(z) { return Math.max.apply(null, z.slots.map(s => s[0])); }
 function prepToggle(c, name) {
   const z = spZ(c); if (!z) return; const p = prepDe(c), i = p.findIndex(x => x[0] === name);
   if (oathSet(c).has(name)) return toast("Oath spell: siempre prepared, no cuenta en tus " + z.prep + ".");
-  if (i >= 0) p.splice(i, 1);
-  else {
+  if (i >= 0) { cambiar(c, () => { p.splice(i, 1); }, "preparar " + name); return; }
+  {
     const x = SPELLS.find(s => s.n === name); if (!x) return;
     if (x.l > maxSlot(z)) return toast("Todavía no tenés slots de nivel " + x.l + ".");
     if (p.length >= z.prep) return toast("Podés preparar " + z.prep + " spells: sacá uno primero.", 3200);
-    p.push([name, x.l]);
+    cambiar(c, () => { p.push([name, x.l]); }, "preparar " + name);
   }
-  save(); render();
 }
 function misConjuros(c) { const h = hojaDe(c), z = h && h.spell; return z ? [].concat(z.oath.map(x => x[0]), prepDe(c).map(x => x[0])) : []; }
 function spInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
@@ -931,7 +930,7 @@ function resumenDlg(c, x) {
     '<div class="btns"><button type="button" data-x="cancel">Cerrar</button><button type="button" data-full="1">Texto completo</button>' +
     (st === "prep" ? '<button type="button" data-prep="' + esc(x.n) + '">Sacar de prepared</button>' : "") + (st === "av" ? '<button type="button" class="pri" data-prep="' + esc(x.n) + '">Preparar</button>' : "") +
     (st && st !== "av" ? '<button type="button" class="pri" data-cast="' + esc(x.n) + '">Cast</button>' : "") + "</div>", () => {});
-  d.classList.add("rsd");
+  d
   d.querySelector("[data-full]").addEventListener("click", ev => {
     const s = d.querySelector(".spx"), t = d.querySelector(".det"); s.hidden = !s.hidden; t.hidden = !s.hidden; ev.target.textContent = s.hidden ? "Texto completo" : "Resumen";
   });
@@ -966,8 +965,152 @@ const PAL_LV = {
 };
 const modDe = n => Math.floor((n - 10) / 2);
 const profDe = l => 2 + Math.floor((l - 1) / 4);
+/* ============ Clases (PHB 2014): lo que se gana nivel a nivel. Los dados son siempre físicos: la app nunca tira. ============ */
+const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
+const FULL = [[2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1, 1], [4, 3, 3, 3, 3, 1, 1, 1, 1], [4, 3, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 3, 2, 2, 1, 1]];
+const ASI = ["Ability Score Improvement", "+2 a un ability score o +1 a dos (máximo 20), o un feat.", "PHB 15"];
+const MA_DIE = n => n >= 17 ? "1d10" : n >= 11 ? "1d8" : n >= 5 ? "1d6" : "1d4";
+const UM = n => n >= 18 ? 30 : n >= 14 ? 25 : n >= 10 ? 20 : n >= 6 ? 15 : n >= 2 ? 10 : 0;
+const RAGE_N = n => n >= 20 ? 99 : n >= 17 ? 6 : n >= 12 ? 5 : n >= 6 ? 4 : n >= 3 ? 3 : 2;
+const RAGE_D = n => n >= 16 ? 4 : n >= 9 ? 3 : 2;
+const BRUTAL = n => n >= 17 ? 3 : n >= 13 ? 2 : n >= 9 ? 1 : 0;
+const WS_CR = n => n >= 8 ? "1 (con flying speed)" : n >= 4 ? "1/2 (sin flying speed)" : "1/4 (sin flying ni swimming speed)";
+const chg = (t, a, b) => a !== b ? "<b>" + t + ":</b> " + a + " → " + b : null;
+const CLASES = {
+  Paladin: { n: "Paladin", hd: 12 - 2, asi: [4, 8, 12, 16, 19], lv: PAL_LV, pg: "PHB 82",
+    rec: (nx, M) => PAL_SLOTS[nx].map((n, i) => [ORD[i] + "-level slots", n, "l"]).concat([["Lay on Hands", 5 * nx, "l"], ["Divine Sense", 1 + M("CHA"), "l"]], nx >= 14 ? [["Cleansing Touch", Math.max(1, M("CHA")), "l"]] : [], nx >= 20 ? [["Avenging Angel", 1, "l"]] : []),
+    ext: (nx, lvl, M) => {
+      const a = PAL_SLOTS[lvl], b = PAL_SLOTS[nx], t = [];
+      b.forEach((n, i) => { const x = chg(ORD[i] + "-level slots", a[i] || 0, n); if (x) t.push(x); });
+      t.push("<b>Prepared spells:</b> modificador de CHA + mitad de tu nivel de Paladin (para abajo) = " + Math.max(1, M("CHA") + Math.floor(nx / 2)) + ". Cambialos en la pestaña Spells.");
+      t.push("<b>Lay on Hands:</b> el pool pasa a " + 5 * nx + " HP.");
+      return t;
+    } },
+  Barbarian: { n: "Barbarian", hd: 12, asi: [4, 8, 12, 16, 19], pg: "PHB 46", atk: "STR",
+    lv: {
+      6: [["Mindless Rage (Berserker)", "Mientras estás en Rage no podés quedar Charmed ni Frightened; si ya lo estás al entrar en Rage, el efecto se suspende mientras dure.", "PHB 49"]],
+      7: [["Feral Instinct", "Advantage en las Initiative rolls. Si te sorprenden, igual actuás en tu primer turno si entrás en Rage antes de hacer otra cosa.", "PHB 49"]],
+      8: [ASI],
+      9: [["Brutal Critical (1 die)", "En un crítico con un ataque melee tirás un dado de daño extra del arma.", "PHB 49"], ["Rage damage +3", "Tu Rage suma +3 al daño melee con STR.", "PHB 47"]],
+      10: [["Intimidating Presence (Berserker)", "Action: una criatura a 30 ft que te vea u oiga hace un WIS save (DC 8 + proficiency + CHA) o queda Frightened hasta el final de tu próximo turno. Se renueva con otra action; no se repite sobre la misma criatura hasta un long rest.", "PHB 49"]],
+      11: [["Relentless Rage", "Si bajás a 0 HP en Rage, hacés un CON save (DC 10): si pasás, quedás en 1 HP. La DC sube 5 cada vez hasta que descansás.", "PHB 49"]],
+      12: [ASI],
+      13: [["Brutal Critical (2 dice)", "Dos dados extra de daño en los críticos melee.", "PHB 49"]],
+      14: [["Retaliation (Berserker)", "Reaction: cuando una criatura a 5 ft te hace daño, hacés un ataque melee contra ella.", "PHB 49"]],
+      15: [["Persistent Rage", "Tu Rage solo termina si caés inconsciente o si decidís terminarla: ya no se corta por no atacar ni recibir daño.", "PHB 49"]],
+      16: [ASI, ["Rage damage +4", "Tu Rage suma +4 al daño melee con STR.", "PHB 47"]],
+      17: [["Brutal Critical (3 dice)", "Tres dados extra de daño en los críticos melee.", "PHB 49"], ["Rage: 6 usos", "Ahora tenés 6 Rages por long rest.", "PHB 47"]],
+      18: [["Indomitable Might", "Si el total de un STR check es menor que tu STR score, usás tu STR score.", "PHB 49"]],
+      19: [ASI],
+      20: [["Primal Champion", "Tu STR y tu CON suben 4 (máximo 24). Rage sin límite de usos.", "PHB 49"]]
+    },
+    rec: nx => [["Rage", RAGE_N(nx), "l"]],
+    ext: (nx, lvl) => [chg("Rage, usos por long rest", RAGE_N(lvl) === 99 ? "sin límite" : RAGE_N(lvl), RAGE_N(nx) === 99 ? "sin límite" : RAGE_N(nx)), chg("Rage, daño melee", "+" + RAGE_D(lvl), "+" + RAGE_D(nx)), chg("Brutal Critical, dados extra", BRUTAL(lvl), BRUTAL(nx))].filter(Boolean) },
+  Rogue: { n: "Rogue", hd: 8, asi: [4, 8, 10, 12, 16, 19], pg: "PHB 94", atk: "DEX", saves: { 15: ["WIS"] },
+    lv: {
+      6: [["Expertise (2 más)", "Elegí otras dos skills (o thieves' tools) en las que ya tengas proficiency: tu proficiency bonus se duplica en ellas.", "PHB 96"]],
+      7: [["Evasion", "Con un DEX save que haría la mitad del daño si lo pasás: no recibís nada si pasás y la mitad si fallás.", "PHB 96"]],
+      8: [ASI],
+      9: [["Supreme Sneak (Thief)", "Advantage en los Stealth checks si te movés a no más de la mitad de tu speed ese turno.", "PHB 97"]],
+      10: [ASI],
+      11: [["Reliable Talent", "En un ability check con una skill o herramienta en la que tenés proficiency, un d20 de 9 o menos cuenta como 10.", "PHB 96"]],
+      12: [ASI],
+      13: [["Use Magic Device (Thief)", "Ignorás los requisitos de clase, raza y nivel para usar magic items.", "PHB 97"]],
+      14: [["Blindsense", "Si podés oír, sabés dónde hay criaturas escondidas o invisibles a 10 ft de vos.", "PHB 96"]],
+      15: [["Slippery Mind", "Proficiency en los WIS saves.", "PHB 96"]],
+      16: [ASI],
+      17: [["Thief's Reflexes (Thief)", "Tenés dos turnos en la primera ronda de cualquier combate: en tu initiative y en tu initiative −10 (no si estás sorprendido).", "PHB 97"]],
+      18: [["Elusive", "Ningún ataque tiene advantage contra vos mientras no estés Incapacitated.", "PHB 96"]],
+      19: [ASI],
+      20: [["Stroke of Luck", "Si un ataque falla, pasa a hit; o un ability check pasa a 20. Una vez por short o long rest.", "PHB 96"]]
+    },
+    rec: () => [],
+    ext: (nx, lvl) => [chg("Sneak Attack", Math.ceil(lvl / 2) + "d6", Math.ceil(nx / 2) + "d6")].filter(Boolean) },
+  Monk: { n: "Monk", hd: 8, asi: [4, 8, 12, 16, 19], pg: "PHB 76", atk: "DEX", saves: { 14: ["STR", "DEX", "CON", "INT", "WIS", "CHA"] },
+    lv: {
+      5: [["Extra Attack", "Atacás dos veces cuando hacés la acción Attack.", "PHB 78"], ["Stunning Strike", "Al pegar un melee con arma, gastás 1 ki: CON save (DC 8 + proficiency + WIS) o queda Stunned hasta el final de tu próximo turno.", "PHB 79"]],
+      6: [["Ki-Empowered Strikes", "Tus unarmed strikes cuentan como mágicos para superar resistencias e inmunidades.", "PHB 79"], ["Shadow Step (Shadow)", "Bonus Action: te teletransportás hasta 60 ft entre dos zonas de dim light u oscuridad; el primer melee attack que hagas después tiene advantage.", "PHB 80"], ["Unarmored Movement +15 ft", "Tu speed suma 15 ft sin armadura ni escudo.", "PHB 78"]],
+      7: [["Evasion", "Con un DEX save que haría la mitad del daño si lo pasás: no recibís nada si pasás y la mitad si fallás.", "PHB 79"], ["Stillness of Mind", "Action: terminás un efecto de Charmed o Frightened sobre vos.", "PHB 79"]],
+      8: [ASI],
+      9: [["Unarmored Movement (mejora)", "Podés correr por superficies verticales y sobre líquidos durante tu turno sin caerte.", "PHB 78"]],
+      10: [["Purity of Body", "Inmune a enfermedades y a veneno (no recibís poison damage ni quedás Poisoned).", "PHB 79"], ["Unarmored Movement +20 ft", "Tu speed suma 20 ft.", "PHB 78"]],
+      11: [["Cloak of Shadows (Shadow)", "Action: si estás en dim light u oscuridad, quedás Invisible hasta que atacás, lanzás un spell o entrás en luz brillante.", "PHB 80"]],
+      12: [ASI],
+      13: [["Tongue of the Sun and Moon", "Entendés todos los idiomas hablados, y cualquier criatura que hable te entiende.", "PHB 79"]],
+      14: [["Diamond Soul", "Proficiency en todos los saving throws. Gastando 1 ki podés repetir un save fallido (te quedás con el nuevo).", "PHB 79"], ["Unarmored Movement +25 ft", "Tu speed suma 25 ft.", "PHB 78"]],
+      15: [["Timeless Body", "No envejecés por magia y no necesitás comer ni beber.", "PHB 79"]],
+      16: [ASI],
+      17: [["Opportunist (Shadow)", "Reaction: cuando una criatura a 5 ft tuyo recibe un ataque de otra criatura que no seas vos, la atacás melee.", "PHB 80"]],
+      18: [["Empty Body", "Action, 4 ki: 1 minuto Invisible con resistencia a todo el daño salvo force. Con 8 ki: Astral Projection sin componentes (solo vos).", "PHB 79"], ["Unarmored Movement +30 ft", "Tu speed suma 30 ft.", "PHB 78"]],
+      19: [ASI],
+      20: [["Perfect Self", "Si tirás initiative y no te queda ki, recuperás 4 puntos de ki.", "PHB 79"]]
+    },
+    rec: nx => [["Ki", nx, "s"]],
+    ext: (nx, lvl) => [chg("Ki points", lvl, nx), chg("Martial Arts, dado", MA_DIE(lvl), MA_DIE(nx)), chg("Unarmored Movement", "+" + UM(lvl) + " ft", "+" + UM(nx) + " ft")].filter(Boolean) },
+  Druid: { n: "Druid", hd: 8, asi: [4, 8, 12, 16, 19], pg: "PHB 64", atk: "DEX",
+    lv: {
+      6: [["Land's Stride (Land)", "Moverte por terreno difícil no mágico no te cuesta movimiento extra, y plantas no mágicas no te hacen daño. Advantage en saves contra plantas mágicas que traban el movimiento.", "PHB 68"]],
+      7: [["Circle Spells (Desert, 4th)", "Blight y Hallucinatory Terrain quedan siempre prepared y no cuentan contra tu límite. Además ganás slots de 4th level.", "PHB 68"]],
+      8: [ASI, ["Wild Shape (mejora)", "Ahora podés tomar formas de bestia con CR 1 como máximo, incluso con flying speed.", "PHB 66"]],
+      9: [["Circle Spells (Desert, 5th)", "Insect Plague y Wall of Stone quedan siempre prepared. Ganás slots de 5th level.", "PHB 68"]],
+      10: [["Nature's Ward (Land)", "Inmune a veneno y enfermedades, y no te pueden dejar Charmed ni Frightened elementales ni fey.", "PHB 68"], ["Cantrip nuevo", "Aprendés un cantrip más de la lista de Druid (4 en total).", "PHB 66"]],
+      11: [["6th-level slots", "Ganás un slot de 6th level y spells de ese nivel para preparar.", "PHB 66"]],
+      12: [ASI],
+      13: [["7th-level slots", "Ganás un slot de 7th level.", "PHB 66"]],
+      14: [["Nature's Sanctuary (Land)", "Las bestias y plantas que quieran atacarte hacen un WIS save (tu spell save DC) o tienen que elegir otro objetivo o pierden el ataque. Se renueva cada vez que te ataquen.", "PHB 68"]],
+      15: [["8th-level slots", "Ganás un slot de 8th level.", "PHB 66"]],
+      16: [ASI],
+      17: [["9th-level slots", "Ganás un slot de 9th level.", "PHB 66"]],
+      18: [["Timeless Body", "Envejecés 1 año cada 10 que pasan.", "PHB 67"], ["Beast Spells", "Podés lanzar spells con componentes verbales y somáticos mientras estás en Wild Shape (los materiales siguen haciendo falta).", "PHB 67"]],
+      19: [ASI],
+      20: [["Archdruid", "Wild Shape sin límite de usos. Ignorás los componentes V y S de tus spells y los M sin costo.", "PHB 67"]]
+    },
+    rec: nx => FULL[nx - 1].map((n, i) => [ORD[i] + "-level slots", n, "l"]),
+    ext: (nx, lvl, M) => {
+      const a = FULL[lvl - 1], b = FULL[nx - 1], t = [];
+      b.forEach((n, i) => { const x = chg(ORD[i] + "-level slots", a[i] || 0, n); if (x) t.push(x); });
+      t.push(chg("Wild Shape, CR máximo", WS_CR(lvl), WS_CR(nx)));
+      t.push("<b>Spells prepared:</b> modificador de WIS + nivel de Druid = " + Math.max(1, M("WIS") + nx) + ". Los circle spells no cuentan.");
+      t.push("<b>Natural Recovery:</b> en un short rest recuperás slots de hasta " + Math.ceil(nx / 2) + " niveles combinados (ninguno de 6th o más).");
+      return t.filter(Boolean);
+    } }
+};
+CLASES.Paladin.hd = 10;
 function lvlDe(c) { const h = hojaBase(c); return c.lvl || h.lvl; }
-function vista(c, h) {
+function vista(c, h) { return h.cls ? vistaP(c, h) : vistaD(c, h); }
+/* Las hojas escritas a mano (Eclipso, Nabi, Narxira, Ront) se actualizan por diferencia: se respeta lo que escribió cada jugador y se suma lo que cambia con el nivel. */
+function vistaD(c, h) {
+  const K = CLASES[h.kl], lvl = lvlDe(c), ex = c.exp || {}; if (lvl === h.lvl && !c.asi && !c.exp) return h;
+  const asi = c.asi || {}, prof = profDe(lvl), dp = prof - h.prof, dm = {}, M = {};
+  const nuevos = []; Object.keys(K.saves || {}).forEach(l => { if (h.lvl < +l && lvl >= +l) K.saves[l].forEach(a => nuevos.push(a)); });
+  const abil = h.abil.map(a => { const sc = a[1] + (asi[a[0]] || 0), m = modDe(sc), nv = !a[4] && nuevos.includes(a[0]); dm[a[0]] = m - a[2]; M[a[0]] = m; return [a[0], sc, m, a[3] + dm[a[0]] + (a[4] ? dp : 0) + (nv ? prof : 0), a[4] || (nv ? 1 : 0)]; });
+  const skills = h.skills.map(k => [k[0], k[1], k[2] + dm[k[1]] + (k[3] ? dp : 0) + (ex[k[0]] ? prof : 0), k[3]]);
+  const per = (skills.find(k => k[0] === "Perception") || [0, 0, 0])[2] - (h.skills.find(k => k[0] === "Perception") || [0, 0, 0])[2];
+  const ab = K.atk, rep = (t, d) => t.replace(/\+ (\d+)/, (m, n) => (+n + d >= 0 ? "+ " : "− ") + Math.abs(+n + d));
+  const attacks = h.attacks.map(a => { const n = parseInt(a[1], 10); return [a[0], isNaN(n) ? a[1] : sg(n + dp + dm[ab]), rep(a[2], dm[ab]), a[3]]; });
+  const nuevas = []; for (let n = h.lvl + 1; n <= lvl; n++) (K.lv[n] || []).forEach(f => { if (!/Ability Score|slots$/.test(f[0])) nuevas.push([f[0], "Level " + n, f[1]]); });
+  const feats = h.feats.map(f => {
+    const g = f.slice();
+    if (h.kl === "Rogue" && g[0] === "Sneak Attack") g[2] = g[2].replace(/\+\d+d6/, "+" + Math.ceil(lvl / 2) + "d6");
+    if (h.kl === "Monk" && g[0] === "Flurry of Blows") g[2] = g[2].replace("1d4", MA_DIE(lvl));
+    if (h.kl === "Barbarian" && g[0] === "Rage") { g[1] = (RAGE_N(lvl) === 99 ? "Sin límite" : RAGE_N(lvl)) + " por long rest"; g[2] = g[2].replace(/\+\d+ al daño/, "+" + RAGE_D(lvl) + " al daño"); }
+    if (h.kl === "Druid" && g[0] === "Wild Shape") g[2] = "Te volvés bestia de CR " + WS_CR(lvl) + " como máximo. Dura hasta " + Math.max(1, Math.floor(lvl / 2)) + " horas.";
+    return g;
+  }).concat(nuevas);
+  let items = h.items;
+  if (h.kl === "Druid") {
+    const sl = FULL[lvl - 1];
+    items = h.items.map(it => [it[0], it[1].replace(/Save DC \d+/, "Save DC " + (8 + prof + M.WIS)).replace(/Attack \+\d+/, "Attack +" + (prof + M.WIS)).replace(/\d+ prepared/, Math.max(1, M.WIS + lvl) + " prepared").replace(/\+ \d+ siempre/, "+ " + 2 * (lvl >= 9 ? 5 : lvl >= 7 ? 4 : lvl >= 5 ? 3 : 2) + " siempre"),
+      it[2].map(l => l.replace(/^<b>(\d)(?:st|nd|rd|th) \((\d+) slots\)/, (m, n) => "<b>" + ORD[n - 1] + " (" + (sl[n - 1] || 0) + (sl[n - 1] === 1 ? " slot)" : " slots)"))).concat(sl.map((n, i) => i >= 3 && !it[2].some(l => l.indexOf("<b>" + ORD[i] + " ") === 0) ? "<b>" + ORD[i] + " (" + n + (n === 1 ? " slot" : " slots") + "):</b> " + (i === 3 && lvl >= 7 ? "Blight, Hallucinatory Terrain (circle) · " : i === 4 && lvl >= 9 ? "Insect Plague, Wall of Stone (circle) · " : "") + "elegí tus spells nuevos" : null).filter(Boolean))]);
+  }
+  let speed = h.speed; if (h.kl === "Monk") speed = h.speed.replace(/\d+/, n => +n + UM(lvl) - UM(h.lvl));
+  return Object.assign({}, h, { prof, init: h.init + dm.DEX, abil, pp: h.pp + per, skills, attacks, feats, items, speed });
+}
+function mapaNiveles(c, K, h, nx) {
+  const lvl = lvlDe(c), filas = []; for (let n = lvl + 1; n <= 20; n++) filas.push('<div class="ft' + (n === nx ? " nx" : "") + '"><b>Nivel ' + n + "</b><p>" + (K.lv[n] || []).map(f => esc(f[0])).join(" · ") + (K.asi.includes(n) && !(K.lv[n] || []).some(f => f[0] === ASI[0]) ? "" : "") + "</p></div>");
+  dialogo("<h2>Mapa de niveles · " + esc(K.n) + '</h2><p class="mini">Lo que viene desde el nivel ' + (lvl + 1) + ". Los slots y los usos de recursos se actualizan solos al subir.</p>" + filas.join("") + '<div class="btns"><button type="button" data-x="cancel">Cerrar</button></div>', () => {}).classList.add("lud");
+}
+function vistaP(c, h) {
   const lvl = lvlDe(c); if (lvl === h.lvl && !c.asi) return h;
   const asi = c.asi || {}, prof = profDe(lvl), M = {};
   const abil = h.abil.map(a => { const sc = a[1] + (asi[a[0]] || 0), m = modDe(sc); M[a[0]] = m; return [a[0], sc, m, m + (a[4] ? prof : 0), a[4]]; });
@@ -981,49 +1124,62 @@ function vista(c, h) {
       oath: z.oath.concat(OATH_LATER.filter(o => lvl >= o[0]).map(o => [o[1], o[2]])), later: OATH_LATER.filter(o => lvl < o[0]).map(o => o[1]) }) });
 }
 function levelUp(c) {
-  const h = hojaBase(c), v = hojaDe(c), lvl = lvlDe(c), nx = lvl + 1;
-  if (!h || !h.cls) return toast("Por ahora subir de nivel guiado está listo solo para Dieter (Paladin).", 3200);
+  const h = hojaBase(c), K = h && CLASES[h.kl];
+  if (!K) return toast("Este personaje todavía no tiene clase cargada.", 3000);
+  const v = hojaDe(c), lvl = lvlDe(c), nx = lvl + 1;
   if (lvl >= 20) return toast("El nivel 20 es el tope.");
-  const conMod = v.abil.find(a => a[0] === "CON")[2], chaMod = v.abil.find(a => a[0] === "CHA")[2];
-  const asiN = [8, 12, 16, 19].includes(nx);
-  const feats = (PAL_LV[nx] || []).map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + f[2] + "</small><p>" + esc(f[1]) + "</p></div>").join("");
-  const sl = PAL_SLOTS[nx], antes = PAL_SLOTS[lvl];
-  const cambio = sl.map((n, i) => (n !== (antes[i] || 0)) ? ["1st", "2nd", "3rd", "4th", "5th"][i] + ": " + (antes[i] || 0) + " → " + n : null).filter(Boolean);
-  const prox = [1, 2, 3].map(k => nx + k).filter(n => n <= 20 && PAL_LV[n]).map(n => "<b>" + n + "</b> " + PAL_LV[n].map(f => esc(f[0])).join(", ")).join(" · ");
-  const ab = ["STR", "DEX", "CON", "INT", "WIS", "CHA"], opt = ab.map(a => "<option>" + a + "</option>").join("");
-  const dlu = dialogo('<h2>Subir de nivel · ' + lvl + " → " + nx + "</h2><p class=\"sub2\">" + esc(h.cls + " · " + h.subclass) + " · PHB 2014</p>" +
-    '<div class="lu"><p class="lbl">Hit Points</p><p class="mini">Tirá 1d10 de verdad y tocá lo que salió, o elegí el promedio.</p><div class="dch" id="lur">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<button type="button" data-lr="' + n + '">' + n + "</button>").join("") + '<button type="button" data-lr="6" class="on">Promedio 6</button></div><input type="hidden" name="roll" value="6"><p class="mini">Ganás lo que salga (o 6) + modificador de CON (' + sg(conMod) + ").</p>" +
+  const M = k => v.abil.find(a => a[0] === k)[2], hd = K.hd, prom = hd / 2 + 1;
+  const asiN = K.asi.includes(nx), ex = c.exp || {};
+  const exN = h.kl === "Rogue" && nx === 6;
+  const feats = (K.lv[nx] || []).map(f => '<div class="ft"><b>' + esc(f[0]) + "</b><small>" + f[2] + "</small><p>" + esc(f[1]) + "</p></div>").join("");
+  const prox = [1, 2, 3].map(k => nx + k).filter(n => n <= 20 && K.lv[n]).map(n => "<b>" + n + "</b> " + K.lv[n].map(f => esc(f[0])).join(", ")).join(" · ");
+  const ext = K.ext(nx, lvl, M).map(t => '<p class="mini">' + t + "</p>").join("");
+  const sc = { a1: "", a2: "", ex: [] };
+  const abl = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
+  const chips = g => '<div class="dch" data-g="' + g + '">' + abl.map(a => '<button type="button" data-asi="' + g + ":" + a + '">' + a + "</button>").join("") + "</div>";
+  const sk = v.skills.filter(k => k[3] && !ex[k[0]]).map(k => k[0]).concat(["Thieves' tools"]);
+  const dlu = dialogo('<h2>Subir de nivel · ' + lvl + " → " + nx + '</h2><p class="sub2">' + esc(claseTxt(c)) + " · " + K.pg + "</p>" +
+    '<div class="lu"><p class="lbl">Hit Points</p><p class="mini">Tirá 1d' + hd + " de verdad y tocá lo que salió, o elegí el promedio. Ganás eso + modificador de CON (" + sg(M("CON")) + ").</p>" +
+    '<div class="dch" id="lur">' + Array.from({ length: hd }, (_, i) => '<button type="button" data-lr="' + (i + 1) + '">' + (i + 1) + "</button>").join("") + '<button type="button" data-lr="' + prom + '" class="on">Promedio ' + prom + '</button></div><input type="hidden" name="roll" value="' + prom + '">' +
     '<p class="lbl">Nuevo en el nivel ' + nx + "</p>" + (feats || '<p class="hint">Sin class feature nueva.</p>') +
-    (profDe(nx) !== profDe(lvl) ? '<p class="mini"><b>Proficiency</b> sube a ' + sg(profDe(nx)) + ": ataques, skills, saves y spell save DC se actualizan solos.</p>" : "") +
-    (cambio.length ? '<p class="mini"><b>Spell slots:</b> ' + cambio.join(" · ") + "</p>" : "") +
-    '<p class="mini"><b>Prepared spells:</b> modificador de CHA + mitad de tu nivel de Paladin (redondeado para abajo) = <b>' + Math.max(1, chaMod + Math.floor(nx / 2)) + "</b>. Cambialos en la pestaña Spells.</p>" +
-    '<p class="mini"><b>Lay on Hands:</b> el pool pasa a ' + 5 * nx + " HP. <b>Hit Dice:</b> " + nx + "d10.</p>" +
-    (asiN ? '<p class="lbl">Ability Score Improvement</p><div class="row2"><label class="fld">+1 a<select name="a1"><option value="">—</option>' + opt + '</select></label><label class="fld">y +1 a (igual = +2)<select name="a2"><option value="">—</option>' + opt + '</select></label></div><p class="mini">¿Preferís un feat? Cancelá y decime cuál.</p>' : "") +
+    (profDe(nx) !== profDe(lvl) ? '<p class="mini"><b>Proficiency</b> sube a ' + sg(profDe(nx)) + ": ataques, skills, saves y spell save DC se actualizan solos.</p>" : "") + ext +
+    '<p class="mini"><b>Hit Dice:</b> ' + nx + "d" + hd + ".</p>" +
+    (exN ? '<p class="lbl">Expertise: elegí 2</p><div class="dch" data-g="ex">' + sk.map(k => '<button type="button" data-exs="' + esc(k) + '">' + esc(k) + "</button>").join("") + "</div>" : "") +
+    (asiN ? '<p class="lbl">Ability Score Improvement</p><p class="mini">Elegí un +1 en cada fila (el mismo dos veces = +2). ¿Preferís un feat? Cancelá y decime cuál.</p><p class="mini">Primer +1</p>' + chips("a1") + '<p class="mini">Segundo +1</p>' + chips("a2") : "") +
     (prox ? '<p class="mini">Lo que viene: ' + prox + "</p>" : "") + "</div>" +
-    '<div class="btns"><button type="button" data-x="cancel">Todavía no</button><button class="pri">Subir a nivel ' + nx + "</button></div>", f => {
-      const roll = parseInt(f.roll.value, 10), base = isNaN(roll) ? 6 : Math.max(1, Math.min(10, roll));
-      const a1 = f.a1 ? f.a1.value : "", a2 = f.a2 ? f.a2.value : "";
-      if (asiN && !a1 && !a2) { toast("Elegí tu Ability Score Improvement (o cancelá y pedí un feat).", 3200); return false; }
-      aplicarNivel(c, nx, base, a1, a2);
+    '<div class="btns"><button type="button" data-x="cancel">Todavía no</button><button type="button" data-mapa="1">Mapa de niveles</button><button class="pri">Subir a nivel ' + nx + "</button></div>", f => {
+      const base = Math.max(1, Math.min(hd, parseInt(f.roll.value, 10) || prom));
+      if (asiN && (!sc.a1 || !sc.a2)) { toast("Elegí tus dos +1 del Ability Score Improvement (o cancelá y pedí un feat).", 3400); return false; }
+      if (exN && sc.ex.length < 2) { toast("Elegí 2 para Expertise.", 2600); return false; }
+      if (asiN) { const asi = Object.assign({}, c.asi); [sc.a1, sc.a2].forEach(a => { asi[a] = (asi[a] || 0) + 1; }); const bad = abl.find(a => (v.abil.find(z => z[0] === a)[1] - (c.asi && c.asi[a] || 0) + (asi[a] || 0)) > 20); if (bad) { toast(bad + " no puede pasar de 20.", 3000); return false; } }
+      aplicarNivel(c, nx, base, sc.a1, sc.a2, sc.ex);
     });
   dlu.classList.add("lud");
-  dlu.addEventListener("click", e => { const b = e.target.closest("[data-lr]"); if (!b) return; dlu.querySelector("[name=roll]").value = b.dataset.lr; dlu.querySelectorAll("[data-lr]").forEach(x => x.classList.toggle("on", x === b)); });
+  dlu.addEventListener("click", e => {
+    const b = e.target.closest("[data-lr]"); if (b) { dlu.querySelector("[name=roll]").value = b.dataset.lr; dlu.querySelectorAll("[data-lr]").forEach(x => x.classList.toggle("on", x === b)); }
+    const a = e.target.closest("[data-asi]"); if (a) { const [g, ab] = a.dataset.asi.split(":"); sc[g] = ab; dlu.querySelectorAll('[data-asi^="' + g + ':"]').forEach(x => x.classList.toggle("on", x === a)); }
+    const s = e.target.closest("[data-exs]"); if (s) { const k = s.dataset.exs, i = sc.ex.indexOf(k); if (i >= 0) sc.ex.splice(i, 1); else if (sc.ex.length < 2) sc.ex.push(k); else return toast("Son 2: sacá una primero."); s.classList.toggle("on", i < 0); }
+    if (e.target.dataset.mapa) mapaNiveles(c, K, h, nx);
+  });
 }
-function aplicarNivel(c, nx, hpBase, a1, a2) {
-  const h = hojaBase(c), antes = hojaDe(c), lvl = lvlDe(c);
+function aplicarNivel(c, nx, hpBase, a1, a2, exs) {
+  const h = hojaBase(c), K = CLASES[h.kl], antes = hojaDe(c), lvl = lvlDe(c);
   cambiar(c, () => {
     c.asi = Object.assign({}, c.asi); [a1, a2].forEach(a => { if (a) c.asi[a] = (c.asi[a] || 0) + 1; });
+    if (h.kl === "Barbarian" && nx === 20) { c.asi.STR = (c.asi.STR || 0) + 4; c.asi.CON = (c.asi.CON || 0) + 4; }
+    if (exs && exs.length) { c.exp = Object.assign({}, c.exp); exs.forEach(k => { c.exp[k] = 1; }); }
     c.lvl = nx; const v = hojaDe(c), M = k => v.abil.find(a => a[0] === k)[2], M0 = k => antes.abil.find(a => a[0] === k)[2];
     const gain = hpBase + M("CON") + (M("CON") - M0("CON")) * lvl;
     if (c.hp.max != null) { c.hp.max += gain; c.hp.cur = Math.min(c.hp.max, c.hp.cur + gain); }
-    const subir = (nombre, max, rest) => { const r = c.res.find(x => x.n === nombre); if (r) { const d = max - r.max; r.max = max; if (d > 0) r.cur = Math.min(max, r.cur + d); else r.cur = Math.min(r.cur, max); } else c.res.push({ id: uid(), n: nombre, cur: max, max, rest }); };
-    PAL_SLOTS[nx].forEach((n, i) => subir(["1st", "2nd", "3rd", "4th", "5th"][i] + "-level slots", n, "l"));
-    subir("Lay on Hands", 5 * nx, "l"); subir("Hit Dice (d10)", nx, "h"); subir("Divine Sense", 1 + M("CHA"), "l");
-    if (nx >= 14) subir("Cleansing Touch", Math.max(1, M("CHA")), "l");
-    if (nx >= 20) subir("Avenging Angel", 1, "l");
-    c.sub = h.cls + " · Level " + nx; if (c.prep && c.prep.length > v.spell.prep) c.prep.length = v.spell.prep;
-  });
-  toast("¡Nivel " + nx + "! Mirá la pestaña Spells: slots nuevos y spells para preparar.", 4200);
+    const subir = (nombre, max, rest) => {
+      const r = c.res.find(x => x.n === nombre || (/^Hit Dice/.test(nombre) && /^Hit Dice/.test(x.n)));
+      if (r) { const d = max - r.max; r.max = max; if (d > 0) r.cur = Math.min(max, r.cur + d); else r.cur = Math.min(r.cur, max); } else c.res.push({ id: uid(), n: nombre, cur: max, max, rest });
+    };
+    K.rec(nx, M).forEach(x => subir(x[0], x[1], x[2])); subir("Hit Dice (d" + K.hd + ")", nx, "h");
+    c.sub = (c.sub || claseTxt(c)).replace(/Level \d+/, "Level " + nx);
+    if (c.prep && v.spell && c.prep.length > v.spell.prep) c.prep.length = v.spell.prep;
+  }, "subida a nivel " + nx);
+  toast("¡Nivel " + nx + "!" + (h.kl === "Paladin" ? " Mirá la pestaña Spells: slots nuevos y spells para preparar." : " Hoja y recursos actualizados.") + " Si te equivocaste, ↶ o Ctrl+Z.", 4600);
 }
 
 
@@ -1298,7 +1454,30 @@ function catAgregar(c, x) {
   toast(x.n + (e ? ": ahora tenés " + e.q : " → inventario") + "." + egg, egg ? 3600 : 2200);
 }
 
-function cambiar(c, fn) { fn(); save(); render(); }
+/* ============ Deshacer (↶ / Ctrl+Z): foto de lo que cambió en cada acción, por personaje ============ */
+const UKEY = "mesa:undo"; let UND = []; try { UND = JSON.parse(localStorage.getItem(UKEY)) || []; } catch (e) { UND = []; }
+const snap = x => JSON.stringify(Object.assign({}, x, { img: undefined, text: undefined }));
+function snapAll() { const m = {}; S.chars.forEach(x => { m[x.id] = snap(x); }); return m; }
+function undoSave() { try { localStorage.setItem(UKEY, JSON.stringify(UND)); } catch (e) { UND.splice(0, UND.length >> 1); } }
+function cambiar(c, fn, label) {
+  const antes = snapAll(); fn(); const d = {};
+  S.chars.forEach(x => { if (antes[x.id] != null && antes[x.id] !== snap(x)) d[x.id] = antes[x.id]; });
+  if (Object.keys(d).length) { UND.push({ t: c.id, d, l: label || "" }); if (UND.length > 40) UND.shift(); undoSave(); }
+  save(); render();
+}
+const hayUndo = c => !!c && UND.some(e => e.t === c.id);
+function deshacer(c) {
+  let i = -1; for (let k = UND.length - 1; k >= 0; k--) if (UND[k].t === c.id) { i = k; break; }
+  if (i < 0) return toast("No hay nada para deshacer.");
+  const e = UND.splice(i, 1)[0];
+  Object.keys(e.d).forEach(id => { const k = S.chars.findIndex(x => x.id === id); if (k < 0) return; const cur = S.chars[k]; S.chars[k] = Object.assign(JSON.parse(e.d[id]), { img: cur.img, text: cur.text }); });
+  undoSave(); save(); render(); toast("Deshecho" + (e.l ? ": " + e.l : "") + ".");
+}
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key || "").toLowerCase() !== "z") return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || document.querySelector(".dlg")) return;
+  const { id } = ruta(), c = id && byId(id); if (!c) return; e.preventDefault(); deshacer(c);
+});
 function aplicar(c, tipo) {
   const n = parseInt(valor, 10); if (!n) { toast("Poné un número primero."); return false; }
   const h = c.hp;
@@ -1362,6 +1541,7 @@ document.addEventListener("click", e => {
   switch (d.a) {
     case "volver": return ir("#/");
     case "levelup": return levelUp(c);
+    case "undo": return deshacer(c);
     case "catx": { const o = document.getElementById("cov"); if (o) o.remove(); return; }
     case "catpropio": { const o = document.getElementById("cov"); if (o) o.remove(); return itemDlg(c, null, cg.kind); }
     case "wake": return wake(!S.wake);
@@ -1470,10 +1650,10 @@ function menu() {
       a.download = "mesa-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); d.remove();
     }
     if (m === "imp") inp.click();
-    if (m === "reset") { d.remove(); confirmar("Se borran tus cambios y vuelven los 5 originales. ¿Seguro?", () => { S = { chars: base(), wake: S.wake }; save(); ir("#/"); }); }
+    if (m === "reset") { d.remove(); confirmar("Se borran tus cambios y vuelven los 5 originales. ¿Seguro?", () => { S = { chars: base(), wake: S.wake }; UND = []; undoSave(); save(); ir("#/"); }); }
   });
   inp.addEventListener("change", async () => {
-    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; save(); d.remove(); ir("#/"); toast("Mesa cargada."); }
+    try { const n = JSON.parse(await leer(inp.files[0])); if (!Array.isArray(n.chars)) throw 0; S = n; UND = []; undoSave(); save(); d.remove(); ir("#/"); toast("Mesa cargada."); }
     catch (e) { toast("Ese archivo no es un backup de la mesa."); }
   });
 }
