@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Vellum · Růnica</title>
 <meta name="theme-color" content="#0b0a08">
+<meta name="app-version" content="1.18.0">
 <meta name="description" content="Vellum, de Růnica: la mesa de D&D con personajes, HP, recursos, spells y dossiers. Liviana y sin conexión.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -276,7 +277,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.17.1";
+const VER = "1.18.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -1932,5 +1933,10 @@ syAuto();
 if (S.wake && "wakeLock" in navigator) navigator.wakeLock.request("screen").then(l => lock = l).catch(() => {});
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
+<script>/* Kit de Tom: se actualiza sola (nunca con un diálogo abierto) y avisa errores a Tom */
+window.TOM_UPDATE = { sw: false, canReload: () => !document.querySelector(".dlg") };
+window.TOM_PUSH = { worker: "https://tom-push.tomas-garro-95.workers.dev", app: "tomo" };</script>
+<script src="tom-update.js"></script>
+<script src="tom-push-client.js" defer></script>
 </body>
 </html>

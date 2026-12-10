@@ -1,0 +1,21 @@
+{
+  "id": "tomo",
+  "name": "Vellum",
+  "version": "1.18.0",
+  "url": "https://tomgarro.github.io/dnd-dossiers/mesa/",
+  "icon": "icons/icon-512.png",
+  "accent": "#c9a45c",
+  "language": "es",
+  "push": {
+    "topics": [
+      "all"
+    ]
+  },
+  "devices": [
+    "phone",
+    "iphone",
+    "pc",
+    "tablet"
+  ],
+  "repo": "tomgarro/dnd-dossiers"
+}

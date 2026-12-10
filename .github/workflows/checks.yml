@@ -1,0 +1,22 @@
+# Cada push: Vellum en celu, iPhone, tablet y PC sin errores, y la actualización silenciosa funcionando.
+name: checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright && python -m playwright install --with-deps chromium webkit
+      - name: Versión igual en index.html, sw.js y app.json
+        run: |
+          python - <<'PY'
+          import json, re, sys
+          h = open("mesa/index.html", encoding="utf-8").read(); s = open("mesa/sw.js", encoding="utf-8").read()
+          v = json.load(open("mesa/app.json", encoding="utf-8"))["version"]
+          ok = f'const VER = "{v}"' in h and f'name="app-version" content="{v}"' in h and f'const V = "mesa-{v}"' in s
+          print("app.json", v, "OK" if ok else "NO COINCIDE"); sys.exit(0 if ok else 1)
+          PY
+      - run: python tools/smoke.py mesa
+      - run: python tools/check_update.py mesa

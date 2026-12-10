@@ -1,6 +1,6 @@
 /* Vellum (ex Tomo, Fogón y Mesa) · service worker: la app, los spells y los dossiers quedan en caché para usar sin conexión. */
-const V = "mesa-1.17.1";
-const BASE = ["./", "./index.html", "./manifest.webmanifest", "./spells.json", "./catalog.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+const V = "mesa-1.18.0";
+const BASE = ["./", "./index.html", "./manifest.webmanifest", "./tom-update.js", "./tom-push-client.js", "./spells.json", "./catalog.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/dieter.webp", "./img/eclipso.webp", "./img/nabi.webp", "./img/narxira.webp", "./img/ront.webp",
   "./dossiers/dieter.txt", "./dossiers/eclipso.txt", "./dossiers/nabi.txt", "./dossiers/narxira.txt", "./dossiers/ront.txt"];
 
@@ -15,6 +15,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const propio = url.origin === location.origin, fuentes = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!propio && !fuentes) return;
+  if (propio && url.pathname.endsWith("/app.json")) return;   // la versión siempre se consulta a la red
   e.respondWith(caches.open(V).then(async c => {
     const nav = req.mode === "navigate", key = nav ? "./index.html" : req;
     const hit = await c.match(key, { ignoreSearch: nav });
