@@ -276,7 +276,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.16.1";
+const VER = "1.17.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -441,7 +441,7 @@ if ((S.v || 1) < 4) {   // v1.12: las hojas de Eclipso, Nabi, Narxira y Ront (un
 const hojaBase = c => c.repo ? HOJAS[c.repo] : c.sheet;
 const hojaDe = c => { const h = hojaBase(c); return h && (h.cls || h.kl) ? vista(c, h) : h; };
 let tSave;
-function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No pude guardar: sin espacio."); } }, 150); }
+function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("No pude guardar: sin espacio."); } }, 150); try { syMarca(); } catch (e) {} }
 const $ = s => document.querySelector(s);
 try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1840,7 +1840,7 @@ const syErr = e => e && e.st === 403 ? "Sin permiso en la nube." : e && /Failed 
 function sync() {
   const c = SY.code;
   const d = dialogo('<h2>Sincronizar</h2>' + (c
-    ? '<p class="madre">Código de esta mesa<br><b style="font-size:30px;letter-spacing:3px">' + syFmt(c) + '</b></p><p class="madre" id="syi">' + (SY.last ? "Última sincronización " + syHace(SY.last) + "." : "Todavía no sincronizaste.") + '</p>' +
+    ? '<p class="madre">Código de esta mesa<br><b style="font-size:30px;letter-spacing:3px">' + syFmt(c) + '</b></p><p class="madre">Automático: sube solo cuando cambiás algo y trae al abrir la app.</p><p class="madre" id="syi">' + (SY.last ? "Última sincronización " + syHace(SY.last) + "." : "Todavía no sincronizaste.") + '</p>' +
       '<div class="menu"><button type="button" data-sy="sube">⬆ Subir esta mesa a la nube</button><button type="button" data-sy="baja">⬇ Traer la mesa de la nube</button><button type="button" data-sy="fuera">Dejar de sincronizar</button></div>' +
       '<p class="madre">Subir pisa lo que hay en la nube; traer pisa lo de este dispositivo. Pasá el código a tu otro dispositivo para unirlos.</p>'
     : '<p class="madre">Un código une tus dispositivos: lo que subís en uno lo traés en el otro. Hace falta internet solo al sincronizar.</p>' +
@@ -1855,19 +1855,44 @@ function sync() {
       const r = await syGet(cod); if (!r) { toast("Ese código no existe."); return false; }
       const n = JSON.parse(r.d); if (!Array.isArray(n.chars)) throw new Error("datos raros");
       try { localStorage.setItem("mesa:prev", JSON.stringify(S)); } catch (x) {}
-      S = { chars: n.chars, wake: S.wake }; UND = []; undoSave(); save(); SY.code = cod; SY.last = Date.now(); sySave(); return true;
+      S = { chars: n.chars, wake: S.wake }; UND = []; undoSave(); save(); SY.code = cod; SY.last = r.t; SY.dirty = false; sySave(); return true;
     };
     btn.disabled = true;
     try {
-      if (a === "crea") { const cod = syNuevo(); await syPut(cod, syPaq()); SY.code = cod; SY.last = Date.now(); sySave(); d.remove(); sync(); toast("Listo. Anotá el código: " + syFmt(cod)); return; }
+      if (a === "crea") { const cod = syNuevo(); SY.last = await syPut(cod, syPaq()); SY.code = cod; SY.dirty = false; sySave(); d.remove(); sync(); toast("Listo. Anotá el código: " + syFmt(cod)); return; }
       if (a === "une") { const cod = syNorm(d.querySelector("[data-sy=cod]").value); if (cod.length !== 8) { toast("El código tiene 8 letras o números."); btn.disabled = false; return; } if (await traer(cod)) { d.remove(); ir("#/"); toast("Mesa traída de la nube."); } }
-      if (a === "sube") { SY.last = await syPut(c, syPaq()); sySave(); const h = new Date().getHours(); info("Subida. Última sincronización recién."); toast("Mesa subida." + (h < 5 ? " Los dados también duermen." : "")); }   /* 🥚 ver docs/EASTER_EGGS.md */
+      if (a === "sube") { SY.last = await syPut(c, syPaq()); SY.dirty = false; sySave(); const h = new Date().getHours(); info("Subida. Última sincronización recién."); toast("Mesa subida." + (h < 5 ? " Los dados también duermen." : "")); }   /* 🥚 ver docs/EASTER_EGGS.md */
       if (a === "baja") { const r = await syGet(c); if (!r) { toast("La nube está vacía: subí primero."); btn.disabled = false; return; } d.remove(); confirmar("La nube tiene la mesa de " + syHace(r.t) + ". Se reemplaza la de este dispositivo (queda un respaldo). ¿Traerla?", async () => { try { if (await traer(c)) { ir("#/"); toast("Mesa traída."); } } catch (x) { toast(syErr(x)); } }); return; }
       if (a === "fuera") { SY = { rt: SY.rt }; sySave(); d.remove(); toast("Sincronización apagada."); return; }
     } catch (x) { toast(syErr(x), 4000); }
     btn.disabled = false;
   });
 }
+
+/* Automático: sube solo unos segundos después de cada cambio y trae al abrir si la nube cambió. */
+let syT, syBusy = false, syQuieto = false;
+function syMarca() { if (!SY.code || syQuieto) return; SY.dirty = true; sySave(); clearTimeout(syT); syT = setTimeout(syAuto, 2500); }
+async function syAuto() {
+  if (!SY.code || syBusy || !navigator.onLine) return;
+  syBusy = true;
+  try {
+    const r = await syGet(SY.code);
+    if (r && r.t !== SY.last && !SY.dirty) {
+      const n = JSON.parse(r.d); if (!Array.isArray(n.chars)) throw 0;
+      try { localStorage.setItem("mesa:prev", JSON.stringify(S)); } catch (x) {}
+      syQuieto = true; S = { chars: n.chars, wake: S.wake }; UND = []; undoSave(); save(); syQuieto = false;
+      SY.last = r.t; SY.dirty = false; sySave();
+      if (!document.querySelector(".dlg")) render();
+      toast("Mesa al día desde la nube.");
+    } else if (SY.dirty || !r) {
+      SY.last = await syPut(SY.code, syPaq()); SY.dirty = false; sySave();
+      const e = document.querySelector("#syi"); if (e) e.textContent = "Última sincronización recién.";
+    }
+  } catch (e) { syQuieto = false; }
+  syBusy = false;
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syAuto(); });
+window.addEventListener("online", syAuto);
 
 function menu() {
   const d = dialogo('<h2>Opciones</h2><div class="menu"><button type="button" data-m="sync">Sincronizar entre dispositivos</button><button type="button" data-m="exp">Guardar un backup de la mesa (.json)</button>' +
@@ -1903,6 +1928,7 @@ async function wake(on) {
 document.addEventListener("visibilitychange", () => { if (S.wake && document.visibilityState === "visible" && "wakeLock" in navigator) navigator.wakeLock.request("screen").then(l => lock = l).catch(() => {}); });
 
 render();
+syAuto();
 if (S.wake && "wakeLock" in navigator) navigator.wakeLock.request("screen").then(l => lock = l).catch(() => {});
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
