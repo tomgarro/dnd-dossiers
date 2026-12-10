@@ -1,5 +1,5 @@
 /* Vellum (ex Tomo, Fogón y Mesa) · service worker: la app, los spells y los dossiers quedan en caché para usar sin conexión. */
-const V = "mesa-1.17.0";
+const V = "mesa-1.17.1";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./spells.json", "./catalog.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/dieter.webp", "./img/eclipso.webp", "./img/nabi.webp", "./img/narxira.webp", "./img/ront.webp",
   "./dossiers/dieter.txt", "./dossiers/eclipso.txt", "./dossiers/nabi.txt", "./dossiers/narxira.txt", "./dossiers/ront.txt"];
