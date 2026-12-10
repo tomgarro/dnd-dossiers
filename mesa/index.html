@@ -276,7 +276,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.15.0";
+const VER = "1.16.0";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -1803,8 +1803,74 @@ function formulario(c) {
 function confirmar(txt, si) {
   dialogo("<h2>Confirmar</h2><p>" + esc(txt) + '</p><div class="btns"><button type="button" data-x="cancel">No</button><button class="pri">Sí</button></div>', () => si());
 }
+/* ---------- Sincronizar entre dispositivos (Firestore de Růnica, REST, sin librerías) ---------- */
+const FB = { key: "AIzaSyD_DO1gdDVVKUTXiIVTF8lS-HG5HTdnI6c", pid: "runica-f2519" };
+const SYK = "mesa:sync";
+let SY = (() => { try { return JSON.parse(localStorage.getItem(SYK)) || {}; } catch (e) { return {}; } })();
+const sySave = () => { try { localStorage.setItem(SYK, JSON.stringify(SY)); } catch (e) {} };
+const syNorm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const syFmt = s => s.slice(0, 4) + "-" + s.slice(4);
+function syNuevo() { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; const r = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(r); for (let i = 0; i < 8; i++) s += A[r[i] % A.length]; return s; }
+async function syJson(url, opt) {
+  const r = await fetch(url, opt); let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { const e = new Error((j && j.error && j.error.message) || r.status); e.st = r.status; throw e; }
+  return j;
+}
+async function syTok() {
+  if (SY.rt) {
+    try { const j = await syJson("https://securetoken.googleapis.com/v1/token?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(SY.rt) }); SY.rt = j.refresh_token; sySave(); return j.id_token; } catch (e) { SY.rt = null; }
+  }
+  const j = await syJson("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + FB.key, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{\"returnSecureToken\":true}" });
+  SY.rt = j.refreshToken; sySave(); return j.idToken;
+}
+const syUrl = c => "https://firestore.googleapis.com/v1/projects/" + FB.pid + "/databases/(default)/documents/vellum/" + c;
+async function syGet(c) {
+  const t = await syTok();
+  try { const j = await syJson(syUrl(c), { headers: { Authorization: "Bearer " + t } }); return { d: j.fields.d.stringValue, t: +j.fields.t.integerValue }; }
+  catch (e) { if (e.st === 404) return null; throw e; }
+}
+async function syPut(c, txt) {
+  const t = await syTok(), ts = Date.now();
+  await syJson(syUrl(c), { method: "PATCH", headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ fields: { d: { stringValue: txt }, t: { integerValue: String(ts) } } }) });
+  return ts;
+}
+const syPaq = () => JSON.stringify({ chars: S.chars });
+const syHace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "recién" : m < 60 ? "hace " + m + " min" : m < 1440 ? "hace " + Math.round(m / 60) + " h" : "hace " + Math.round(m / 1440) + " d"; };
+const syErr = e => e && e.st === 403 ? "Sin permiso en la nube." : e && /Failed to fetch|NetworkError|Load failed/i.test(e.message || "") ? "Sin conexión." : "No se pudo: " + (e && e.message || e);
+function sync() {
+  const c = SY.code;
+  const d = dialogo('<h2>Sincronizar</h2>' + (c
+    ? '<p class="madre">Código de esta mesa<br><b style="font-size:30px;letter-spacing:3px">' + syFmt(c) + '</b></p><p class="madre" id="syi">' + (SY.last ? "Última sincronización " + syHace(SY.last) + "." : "Todavía no sincronizaste.") + '</p>' +
+      '<div class="menu"><button type="button" data-sy="sube">⬆ Subir esta mesa a la nube</button><button type="button" data-sy="baja">⬇ Traer la mesa de la nube</button><button type="button" data-sy="fuera">Dejar de sincronizar</button></div>' +
+      '<p class="madre">Subir pisa lo que hay en la nube; traer pisa lo de este dispositivo. Pasá el código a tu otro dispositivo para unirlos.</p>'
+    : '<p class="madre">Un código une tus dispositivos: lo que subís en uno lo traés en el otro. Hace falta internet solo al sincronizar.</p>' +
+      '<div class="menu"><button type="button" data-sy="crea">Crear código y subir esta mesa</button></div>' +
+      '<p class="madre">¿Ya tenés un código?</p><input data-sy="cod" placeholder="XXXX-XXXX" maxlength="9" autocapitalize="characters" autocomplete="off" style="width:100%;min-height:50px;font:24px var(--body);letter-spacing:3px;text-align:center"><div class="menu"><button type="button" data-sy="une">Unirme y traer esa mesa</button></div>') +
+    '<div class="btns"><button type="button" data-x="cancel">Cerrar</button></div>', () => {});
+  const info = t => { const e = d.querySelector("#syi"); if (e) e.textContent = t; else toast(t); };
+  d.addEventListener("click", async e => {
+    const a = e.target.dataset.sy; if (!a || a === "cod") return;
+    const btn = e.target; if (btn.disabled) return;
+    const traer = async cod => {
+      const r = await syGet(cod); if (!r) { toast("Ese código no existe."); return false; }
+      const n = JSON.parse(r.d); if (!Array.isArray(n.chars)) throw new Error("datos raros");
+      try { localStorage.setItem("mesa:prev", JSON.stringify(S)); } catch (x) {}
+      S = { chars: n.chars, wake: S.wake }; UND = []; undoSave(); save(); SY.code = cod; SY.last = Date.now(); sySave(); return true;
+    };
+    btn.disabled = true;
+    try {
+      if (a === "crea") { const cod = syNuevo(); await syPut(cod, syPaq()); SY.code = cod; SY.last = Date.now(); sySave(); d.remove(); sync(); toast("Listo. Anotá el código: " + syFmt(cod)); return; }
+      if (a === "une") { const cod = syNorm(d.querySelector("[data-sy=cod]").value); if (cod.length !== 8) { toast("El código tiene 8 letras o números."); btn.disabled = false; return; } if (await traer(cod)) { d.remove(); ir("#/"); toast("Mesa traída de la nube."); } }
+      if (a === "sube") { SY.last = await syPut(c, syPaq()); sySave(); const h = new Date().getHours(); info("Subida. Última sincronización recién."); toast("Mesa subida." + (h < 5 ? " Los dados también duermen." : "")); }   /* 🥚 ver docs/EASTER_EGGS.md */
+      if (a === "baja") { const r = await syGet(c); if (!r) { toast("La nube está vacía: subí primero."); btn.disabled = false; return; } d.remove(); confirmar("La nube tiene la mesa de " + syHace(r.t) + ". Se reemplaza la de este dispositivo (queda un respaldo). ¿Traerla?", async () => { try { if (await traer(c)) { ir("#/"); toast("Mesa traída."); } } catch (x) { toast(syErr(x)); } }); return; }
+      if (a === "fuera") { SY = { rt: SY.rt }; sySave(); d.remove(); toast("Sincronización apagada."); return; }
+    } catch (x) { toast(syErr(x), 4000); }
+    btn.disabled = false;
+  });
+}
+
 function menu() {
-  const d = dialogo('<h2>Opciones</h2><div class="menu"><button type="button" data-m="exp">Guardar un backup de la mesa (.json)</button>' +
+  const d = dialogo('<h2>Opciones</h2><div class="menu"><button type="button" data-m="sync">Sincronizar entre dispositivos</button><button type="button" data-m="exp">Guardar un backup de la mesa (.json)</button>' +
     '<button type="button" data-m="imp">Cargar un backup de la mesa</button><button type="button" data-m="reset">Volver a los 5 personajes originales</button></div>' +
     '<input type="file" accept=".json,application/json" hidden><p class="madre">Vellum es parte de <b>Růnica</b>, el codex de la campaña.<br>Texto de spells: SRD 5.1 © Wizards of the Coast LLC, CC BY 4.0.</p><div class="btns"><button type="button" data-x="cancel">Cerrar</button></div>', () => {});
   const inp = d.querySelector("input[type=file]");
@@ -1814,6 +1880,7 @@ function menu() {
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
       a.download = "mesa-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); d.remove();
     }
+    if (m === "sync") { d.remove(); sync(); }
     if (m === "imp") inp.click();
     if (m === "reset") { d.remove(); confirmar("Se borran tus cambios y vuelven los 5 originales. ¿Seguro?", () => { S = { chars: base(), wake: S.wake }; UND = []; undoSave(); save(); ir("#/"); }); }
   });

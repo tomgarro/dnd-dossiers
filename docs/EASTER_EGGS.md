@@ -35,3 +35,8 @@ Los easter eggs de las hojas de combate están en el doc del proyecto (`EASTER_E
 - **Qué hace:** al tocar "Nat 20" en el panel de death saves, el aviso al levantarte con 1 HP cambia: Dieter recibe "Remember. Punish. Repeat." y los demás "Todavía no te toca."
 - **Cómo se activa:** llegar a 0 HP y tocar "Nat 20" en Combate.
 - **Cómo se apaga:** en `dsAccion` (mesa/index.html), línea con el comentario 🥚, dejar solo el texto "20 natural: te levantás con 1 HP."
+
+## Vellum v1.16 · Los dados también duermen
+- **Qué hace:** si subís la mesa a la nube entre las 00:00 y las 04:59, el aviso agrega "Los dados también duermen."
+- **Cómo se activa:** Opciones → Sincronizar → Subir, de madrugada.
+- **Cómo se apaga:** en `sync()` (mesa/index.html), línea con el comentario 🥚, dejar solo `"Mesa subida."`.
