@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Vellum · Růnica</title>
 <meta name="theme-color" content="#0b0a08">
-<meta name="app-version" content="1.18.0">
+<meta name="app-version" content="1.18.1">
 <meta name="description" content="Vellum, de Růnica: la mesa de D&D con personajes, HP, recursos, spells y dossiers. Liviana y sin conexión.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -65,7 +65,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .col{min-height:0;overflow:auto;padding:16px 18px;display:flex;flex-direction:column}
 .hpw{display:flex;flex-direction:column;align-items:center;gap:14px;margin:4px 0 14px}
 .ring{position:relative;width:210px;height:210px;flex:none;cursor:pointer}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring svg{position:absolute;left:-28px;top:-28px;width:calc(100% + 56px);height:calc(100% + 56px);overflow:visible;transform:rotate(-90deg);pointer-events:none}
 .ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .ring .v b{font:400 68px var(--disp);color:#f6edda}
 .ring .v span{font:400 20px var(--disp);color:var(--mut);margin-top:4px}
@@ -277,7 +277,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 <script>
 "use strict";
 /* ============ Datos base ============ */
-const VER = "1.18.0";
+const VER = "1.18.1";
 const KEY = "mesa:v1";
 const COLORES = ["#2fc6ff", "#b48cff", "#f0c66e", "#ff8a2a", "#4fd13a", "#ff5a6e", "#e8e0cc", "#3fd6c0"];
 const REST = { s: ["Short rest", "short rest"], l: ["Long rest", "long rest"], h: ["Mitad", "la mitad en long rest"], n: ["Manual", "manual"] };
@@ -616,9 +616,14 @@ function ficha(c, tab) {
   if (tab === "dossier") dossier(c); else if (tab === "cards") cartas(c); else if (tab === "inv") inventario(c); else if (tab === "hoja") hoja(c, h); else combate(c);
 }
 function anillo(pct) {
-  const R = 68, L = 2 * Math.PI * R;
-  return '<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + R + '" fill="none" stroke="rgba(201,164,92,.15)" stroke-width="6"/>' +
-    '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="' + (pct > 25 ? "#c9a45c" : "#b2493a") + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (L * pct / 100).toFixed(1) + " " + L.toFixed(1) + '" style="filter:drop-shadow(0 0 6px ' + (pct > 25 ? "rgba(201,164,92,.6)" : "rgba(178,73,58,.6)") + ')"/></svg>';
+  // El resplandor necesita aire: viewBox con 20 de margen y filtro con región propia (sin eso se recorta en cuadrado).
+  const R = 68, L = 2 * Math.PI * R, ok = pct > 25, a = ok ? "#efd69b" : "#d0624f", b = ok ? "#b8924a" : "#8f3529";
+  return '<svg viewBox="-20 -20 190 190" aria-hidden="true"><defs>' +
+    '<linearGradient id="hpGr" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="0" y2="150"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>' +
+    '<filter id="hpGl" filterUnits="userSpaceOnUse" x="-20" y="-20" width="190" height="190"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="g"/>' +
+    '<feColorMatrix in="g" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .55 0" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+    '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="rgba(201,164,92,.13)" stroke-width="6"/>' +
+    (pct > 0 ? '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="url(#hpGr)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (L * pct / 100).toFixed(1) + " " + L.toFixed(1) + '" filter="url(#hpGl)"/>' : "") + "</svg>";
 }
 let kp = null;   // teclado de vida: null = cerrado, o "dmg" / "heal" / "tmp" / "" (sin elegir)
 function teclado() {
